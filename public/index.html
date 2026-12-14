@@ -63,7 +63,7 @@
 <p>Cryptography is the maths behind the digital locks that protect your logins, payments and data. Post-quantum cryptography is a new generation of those locks, designed to stay safe even against quantum computers.</p>
 <div class="three">
 <div><b>Today's locks</b><p>Work well now, but a big enough quantum computer could open many of them.</p></div>
-<div><b>New locks</b><p>Published as official standards in 2024, built on different maths that quantum computers aren't known to crack.</p></div>
+<div><b>New locks</b><p>Published as official standards in 2024, built on different maths that has held up against quantum attacks so far.</p></div>
 <div><b>The job</b><p>Swap the old locks for new ones everywhere. That's the slow part, and it's why people are starting now.</p></div>
 </div>
 </section>
@@ -90,7 +90,7 @@
 <div class="lane"><span>Normal computer</span><div class="trk"><i id="tn" style="background:#5f7f88"></i></div></div><p class="out" id="rn" aria-live="polite"></p>
 <div class="lane"><span>Quantum computer</span><div class="trk"><i id="tq" style="background:#c4521c"></i></div></div><p class="out" id="rq" aria-live="polite"></p>
 <p class="note">We made this number for the demo, so we know its two primes. No quantum computer can do this today, and nobody knows exactly when one will. Estimates for a big enough one range from hours to days. Most crypto wallets use elliptic curve keys, a different puzzle that a quantum computer would solve the same way.</p>
-<p class="note">Miden also supports signatures built on a third kind of puzzle, called lattices, which quantum computers aren't known to solve.</p>
+<p class="note">Miden also supports signatures built on a third kind of puzzle, called lattices, which have held up so far.</p>
 </div>
 </section>
 
@@ -172,7 +172,7 @@
 <li class="take"><div><h3>Your suppliers set your speed</h3><p>Banks can't switch alone. The G7 roadmap treats cryptography as a supply chain issue: hardware, cloud, card and core banking providers all have to move first or together. The slowest supplier often decides the real deadline.</p><a href="https://www.gov.uk/government/publications/advancing-a-coordinated-roadmap-for-the-transition-to-post-quantum-cryptography-in-the-financial-sector" target="_blank" rel="noopener">G7 Cyber Expert Group ↗</a></div></li>
 <li class="take"><div><h3>It's a habit, not a one-off project</h3><p>New AI research showed that locks can weaken faster than planned. NIST asked the field to rethink how long today's locks will last, and payment networks like Mastercard treat the ability to keep changing locks as a core principle. The goal is being able to switch again.</p><a href="https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security" target="_blank" rel="noopener">NIST ↗</a><a href="https://www.mastercard.com/content/dam/mccom/shared/news-and-trends/insights/2026/quantum-whitepaper/Quantum-readiness-whitepaper.pdf" target="_blank" rel="noopener">Mastercard ↗</a></div></li>
 <li class="take"><div><h3>Long-lived data goes first</h3><p>The same report ranks each use by how long its data must stay secret, how exposed it is and how bad a breach would be. Records that must stay private for a decade are already at risk today, while a password that changes monthly can wait.</p><a href="https://www.europol.europa.eu/cms/sites/default/files/documents/Post-quantum-cryptography-report.pdf" target="_blank" rel="noopener">Europol and FS-ISAC ↗</a></div></li>
-<li class="take"><div><h3>Privacy is the missing piece</h3><p>Much of the guidance focuses on replacing signatures and securing connections. Fewer ask what happens to private data that's already public or permanently recorded, such as transaction histories on public blockchains. That's the part we think deserves far more attention, and it's why Miden keeps sensitive data off the public record.</p><a href="#miden">Miden's view ↑</a></div></li>
+<li class="take"><div><h3>Privacy is the missing piece</h3><p>Much of the guidance focuses on replacing signatures and securing connections. Fewer ask what happens to encrypted data that is recorded forever, as on a blockchain, where anyone can copy it now and open it later. That's the part we think deserves far more attention, and it's why Miden keeps sensitive data off the public record.</p><a href="#miden">Miden's view ↑</a></div></li>
 </ol>
 </section>
 
@@ -185,7 +185,7 @@
 <li><div><b>Inventory</b><p>List every system, app, card and supplier that uses these keys.</p><small>For example, a spreadsheet of systems, which locks they use and who owns them.</small></div></li>
 <li><div><b>Planning</b><p>Rank systems by how long their data must stay secret and how exposed they are, then set dates.</p><small>For example, client records and payment messages first, internal tools later.</small></div></li>
 <li><div><b>Execution</b><p>Replace old locks with new ones, often running both together for a while so nothing breaks.</p><small>For example, turning on the new locks for the public website first.</small></div></li>
-<li><div><b>Testing</b><p>The new keys are bigger, so check speed, storage and connections with partners.</p><small>For example, a pilot between two systems before a full rollout.</small></div></li>
+<li><div><b>Testing</b><p>The new keys and signatures are bigger, so check speed, storage and connections with partners.</p><small>For example, a pilot between two systems before a full rollout.</small></div></li>
 <li><div><b>Validation</b><p>Confirm every system really switched, and keep watching in case a lock weakens later.</p><small>For example, an audit, plus a plan to change locks again if needed.</small></div></li>
 </ol>
 </section>

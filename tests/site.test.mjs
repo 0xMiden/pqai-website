@@ -114,5 +114,6 @@ assert.ok(checkPrimeSync(p)&&checkPrimeSync(q)&&p*q===n);
 test("the lock demo says which puzzles fall to a quantum computer and that Miden's lattice signatures rest on another",()=>{
 const demo=read("index.html").split('<div class="toy lock">')[1].split("</section>")[0];
 assert.match(demo,/elliptic curve/);
-assert.match(demo,/Miden also supports signatures built on[^<]*lattices[^<]*aren't known to solve/);
+assert.match(demo,/Miden also supports signatures built on[^<]*lattices, which have held up so far\./);
+assert.ok(!content().includes("aren't known to")&&!content().includes("private data that's already public"));
 });
