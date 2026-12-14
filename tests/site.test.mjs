@@ -91,3 +91,26 @@ test("PQAI is credited to Justin Drake's post the first time it appears",()=>{
 const body=read("index.html").split("<main>")[1];
 assert.match(body.slice(body.indexOf("PQAI")-200,body.indexOf("PQAI")+4),/Justin Drake.*<a href="https:\/\/x\.com\/drakefjustin\/status\/2127538864520671319"[^>]*>PQAI$/s);
 });
+
+// Loads guide.js against stand-in page elements that accept anything.
+function loadGuide(){
+const els={};
+const el=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.iterator?()=>[][Symbol.iterator]():k===Symbol.toPrimitive?()=>0:(t[k]??=el()),set:(t,k,v)=>(t[k]=v,true),apply:()=>el()});
+vm.runInContext(read("guide.js"),vm.createContext({document:{getElementById:id=>els[id]??=el()},setTimeout:f=>f(),clearTimeout(){}}));
+return els;
+}
+const isPrime=n=>{for(let d=2;d*d<=n;d++)if(n%d===0)return false;return n>1};
+
+test("the lock demo is about splitting a public number into two primes, with no hash in sight",()=>{
+const html=read("index.html");
+assert.ok(!html.includes("Type something secret")&&!read("guide.js").includes("scramble"));
+const els=loadGuide();
+for(let k=0;k<3;k++){
+const n=Number(els.num.textContent.replaceAll(",",""));
+els.quantum.onclick();
+const [p,q]=els.rq.textContent.match(/[\d,]+/g).map(s=>Number(s.replaceAll(",","")));
+assert.ok(isPrime(p)&&isPrime(q)&&p*q===n&&n>1e10,`${p} × ${q} should be the primes of ${n}`);
+els.again.onclick();
+assert.notEqual(els.rq.textContent.includes("×"),true);
+}
+});

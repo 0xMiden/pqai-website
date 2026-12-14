@@ -1,13 +1,15 @@
 {
 const $=id=>document.getElementById(id);
 
-// Lock demo: a toy fingerprint of the typed text, then two "races".
-const scramble=t=>{let h=2166136261,o="";for(const ch of t){h=Math.imul(h^ch.charCodeAt(0),16777619)>>>0;o+=h.toString(16).slice(0,4)}return o.slice(0,64)||"…"};
-const showScr=()=>{$("scr").textContent=scramble($("msg").value)};
-$("msg").addEventListener("input",()=>{showScr();["tn","tq"].forEach(k=>{$(k).style.transition="none";$(k).style.width="0"});$("rn").textContent="";$("rq").textContent=""});
-showScr();
-$("normal").onclick=()=>{$("tn").style.transition="width 3s linear";$("tn").style.width="3%";$("rn").textContent="Still working… estimated time: far longer than a lifetime."};
-$("quantum").onclick=()=>{$("tq").style.transition="width 1.6s ease";$("tq").style.width="100%";$("rq").textContent="Working…";setTimeout(()=>{$("rq").textContent="Opened: "+$("msg").value},1700)};
+// Lock demo: a public number made of two secret primes. Multiplying them is easy, splitting the result is the puzzle.
+const isPrime=n=>{for(let d=2;d*d<=n;d++)if(n%d===0)return false;return n>1};
+const prime=()=>{let n;do n=1e5+Math.floor(Math.random()*9e5);while(!isPrime(n));return n};
+const fmt=n=>n.toLocaleString("en-US");
+let p,q,tm;
+const newLock=()=>{clearTimeout(tm);p=prime();q=prime();$("num").textContent=fmt(p*q);["tn","tq"].forEach(k=>{$(k).style.transition="none";$(k).style.width="0"});$("rn").textContent="";$("rq").textContent=""};
+$("again").onclick=newLock;newLock();
+$("normal").onclick=()=>{$("tn").style.transition="width 3s linear";$("tn").style.width="3%";$("rn").textContent="Still trying… with a real key, this takes far longer than a lifetime."};
+$("quantum").onclick=()=>{$("tq").style.transition="width 1.6s ease";$("tq").style.width="100%";$("rq").textContent="Working…";tm=setTimeout(()=>{$("rq").textContent=`Found: ${fmt(p)} × ${fmt(q)}`},1700)};
 
 // Mosca's rule: secrecy years + switching years, compared with arrival years.
 const upd=()=>{
