@@ -27,6 +27,7 @@ dlg.innerHTML=`<form class="gate">
 <label for="ce">Work email</label><input id="ce" name="EMAIL" type="email" maxlength="200" autocomplete="email" required>
 <div class="two"><div><label for="cc">Company <span>optional</span></label><input id="cc" name="COMPANY" type="text" maxlength="200" autocomplete="organization"></div><div><label for="cr">Role <span>optional</span></label><input id="cr" name="ROLE" type="text" maxlength="200" autocomplete="organization-title"></div></div>
 <label for="cm">How can we help?</label><textarea id="cm" name="MESSAGE" rows="4" maxlength="500" required></textarea>
+<p class="note">We use your details to reply to you. <a href="https://www.miden.xyz/privacy" target="_blank" rel="noopener">Privacy policy</a></p>
 <p class="err" role="alert"></p>
 <div class="pa"><button class="go">Send</button><button class="x" type="button">Cancel</button></div>
 </form>`;

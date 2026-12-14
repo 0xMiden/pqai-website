@@ -129,3 +129,16 @@ const html=read("index.html");
 assert.match(html,/Hash functions and symmetric encryption[^<]*expected to hold/);
 assert.match(html,/ncsc\.gov\.uk\/news\/ncsc-statement-on-recent-post-quantum-cryptography-research/);
 });
+
+test("the readiness check banner opens the guide, above the contents, and matches the one further down",()=>{
+const html=read("index.html");
+const bans=html.match(/<section class="ban">.*?<\/section>/gs);
+assert.equal(bans.length,2);
+assert.equal(bans[0],bans[1]);
+assert.ok(html.indexOf(bans[0])<html.indexOf('<nav class="toc"'));
+assert.match(bans[0],/Five questions, one minute, and a clear list of where to start\..*href="readiness\.html"/s);
+});
+
+test("both forms link to Miden's privacy policy",()=>{
+for(const f of ["forms.js","readiness.js"])assert.match(read(f),/<a href="https:\/\/www\.miden\.xyz\/privacy" target="_blank" rel="noopener">Privacy policy<\/a>/,f);
+});

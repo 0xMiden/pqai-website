@@ -109,7 +109,7 @@ app.innerHTML=`<section class="scr">
 <form class="gate" id="gf">
 <label for="em">Work email</label><input id="em" name="EMAIL" type="email" maxlength="200" autocomplete="email" placeholder="name@yourbank.com" required>
 <div class="two"><div><label for="co">Company <span>optional</span></label><input id="co" name="COMPANY" type="text" maxlength="200" autocomplete="organization"></div><div><label for="ro">Role <span>optional</span></label><input id="ro" name="ROLE" type="text" maxlength="200" autocomplete="organization-title"></div></div>
-<label class="chk"><input name="OPT_IN" value="1" type="checkbox" required> I agree that Miden can contact me about post-quantum readiness. I can unsubscribe anytime.</label>
+<label class="chk"><input name="OPT_IN" value="1" type="checkbox" required> I agree that Miden can contact me about post-quantum readiness. I can unsubscribe anytime. <a href="https://www.miden.xyz/privacy" target="_blank" rel="noopener">Privacy policy</a></label>
 <button class="go">Show my results ›</button>
 </form>
 </div></section>`;
