@@ -68,3 +68,7 @@ test("the contact form asks for the fields the Brevo contact form has",()=>{
 const names=[...read("forms.js").matchAll(/<(?:input|textarea)\b[^>]*\bname="([A-Z_]+)"/g)].map(m=>m[1]);
 assert.deepEqual(names,["EMAIL","COMPANY","ROLE","MESSAGE"]);
 });
+
+test("the readiness email step sends the consent tick the way Brevo's opt-in field expects",()=>{
+assert.match(read("readiness.js"),/<input name="OPT_IN" value="1" type="checkbox" required>/);
+});
