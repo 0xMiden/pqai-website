@@ -38,45 +38,45 @@
 
 <nav class="toc" aria-label="Contents"><h2>In this guide</h2><ol>
 <li><a href="#what">What is post-quantum cryptography?</a></li>
-<li><a href="#problem">How digital locks work</a></li>
+<li><a href="#problem">How public-key cryptography works</a></li>
 <li><a href="#risks">What could go wrong</a></li>
 <li><a href="#exposed">Is your data already exposed?</a></li>
 <li><a href="#why">Why now</a></li>
-<li><a href="#chain">Crypto and stablecoins</a></li>
+<li><a href="#chain">Blockchains and stablecoins</a></li>
 <li><a href="#miden">How Miden helps</a></li>
 <li><a href="#voices">Five things the industry agrees on</a></li>
-<li><a href="#start">How institutions switch</a></li>
+<li><a href="#start">How institutions migrate</a></li>
 <li><a href="#faq">Questions people ask</a></li>
 <li><a href="#words">Words you'll hear</a></li>
 </ol></nav>
 
 <section class="brief" aria-label="Summary"><h2>The brief</h2><ul>
-<li>Quantum computers are expected to break the digital locks that protect most of finance today.</li>
-<li>Data copied today can be opened later, so the risk has already started for anything that must stay secret for years.</li>
-<li>New locks were published as official standards in 2024. Switching to them takes years.</li>
+<li>Quantum computers are expected to break the public-key cryptography that protects most of finance today.</li>
+<li>Encrypted data copied today can be decrypted later, so anything that must stay secret for years is already at risk.</li>
+<li>Post-quantum standards were published in 2024. Migrating to them takes years.</li>
 <li>In 2026, standards bodies, regulators and payment networks asked the industry to move faster.</li>
 </ul></section>
 
 <section class="sec" id="what">
 <p class="no"><b>1</b>Start here</p>
 <h2>What is post-quantum cryptography?</h2>
-<p>Cryptography is the maths behind the digital locks that protect your logins, payments and data. Post-quantum cryptography is a new generation of those locks, designed to stay safe even against quantum computers.</p>
+<p>Cryptography protects your logins, payments and data. Post-quantum cryptography is a new generation of algorithms designed to stay secure against quantum computers.</p>
 <div class="three">
-<div><b>Today's locks</b><p>Work well now, but a big enough quantum computer could open many of them.</p></div>
-<div><b>New locks</b><p>Published as official standards in 2024, built on different maths that has held up against quantum attacks so far.</p></div>
-<div><b>The job</b><p>Swap the old locks for new ones everywhere. That's the slow part, and it's why people are starting now.</p></div>
+<div><b>What's at risk</b><p>Public-key cryptography, used for signatures and key exchange. A powerful enough quantum computer could break it.</p></div>
+<div><b>What holds</b><p>Hash functions and symmetric encryption, the kind that protects stored data, are expected to hold.</p></div>
+<div><b>The job</b><p>Replace the vulnerable algorithms with the post-quantum standards published in 2024. That takes years, so people are starting now.</p></div>
 </div>
 </section>
 
 <section class="sec" id="problem" style="--c:#d9551b">
 <p class="no"><b>2</b>The basics</p>
-<h2>How digital locks work</h2>
-<p>Every time you log in or pay, your phone uses a secret key to prove it's really you. This creates a signature, a digital stamp. The system checks the stamp with a matching public key that anyone can see.</p>
-<p>It's safe because working out the secret key from the public one is a maths puzzle that today's computers can't solve in any practical amount of time.</p>
-<p>A big enough quantum computer could solve some of these puzzles much faster. With your secret key, someone could pretend to be you.</p>
-<figure class="fig"><svg viewBox="0 0 700 200" role="img" aria-label="Your phone signs a payment with a secret key and anyone can check it with the public key">
+<h2>How public-key cryptography works</h2>
+<p>Every time you log in or pay, your device uses a private key to prove it's really you. This creates a digital signature, which anyone can check with the matching public key.</p>
+<p>It's secure because deriving the private key from the public one means solving a mathematical problem that today's computers can't solve in any practical amount of time.</p>
+<p>A powerful enough quantum computer could solve these problems far faster. With your private key, someone could sign as you.</p>
+<figure class="fig"><svg viewBox="0 0 700 200" role="img" aria-label="Your phone signs a payment with a private key and anyone can check it with the public key">
 <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2e2b27"/></marker></defs>
-<rect x="20" y="60" width="170" height="80" rx="14" fill="#fff" stroke="#c4521c" stroke-width="2"/><text x="105" y="95" text-anchor="middle">Your phone</text><text x="105" y="118" text-anchor="middle" fill="#5c5c5c">secret key</text>
+<rect x="20" y="60" width="170" height="80" rx="14" fill="#fff" stroke="#c4521c" stroke-width="2"/><text x="105" y="95" text-anchor="middle">Your phone</text><text x="105" y="118" text-anchor="middle" fill="#5c5c5c">private key</text>
 <path d="M190 100h115" stroke="#2e2b27" stroke-width="2" marker-end="url(#ar)"/><text x="248" y="88" text-anchor="middle">signs</text>
 <rect x="315" y="60" width="150" height="80" rx="14" fill="#fdf3ec" stroke="#c4521c" stroke-width="2"/><text x="390" y="95" text-anchor="middle">Payment</text><text x="390" y="118" text-anchor="middle" fill="#5c5c5c">+ signature</text>
 <path d="M465 100h78" stroke="#2e2b27" stroke-width="2" marker-end="url(#ar)"/><text x="504" y="88" text-anchor="middle">checks</text>
@@ -84,29 +84,28 @@
 </svg><figcaption>Figure 1. How a digital signature works.</figcaption></figure>
 <div class="toy lock">
 <p class="lbl">Try it</p>
-<p class="ask">This public number is 617 digits long, the size of a real key. It is two secret prime numbers multiplied together. Find the two primes and you have the secret key.</p>
+<p class="ask">This 617-digit number is a real-size public key: two secret primes multiplied together. Whoever finds the primes has the private key.</p>
 <div class="num" id="num" aria-live="polite"></div>
 <div class="row"><button class="btn fill" id="normal" type="button">Try a normal computer</button><button class="btn" id="quantum" type="button">Try a quantum computer</button></div>
 <div class="lane"><span>Normal computer</span><div class="trk"><i id="tn" style="background:#5f7f88"></i></div></div><p class="out" id="rn" aria-live="polite"></p>
 <div class="lane"><span>Quantum computer</span><div class="trk"><i id="tq" style="background:#c4521c"></i></div></div><p class="out" id="rq" aria-live="polite"></p>
-<p class="note">We made this number for the demo, so we know its two primes. No quantum computer can do this today, and nobody knows exactly when one will. Estimates for a big enough one range from hours to days. Most crypto wallets use elliptic curve keys, a different puzzle that a quantum computer would solve the same way.</p>
-<p class="note">Miden also supports signatures built on a third kind of puzzle, called lattices, which have held up so far.</p>
+<p class="note">We made this number, so we know its primes. No quantum computer can do this today, and nobody knows when one will. Most blockchain wallets use elliptic curve keys, a different problem that falls to the same quantum method. Miden also supports lattice-based signatures, a third kind of problem that has held up so far.</p>
 </div>
 </section>
 
 <section class="sec" id="risks" style="--c:#6b2a55">
 <p class="no"><b>3</b>The risks</p>
 <h2>What could go wrong</h2>
-<p>If today's locks break, a stolen key opens a lot of doors. Three things become possible:</p>
-<ul><li>Someone could pretend to be you, approving payments or logging in with your identity.</li><li>Private records, contracts and messages could be read.</li><li>Anything copied in the past could be unlocked too, even years later.</li></ul>
-<p>That last one is the sneaky part. It's called harvest now, decrypt later: someone copies locked data today and waits until they can open it.</p>
-<figure class="fig"><svg viewBox="0 0 700 180" role="img" aria-label="Data copied today is stored for years and unlocked later">
-<rect x="20" y="40" width="180" height="100" rx="14" fill="#fff" stroke="#6b2a55" stroke-width="2"/><text x="110" y="82" text-anchor="middle">Today</text><text x="110" y="106" text-anchor="middle" fill="#5c5c5c">locked data copied</text>
+<p>If public-key cryptography breaks, three things become possible:</p>
+<ul><li>Someone could sign as you: approve payments or log in with your identity.</li><li>Private records, contracts and messages could be decrypted.</li><li>Data copied in the past could be decrypted too, even years later.</li></ul>
+<p>The last one is called harvest now, decrypt later: someone copies encrypted data today and waits until they can decrypt it.</p>
+<figure class="fig"><svg viewBox="0 0 700 180" role="img" aria-label="Data copied today is stored for years and decrypted later">
+<rect x="20" y="40" width="180" height="100" rx="14" fill="#fff" stroke="#6b2a55" stroke-width="2"/><text x="110" y="82" text-anchor="middle">Today</text><text x="110" y="106" text-anchor="middle" fill="#5c5c5c">encrypted data copied</text>
 <path d="M200 90h90" stroke="#2e2b27" stroke-width="2" stroke-dasharray="5 6"/>
 <rect x="290" y="40" width="140" height="100" rx="14" fill="#fbf8f4" stroke="#6b2a55" stroke-width="2"/><text x="360" y="82" text-anchor="middle">Stored</text><text x="360" y="106" text-anchor="middle" fill="#5c5c5c">for years</text>
 <path d="M430 90h90" stroke="#2e2b27" stroke-width="2" stroke-dasharray="5 6"/>
-<rect x="520" y="40" width="160" height="100" rx="14" fill="#6b2a55"/><text x="600" y="82" text-anchor="middle" style="fill:#fff">Later</text><text x="600" y="106" text-anchor="middle" style="fill:#fff">unlocked</text></svg><figcaption>Figure 2. Harvest now, decrypt later.</figcaption></figure>
-<div class="box"><h3>Why it matters to you</h3><p>Logins, card payments, bank transfers and crypto wallets all rely on these same kinds of keys.</p></div>
+<rect x="520" y="40" width="160" height="100" rx="14" fill="#6b2a55"/><text x="600" y="82" text-anchor="middle" style="fill:#fff">Later</text><text x="600" y="106" text-anchor="middle" style="fill:#fff">decrypted</text></svg><figcaption>Figure 2. Harvest now, decrypt later.</figcaption></figure>
+<div class="box"><h3>Why it matters to you</h3><p>Logins, card payments, bank transfers and blockchain wallets all rely on public-key cryptography.</p></div>
 </section>
 
 <section class="ban"><div><h2>How exposed is your institution?</h2><p>Five quick questions, about a minute, and a clear list of where to start.</p></div><a class="cta" href="readiness.html">Take the readiness check ›</a></section>
@@ -114,12 +113,12 @@
 <section class="sec" id="exposed" style="--c:#25386e">
 <p class="no"><b>4</b>Harvest now, decrypt later</p>
 <h2>Is your data already exposed?</h2>
-<p>There's a simple rule of thumb experts use. Add up how long your data must stay secret and how long it would take you to switch to new locks. If that's longer than the time until a quantum computer arrives, your data is already at risk.</p>
+<p>A common rule of thumb: add how long your data must stay secret to how long your migration would take. If the total is longer than the time until a quantum computer arrives, your data is already at risk.</p>
 <div class="toy">
 <p class="lbl">Try it</p>
 <div class="sl">
 <label for="s1">How long must your data stay secret? <output id="o1"></output></label><input id="s1" type="range" min="1" max="30" value="10">
-<label for="s2">How long would switching take? <output id="o2"></output></label><input id="s2" type="range" min="1" max="15" value="5">
+<label for="s2">How long would migrating take? <output id="o2"></output></label><input id="s2" type="range" min="1" max="15" value="5">
 <label for="s3">Imagine a quantum computer arrives in <output id="o3"></output></label><input id="s3" type="range" min="3" max="25" value="10">
 </div>
 <div class="verdict" id="vd" aria-live="polite"></div>
@@ -130,16 +129,16 @@
 <section class="sec" id="why" style="--c:#3f6e3c">
 <p class="no"><b>5</b>Why now</p>
 <h2>Why now, and not in ten years?</h2>
-<p>Nobody knows the exact day a quantum computer will be strong enough. People are acting now for three reasons:</p>
-<ul><li>Data stolen today can be opened later, so waiting doesn't keep it safe.</li><li>Changing locks takes years, because banks have keys in apps, cards, systems and dozens of suppliers.</li><li>The dates moved closer. In October 2026, NIST, the US standards body, published its final plan: today's main locks are phased out after 2030 and banned after 2035. In early December, US security agencies urged a faster switch, NIST said an even faster timetable is coming, and AI companies reported weaknesses they'd found in some of today's cryptography. Preparing for both quantum computers and AI code breaking is what Ethereum's Justin Drake calls <a href="https://x.com/drakefjustin/status/2127538864520671319" target="_blank" rel="noopener">PQAI</a>: post-quantum and post-AI.</li></ul>
+<p>Nobody knows when a quantum computer will be powerful enough. People are acting now for three reasons:</p>
+<ul><li>Data copied today can be decrypted later, so waiting doesn't keep it safe.</li><li>Migration takes years, because banks have keys in apps, cards, systems and dozens of suppliers.</li><li>The dates moved closer. In October 2026, NIST, the US standards body, published its final plan: today's public-key algorithms are phased out after 2030 and banned after 2035. In early December, US security agencies urged a faster migration, NIST said a faster timetable is coming, and AI companies reported weaknesses they'd found in some of today's cryptography. Preparing for both quantum computers and AI-assisted attacks is what Ethereum's Justin Drake calls <a href="https://x.com/drakefjustin/status/2127538864520671319" target="_blank" rel="noopener">PQAI</a>: post-quantum and post-AI.</li></ul>
 <div class="tl"><p class="lbl">Tap a date</p><div class="dots" id="dots" role="tablist" aria-label="Timeline"></div><div class="panel" id="panel" role="tabpanel" aria-live="polite"></div></div>
 </section>
 
 <section class="sec" id="chain" style="--c:#c9741f">
-<p class="no"><b>6</b>Crypto and stablecoins</p>
-<h2>What this means for crypto</h2>
-<p>Crypto wallets use the same kind of keys. On many blockchains, your public key becomes visible the first time you send a payment, and that record stays public forever. A key exposed today could be targeted once quantum computers arrive.</p>
-<p>Balances and amounts on public blockchains are permanent too, so anything visible now stays visible.</p>
+<p class="no"><b>6</b>Blockchains and stablecoins</p>
+<h2>What this means for blockchains</h2>
+<p>Blockchain wallets use the same public-key cryptography. On many chains, your public key becomes visible the first time you send a payment and stays on the public record forever. Once quantum computers arrive, a visible public key is enough to forge your signature.</p>
+<p>A separate problem exists already, with no quantum computer needed: balances and amounts on public chains are visible to everyone, permanently.</p>
 <div class="toy">
 <p class="lbl">Compare</p>
 <div class="sw" role="group" aria-label="Compare"><button type="button" id="pub" aria-pressed="true">Typical public blockchain</button><button type="button" id="mid" aria-pressed="false">Miden, private account</button></div>
@@ -155,9 +154,9 @@
 <h2>Private finance, built for the post-quantum era.</h2>
 <p>Miden is a network for payments and assets where balances stay private and each application decides who can see what. It was designed with quantum computers in mind from the start.</p>
 <div class="pts">
-<div><h3>Quantum-resistant proofs</h3><p>Every Miden transaction is checked with hash-based proofs, a kind of maths believed to resist quantum attacks.</p></div>
-<div><h3>Private data stays off the public record</h3><p>Transactions can be proven on the user's own device, so the network confirms they're valid without seeing balances or amounts. There's less data out there to harvest.</p></div>
-<div><h3>Switch locks without moving money</h3><p>Accounts in Bread, Miden's wallet, can already switch to Falcon, a post-quantum signature, while keeping the same address.</p></div>
+<div><h3>Quantum-resistant proofs</h3><p>Every Miden transaction is verified with hash-based proofs. They rely only on hash functions, the most conservative foundation in post-quantum cryptography.</p></div>
+<div><h3>Private data stays off the public record</h3><p>Transactions can be proven on the user's own device, so the network verifies them without seeing balances or amounts. There is less data to harvest.</p></div>
+<div><h3>New signature scheme, same address</h3><p>Accounts in Bread, Miden's wallet, can already switch to Falcon, a lattice-based post-quantum signature, and keep the same address.</p></div>
 </div>
 <div class="acts"><a class="cta" href="https://www.miden.xyz/blog/miden-pqai-roadmap">Read our PQAI roadmap</a><a class="cta ghost" href="mailto:bd@miden.team" data-contact>Talk to Miden</a></div>
 <small>Some parts, like validator signatures, encryption of private payment details and bridges, are still in progress. The roadmap shows what's done and what's next.</small>
@@ -166,52 +165,52 @@
 <section class="sec" id="voices" style="--c:#5f7f88">
 <p class="no"><b>7</b>Our read on the industry</p>
 <h2>Five things the industry agrees on</h2>
-<p>We read what regulators, payment networks and standards bodies published this year. Beyond the headlines, the same five points keep coming up, and they say a lot about how this will play out.</p>
+<p>We read what regulators, payment networks and standards bodies published this year. The same five points keep coming up.</p>
 <ol class="takes">
-<li class="take"><div><h3>The list comes before the fix</h3><p>The plans we read start by finding where the old locks are. A joint report from Europol's financial forum, FS-ISAC and a Canadian working group calls an inventory of everything that relies on these keys a critical first step, and Saudi Arabia's central bank made it a deadline. Institutions that skip it end up guessing what to protect.</p><a href="https://www.europol.europa.eu/cms/sites/default/files/documents/Post-quantum-cryptography-report.pdf" target="_blank" rel="noopener">Europol and FS-ISAC ↗</a></div></li>
-<li class="take"><div><h3>Your suppliers set your speed</h3><p>Banks can't switch alone. The G7 roadmap treats cryptography as a supply chain issue: hardware, cloud, card and core banking providers all have to move first or together. The slowest supplier often decides the real deadline.</p><a href="https://www.gov.uk/government/publications/advancing-a-coordinated-roadmap-for-the-transition-to-post-quantum-cryptography-in-the-financial-sector" target="_blank" rel="noopener">G7 Cyber Expert Group ↗</a></div></li>
-<li class="take"><div><h3>It's a habit, not a one-off project</h3><p>New AI research showed that locks can weaken faster than planned. NIST asked the field to rethink how long today's locks will last, and payment networks like Mastercard treat the ability to keep changing locks as a core principle. The goal is being able to switch again.</p><a href="https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security" target="_blank" rel="noopener">NIST ↗</a><a href="https://www.mastercard.com/content/dam/mccom/shared/news-and-trends/insights/2026/quantum-whitepaper/Quantum-readiness-whitepaper.pdf" target="_blank" rel="noopener">Mastercard ↗</a></div></li>
-<li class="take"><div><h3>Long-lived data goes first</h3><p>The same report ranks each use by how long its data must stay secret, how exposed it is and how bad a breach would be. Records that must stay private for a decade are already at risk today, while a password that changes monthly can wait.</p><a href="https://www.europol.europa.eu/cms/sites/default/files/documents/Post-quantum-cryptography-report.pdf" target="_blank" rel="noopener">Europol and FS-ISAC ↗</a></div></li>
-<li class="take"><div><h3>Privacy is the missing piece</h3><p>Much of the guidance focuses on replacing signatures and securing connections. Fewer ask what happens to encrypted data that is recorded forever, as on a blockchain, where anyone can copy it now and open it later. That's the part we think deserves far more attention, and it's why Miden keeps sensitive data off the public record.</p><a href="#miden">Miden's view ↑</a></div></li>
+<li class="take"><div><h3>The inventory comes first</h3><p>Every plan we read starts by finding where vulnerable cryptography is used. A joint report from Europol's financial forum, FS-ISAC and a Canadian working group calls this inventory a critical first step, and Saudi Arabia's central bank made it a deadline.</p><a href="https://www.europol.europa.eu/cms/sites/default/files/documents/Post-quantum-cryptography-report.pdf" target="_blank" rel="noopener">Europol and FS-ISAC ↗</a></div></li>
+<li class="take"><div><h3>Your suppliers set your pace</h3><p>Banks can't migrate alone. The G7 roadmap treats cryptography as a supply chain issue: hardware, cloud, card and core banking providers all have to move first or together. The slowest supplier often sets the real deadline.</p><a href="https://www.gov.uk/government/publications/advancing-a-coordinated-roadmap-for-the-transition-to-post-quantum-cryptography-in-the-financial-sector" target="_blank" rel="noopener">G7 Cyber Expert Group ↗</a></div></li>
+<li class="take"><div><h3>Be ready to migrate again</h3><p>In late November, Anthropic published a theoretical quantum attack on the lattice problems behind the new standards. The UK's NCSC says it is far beyond any realistic computer and NIST stands by its standards, but the lesson holds: be able to change algorithms again. Payment networks like Mastercard treat that ability, called crypto-agility, as a core principle.</p><a href="https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research" target="_blank" rel="noopener">NCSC ↗</a><a href="https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security" target="_blank" rel="noopener">NIST ↗</a><a href="https://www.mastercard.com/content/dam/mccom/shared/news-and-trends/insights/2026/quantum-whitepaper/Quantum-readiness-whitepaper.pdf" target="_blank" rel="noopener">Mastercard ↗</a></div></li>
+<li class="take"><div><h3>Long-lived data goes first</h3><p>The same report ranks each use by how long its data must stay secret, how exposed it is and how bad a breach would be. Records that must stay private for a decade are at risk today. A password that changes monthly can wait.</p><a href="https://www.europol.europa.eu/cms/sites/default/files/documents/Post-quantum-cryptography-report.pdf" target="_blank" rel="noopener">Europol and FS-ISAC ↗</a></div></li>
+<li class="take"><div><h3>Privacy gets too little attention</h3><p>Most guidance covers replacing signatures and securing connections. Less of it asks what happens to encrypted data that is recorded forever, as on a blockchain, where anyone can copy it now and decrypt it later. That is why Miden keeps sensitive data off the public record.</p><a href="#miden">Miden's view ↑</a></div></li>
 </ol>
 </section>
 
 <section class="sec" id="start" style="--c:#3f6e3c">
 <p class="no"><b>8</b>How it's done</p>
-<h2>How institutions switch to new locks</h2>
-<p>The G7's financial cyber experts describe the journey in six stages. Every organization is at a different point, and many have only just started.</p>
+<h2>How institutions migrate</h2>
+<p>The G7's financial cyber experts describe six stages. Every organization is at a different point, and many have only just started.</p>
 <ol class="stages">
-<li><div><b>Awareness</b><p>Leaders and teams learn what quantum computers and AI mean for their locks.</p><small>For example, a short briefing for the board and the security team.</small></div></li>
-<li><div><b>Inventory</b><p>List every system, app, card and supplier that uses these keys.</p><small>For example, a spreadsheet of systems, which locks they use and who owns them.</small></div></li>
+<li><div><b>Awareness</b><p>Leaders and teams learn what quantum computers and AI mean for their cryptography.</p><small>For example, a short briefing for the board and the security team.</small></div></li>
+<li><div><b>Inventory</b><p>List every system, app, card and supplier that uses public-key cryptography.</p><small>For example, a spreadsheet of systems, the algorithms they use and who owns them.</small></div></li>
 <li><div><b>Planning</b><p>Rank systems by how long their data must stay secret and how exposed they are, then set dates.</p><small>For example, client records and payment messages first, internal tools later.</small></div></li>
-<li><div><b>Execution</b><p>Replace old locks with new ones, often running both together for a while so nothing breaks.</p><small>For example, turning on the new locks for the public website first.</small></div></li>
+<li><div><b>Execution</b><p>Replace vulnerable algorithms with post-quantum ones, often running both together for a while so nothing breaks.</p><small>For example, enabling post-quantum key exchange on the public website first.</small></div></li>
 <li><div><b>Testing</b><p>The new keys and signatures are bigger, so check speed, storage and connections with partners.</p><small>For example, a pilot between two systems before a full rollout.</small></div></li>
-<li><div><b>Validation</b><p>Confirm every system really switched, and keep watching in case a lock weakens later.</p><small>For example, an audit, plus a plan to change locks again if needed.</small></div></li>
+<li><div><b>Validation</b><p>Confirm every system really migrated, and keep watching in case an algorithm weakens later.</p><small>For example, an audit, plus a plan to migrate again if needed.</small></div></li>
 </ol>
 </section>
 
 <section class="sec faq" id="faq">
 <p class="no"><b>9</b>Questions</p>
 <h2>Questions people ask</h2>
-<details><summary>Is my money at risk today?</summary><p>No. Officials and the companies involved say the December findings are not an immediate threat, and nothing shows that people's online banking is at risk today. The concern is about the coming years, and about data copied now being opened later.</p></details>
-<details><summary>Do quantum computers exist?</summary><p>Yes, but today's are far too small to break the locks used in banking. Nobody knows exactly when one will be big enough, which is why experts plan ahead.</p></details>
+<details><summary>Is my money at risk today?</summary><p>No. Officials and the companies involved say the December findings are not an immediate threat, and nothing shows that people's online banking is at risk today. The concern is the coming years, and data copied now being decrypted later.</p></details>
+<details><summary>Do quantum computers exist?</summary><p>Yes, but today's are far too small to break the cryptography used in banking. Nobody knows when one will be powerful enough, which is why experts plan ahead.</p></details>
 <details><summary>Is this just hype?</summary><p>The timing is uncertain, but the plans are real. Standards were published in 2024, governments set dates in 2026, and some regulators, like Saudi Arabia's central bank, already have deadlines for banks.</p></details>
-<details><summary>What does AI have to do with it?</summary><p>AI is getting good at finding weak spots in maths. In December 2026, AI companies reported weaknesses in some of today's cryptography. Getting ready for both quantum computers and smarter code-breaking tools is sometimes called PQAI: post-quantum and post-AI.</p></details>
-<details><summary>Does this affect crypto too?</summary><p>Yes. Crypto wallets use the same kind of keys, and blockchain records are permanent. Anything exposed on a public chain today stays exposed.</p></details>
+<details><summary>What does AI have to do with it?</summary><p>AI is getting good at finding weaknesses in the mathematics behind cryptography. In December 2026, AI companies reported weaknesses in some of today's cryptography. Preparing for both quantum computers and AI-assisted attacks is called PQAI: post-quantum and post-AI.</p></details>
+<details><summary>Does this affect blockchains too?</summary><p>Yes. Wallets use the same public-key cryptography, and blockchain records are permanent. A public key exposed today stays exposed.</p></details>
 </section>
 
 <section class="sec" id="words">
 <p class="no"><b>10</b>Glossary</p>
 <h2>Words you'll hear</h2>
 <dl class="gl">
-<div><dt>Encryption</dt><dd>Scrambling information so only someone with the right key can read it.</dd></div>
-<div><dt>Public and secret key</dt><dd>A matched pair. You share the public one; the secret one proves it's you.</dd></div>
-<div><dt>Signature</dt><dd>A digital stamp made with your secret key that proves a payment came from you.</dd></div>
-<div><dt>Quantum computer</dt><dd>A new kind of computer that can solve certain maths puzzles far faster.</dd></div>
-<div><dt>Post-quantum cryptography</dt><dd>New locks designed to stay safe even against quantum computers.</dd></div>
-<div><dt>Harvest now, decrypt later</dt><dd>Copying locked data today to open it once the tools exist.</dd></div>
-<div><dt>Crypto-agility</dt><dd>Being able to swap one lock for another without rebuilding everything.</dd></div>
-<div><dt>PQAI</dt><dd>Post-quantum and post-AI: preparing for quantum computers and AI-powered code breaking.</dd></div>
+<div><dt>Encryption</dt><dd>Encoding information so only someone with the right key can read it.</dd></div>
+<div><dt>Public and private key</dt><dd>A matched pair. You share the public one; the private one proves it's you.</dd></div>
+<div><dt>Signature</dt><dd>Proof, made with your private key, that a payment came from you.</dd></div>
+<div><dt>Quantum computer</dt><dd>A new kind of computer that solves certain mathematical problems far faster.</dd></div>
+<div><dt>Post-quantum cryptography</dt><dd>Algorithms designed to stay secure against quantum computers.</dd></div>
+<div><dt>Harvest now, decrypt later</dt><dd>Copying encrypted data today to decrypt it once the tools exist.</dd></div>
+<div><dt>Crypto-agility</dt><dd>Being able to replace one algorithm with another without rebuilding everything.</dd></div>
+<div><dt>PQAI</dt><dd>Post-quantum and post-AI: preparing for quantum computers and AI-assisted attacks.</dd></div>
 <div><dt>Hash</dt><dd>A one-way fingerprint of data that is easy to make and practically impossible to reverse.</dd></div>
 <div><dt>Zero-knowledge proof</dt><dd>Proving something is true without showing the details behind it.</dd></div>
 </dl>
