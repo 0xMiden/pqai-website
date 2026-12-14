@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Post-Quantum Security, Explained | Miden</title>
+<meta name="description" content="A plain-language guide to post-quantum and post-AI security: what it is, what could go wrong, and why the people who protect money are acting now.">
+<meta property="og:title" content="Post-Quantum Security, Explained">
+<meta property="og:description" content="What it is, what could go wrong, and why the people who protect money are acting now, in plain words.">
+<meta property="og:image" content="https://pqai.miden.xyz/img/og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="fonts/SeasonMix-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/soehne-buch.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+<a href="https://miden.xyz"><img src="img/miden-logo.svg" alt="Miden" width="84" height="26"></a>
+<nav aria-label="Site"><ul>
+<li><a href="index.html" aria-current="page">Guide</a></li>
+<li><a href="readiness.html">Readiness check</a></li>
+<li><a href="https://www.miden.xyz/blog/miden-pqai-roadmap">Roadmap</a></li>
+</ul></nav>
+</header>
+
+<main>
+<div class="cover">
+<div class="l">
+<h1><span class="nb">Post-quantum</span> security, <span class="hl">explained.</span></h1>
+<p class="sub">What it is, what could go wrong, and why the people who protect money are acting now, in plain words.</p>
+</div>
+<div class="r" aria-hidden="true"><svg viewBox="0 0 400 420" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="rgba(255,255,255,.75)" stroke-width="1.2"><rect x="110" y="140" width="180" height="150" rx="16"/><path d="M150 140v-40a50 50 0 0 1 100 0v40"/><circle cx="200" cy="205" r="16"/><path d="M200 221v32"/><circle cx="200" cy="215" r="150" stroke-dasharray="3 6"/><circle cx="200" cy="215" r="110" stroke-dasharray="1 5"/><path d="M40 360h320M40 380h320" stroke-dasharray="2 6"/><rect x="300" y="40" width="70" height="50" stroke-dasharray="2 4"/></g></svg></div>
+</div>
+
+<nav class="toc" aria-label="Contents"><h2>In this guide</h2><ol>
+<li><a href="#what">What is post-quantum cryptography?</a></li>
+<li><a href="#problem">How digital locks work</a></li>
+<li><a href="#risks">What could go wrong</a></li>
+<li><a href="#exposed">Is your data already exposed?</a></li>
+<li><a href="#why">Why now</a></li>
+<li><a href="#chain">Crypto and stablecoins</a></li>
+<li><a href="#miden">How Miden helps</a></li>
+<li><a href="#voices">Five things the industry agrees on</a></li>
+<li><a href="#start">How institutions switch</a></li>
+<li><a href="#faq">Questions people ask</a></li>
+<li><a href="#words">Words you'll hear</a></li>
+</ol></nav>
+
+<section class="brief" aria-label="Summary"><h2>The brief</h2><ul>
+<li>Quantum computers are expected to break the digital locks that protect most of finance today.</li>
+<li>Data copied today can be opened later, so the risk has already started for anything that must stay secret for years.</li>
+<li>New locks were published as official standards in 2024. Switching to them takes years.</li>
+<li>In 2026, standards bodies, regulators and payment networks asked the industry to move faster.</li>
+</ul></section>
+
+<section class="sec" id="what">
+<p class="no"><b>1</b>Start here</p>
+<h2>What is post-quantum cryptography?</h2>
+<p>Cryptography is the maths behind the digital locks that protect your logins, payments and data. Post-quantum cryptography is a new generation of those locks, designed to stay safe even against quantum computers.</p>
+<div class="three">
+<div><b>Today's locks</b><p>Work well now, but a big enough quantum computer could open many of them.</p></div>
+<div><b>New locks</b><p>Published as official standards in 2024, built on different maths that quantum computers aren't known to crack.</p></div>
+<div><b>The job</b><p>Swap the old locks for new ones everywhere. That's the slow part, and it's why people are starting now.</p></div>
+</div>
+</section>
+
+<section class="sec" id="problem" style="--c:#d9551b">
+<p class="no"><b>2</b>The basics</p>
+<h2>How digital locks work</h2>
+<p>Every time you log in or pay, your phone uses a secret key to prove it's really you. This creates a signature, a digital stamp. The system checks the stamp with a matching public key that anyone can see.</p>
+<p>It's safe because working out the secret key from the public one is a maths puzzle that today's computers can't solve in any practical amount of time.</p>
+<p>A big enough quantum computer could solve some of these puzzles much faster. With your secret key, someone could pretend to be you.</p>
+<figure class="fig"><svg viewBox="0 0 700 200" role="img" aria-label="Your phone signs a payment with a secret key and anyone can check it with the public key">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2e2b27"/></marker></defs>
+<rect x="20" y="60" width="170" height="80" rx="14" fill="#fff" stroke="#c4521c" stroke-width="2"/><text x="105" y="95" text-anchor="middle">Your phone</text><text x="105" y="118" text-anchor="middle" fill="#5c5c5c">secret key</text>
+<path d="M190 100h115" stroke="#2e2b27" stroke-width="2" marker-end="url(#ar)"/><text x="248" y="88" text-anchor="middle">signs</text>
+<rect x="315" y="60" width="150" height="80" rx="14" fill="#fdf3ec" stroke="#c4521c" stroke-width="2"/><text x="390" y="95" text-anchor="middle">Payment</text><text x="390" y="118" text-anchor="middle" fill="#5c5c5c">+ signature</text>
+<path d="M465 100h78" stroke="#2e2b27" stroke-width="2" marker-end="url(#ar)"/><text x="504" y="88" text-anchor="middle">checks</text>
+<rect x="550" y="60" width="130" height="80" rx="14" fill="#fff" stroke="#25386e" stroke-width="2"/><text x="615" y="95" text-anchor="middle">Anyone</text><text x="615" y="118" text-anchor="middle" fill="#5c5c5c">public key</text>
+</svg><figcaption>Figure 1. How a digital signature works.</figcaption></figure>
+<div class="toy lock">
+<p class="lbl">Try it</p>
+<label for="msg">Type something secret</label><input id="msg" value="Pay supplier 25,000" maxlength="40">
+<div class="scramble" id="scr" aria-live="polite"></div>
+<div class="row"><button class="btn fill" id="normal" type="button">Open it with a normal computer</button><button class="btn" id="quantum" type="button">Open it with a quantum computer</button></div>
+<div class="lane"><span>Normal computer</span><div class="trk"><i id="tn" style="background:#5f7f88"></i></div></div><p class="out" id="rn" aria-live="polite"></p>
+<div class="lane"><span>Quantum computer</span><div class="trk"><i id="tq" style="background:#c4521c"></i></div></div><p class="out" id="rq" aria-live="polite"></p>
+<p class="note">A simplified demo. No quantum computer can do this today, and nobody knows exactly when one will.</p>
+</div>
+</section>
+
+<section class="sec" id="risks" style="--c:#6b2a55">
+<p class="no"><b>3</b>The risks</p>
+<h2>What could go wrong</h2>
+<p>If today's locks break, a stolen key opens a lot of doors. Three things become possible:</p>
+<ul><li>Someone could pretend to be you, approving payments or logging in with your identity.</li><li>Private records, contracts and messages could be read.</li><li>Anything copied in the past could be unlocked too, even years later.</li></ul>
+<p>That last one is the sneaky part. It's called harvest now, decrypt later: someone copies locked data today and waits until they can open it.</p>
+<figure class="fig"><svg viewBox="0 0 700 180" role="img" aria-label="Data copied today is stored for years and unlocked later">
+<rect x="20" y="40" width="180" height="100" rx="14" fill="#fff" stroke="#6b2a55" stroke-width="2"/><text x="110" y="82" text-anchor="middle">Today</text><text x="110" y="106" text-anchor="middle" fill="#5c5c5c">locked data copied</text>
+<path d="M200 90h90" stroke="#2e2b27" stroke-width="2" stroke-dasharray="5 6"/>
+<rect x="290" y="40" width="140" height="100" rx="14" fill="#fbf8f4" stroke="#6b2a55" stroke-width="2"/><text x="360" y="82" text-anchor="middle">Stored</text><text x="360" y="106" text-anchor="middle" fill="#5c5c5c">for years</text>
+<path d="M430 90h90" stroke="#2e2b27" stroke-width="2" stroke-dasharray="5 6"/>
+<rect x="520" y="40" width="160" height="100" rx="14" fill="#6b2a55"/><text x="600" y="82" text-anchor="middle" style="fill:#fff">Later</text><text x="600" y="106" text-anchor="middle" style="fill:#fff">unlocked</text></svg><figcaption>Figure 2. Harvest now, decrypt later.</figcaption></figure>
+<div class="box"><h3>Why it matters to you</h3><p>Logins, card payments, bank transfers and crypto wallets all rely on these same kinds of keys.</p></div>
+</section>
+
+<section class="ban"><div><h2>How exposed is your institution?</h2><p>Five quick questions, about a minute, and a clear list of where to start.</p></div><a class="cta" href="readiness.html">Take the readiness check ›</a></section>
+
+<section class="sec" id="exposed" style="--c:#25386e">
+<p class="no"><b>4</b>Harvest now, decrypt later</p>
+<h2>Is your data already exposed?</h2>
+<p>There's a simple rule of thumb experts use. Add up how long your data must stay secret and how long it would take you to switch to new locks. If that's longer than the time until a quantum computer arrives, your data is already at risk.</p>
+<div class="toy">
+<p class="lbl">Try it</p>
+<div class="sl">
+<label for="s1">How long must your data stay secret? <output id="o1"></output></label><input id="s1" type="range" min="1" max="30" value="10">
+<label for="s2">How long would switching take? <output id="o2"></output></label><input id="s2" type="range" min="1" max="15" value="5">
+<label for="s3">Imagine a quantum computer arrives in <output id="o3"></output></label><input id="s3" type="range" min="3" max="25" value="10">
+</div>
+<div class="verdict" id="vd" aria-live="polite"></div>
+<p class="note">Nobody knows when a quantum computer will arrive, so try different years. This rule is known as Mosca's theorem.</p>
+</div>
+</section>
+
+<section class="sec" id="why" style="--c:#3f6e3c">
+<p class="no"><b>5</b>Why now</p>
+<h2>Why now, and not in ten years?</h2>
+<p>Nobody knows the exact day a quantum computer will be strong enough. People are acting now for three reasons:</p>
+<ul><li>Data stolen today can be opened later, so waiting doesn't keep it safe.</li><li>Changing locks takes years, because banks have keys in apps, cards, systems and dozens of suppliers.</li><li>The dates moved closer. In October 2026, NIST, the US standards body, published its final plan: today's main locks are phased out after 2030 and banned after 2035. In early December, US security agencies urged a faster switch, AI companies reported weaknesses they'd found in some of today's cryptography, and NIST said an even faster timetable is coming.</li></ul>
+<div class="tl"><p class="lbl">Tap a date</p><div class="dots" id="dots" role="tablist" aria-label="Timeline"></div><div class="panel" id="panel" role="tabpanel" aria-live="polite"></div></div>
+</section>
+
+<section class="sec" id="chain" style="--c:#c9741f">
+<p class="no"><b>6</b>Crypto and stablecoins</p>
+<h2>What this means for crypto</h2>
+<p>Crypto wallets use the same kind of keys. On many blockchains, your public key becomes visible the first time you send a payment, and that record stays public forever. A key exposed today could be targeted once quantum computers arrive.</p>
+<p>Balances and amounts on public blockchains are permanent too, so anything visible now stays visible.</p>
+<div class="toy">
+<p class="lbl">Compare</p>
+<div class="sw" role="group" aria-label="Compare"><button type="button" id="pub" aria-pressed="true">Typical public blockchain</button><button type="button" id="mid" aria-pressed="false">Miden, private account</button></div>
+<div class="see" id="see" aria-live="polite"><div>Your public key<em></em></div><div>Who you paid<em></em></div><div>How much<em></em></div><div>Your balance<em></em></div></div>
+<p class="note" id="cnote"></p>
+</div>
+</section>
+
+<section class="miden" id="miden">
+<div class="art" aria-hidden="true"><svg viewBox="0 0 400 420" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="rgba(255,255,255,.8)" stroke-width="1.2"><rect x="120" y="150" width="160" height="130" rx="14"/><path d="M155 150v-36a45 45 0 0 1 90 0v36"/><path d="M175 215l18 18 34-36" stroke-width="2.5"/><circle cx="200" cy="215" r="140" stroke-dasharray="3 6"/><circle cx="200" cy="215" r="100" stroke-dasharray="1 5"/></g></svg></div>
+<div class="tx">
+<p class="k">How Miden helps</p>
+<h2>Private finance, built for the post-quantum era.</h2>
+<p>Miden is a network for payments and assets where balances stay private and supervisors can still check what they need. It was designed with quantum computers in mind from the start.</p>
+<div class="pts">
+<div><h3>Quantum-resistant proofs</h3><p>Every Miden transaction is checked with hash-based proofs, a kind of maths believed to resist quantum attacks.</p></div>
+<div><h3>Private data stays off the public record</h3><p>Transactions are proven on the user's own device, so the network confirms they're valid without seeing balances or amounts. There's less data out there to harvest.</p></div>
+<div><h3>Switch locks without moving money</h3><p>Accounts in Bread, Miden's wallet, can already change to a quantum-safe signature while keeping the same address.</p></div>
+</div>
+<div class="acts"><a class="cta" href="https://www.miden.xyz/blog/miden-pqai-roadmap">Read our PQAI roadmap</a><a class="cta ghost" href="mailto:bd@miden.team" data-contact>Talk to Miden</a></div>
+<small>Some parts, like validator signatures and bridges, are still in progress. The roadmap shows what's done and what's next.</small>
+</div></section>
+
+<section class="sec" id="voices" style="--c:#5f7f88">
+<p class="no"><b>7</b>Our read on the industry</p>
+<h2>Five things the industry agrees on</h2>
+<p>We read what regulators, payment networks and standards bodies published this year. Beyond the headlines, the same five points keep coming up, and they say a lot about how this will play out.</p>
+<ol class="takes">
+<li class="take"><div><h3>The list comes before the fix</h3><p>The plans we read start by finding where the old locks are. Europol and FS-ISAC call an inventory of everything that relies on these keys a critical first step, and Saudi Arabia's central bank made it a deadline. Institutions that skip it end up guessing what to protect.</p><a href="https://www.europol.europa.eu/cms/sites/default/files/documents/Post-quantum-cryptography-report.pdf" target="_blank" rel="noopener">Europol and FS-ISAC ↗</a></div></li>
+<li class="take"><div><h3>Your suppliers set your speed</h3><p>Banks can't switch alone. The G7 roadmap treats cryptography as a supply chain issue: hardware, cloud, card and core banking providers all have to move first or together. The slowest supplier often decides the real deadline.</p><a href="https://www.gov.uk/government/publications/advancing-a-coordinated-roadmap-for-the-transition-to-post-quantum-cryptography-in-the-financial-sector" target="_blank" rel="noopener">G7 Cyber Expert Group ↗</a></div></li>
+<li class="take"><div><h3>It's a habit, not a one-off project</h3><p>The December AI findings showed that locks can weaken faster than planned. NIST asked the field to rethink how long today's locks will last, and payment networks like Mastercard treat the ability to keep changing locks as a core principle. The goal is being able to switch again.</p><a href="https://cybersecuritynews.com/nist-quantum-vulnerable-encryption/" target="_blank" rel="noopener">NIST and Mastercard ↗</a></div></li>
+<li class="take"><div><h3>Long-lived data goes first</h3><p>Europol's framework ranks systems by how long their data must stay secret and how exposed it is. Records that must stay private for a decade are already at risk today, while a password that changes monthly can wait.</p><a href="https://www.europol.europa.eu/cms/sites/default/files/documents/Post-quantum-cryptography-report.pdf" target="_blank" rel="noopener">Europol and FS-ISAC ↗</a></div></li>
+<li class="take"><div><h3>Privacy is the missing piece</h3><p>Much of the guidance focuses on replacing signatures and securing connections. Fewer ask what happens to private data that's already public or permanently recorded, such as transaction histories on public blockchains. That's the part we think deserves far more attention, and it's why Miden keeps sensitive data off the public record.</p><a href="#miden">Miden's view ↑</a></div></li>
+</ol>
+</section>
+
+<section class="sec" id="start" style="--c:#3f6e3c">
+<p class="no"><b>8</b>How it's done</p>
+<h2>How institutions switch to new locks</h2>
+<p>The G7's financial cyber experts describe the journey in six stages. Every organization is at a different point, and most are still near the start.</p>
+<ol class="stages">
+<li><div><b>Awareness</b><p>Leaders and teams learn what quantum computers and AI mean for their locks.</p><small>For example, a short briefing for the board and the security team.</small></div></li>
+<li><div><b>Inventory</b><p>List every system, app, card and supplier that uses these keys.</p><small>For example, a spreadsheet of systems, which locks they use and who owns them.</small></div></li>
+<li><div><b>Planning</b><p>Rank systems by how long their data must stay secret and how exposed they are, then set dates.</p><small>For example, client records and payment messages first, internal tools later.</small></div></li>
+<li><div><b>Execution</b><p>Replace old locks with new ones, often running both together for a while so nothing breaks.</p><small>For example, turning on the new locks for the public website first.</small></div></li>
+<li><div><b>Testing</b><p>The new keys are bigger, so check speed, storage and connections with partners.</p><small>For example, a pilot between two systems before a full rollout.</small></div></li>
+<li><div><b>Validation</b><p>Confirm every system really switched, and keep watching in case a lock weakens later.</p><small>For example, an audit, plus a plan to change locks again if needed.</small></div></li>
+</ol>
+</section>
+
+<section class="sec faq" id="faq">
+<p class="no"><b>9</b>Questions</p>
+<h2>Questions people ask</h2>
+<details><summary>Is my money at risk today?</summary><p>No. Officials and the companies involved say the December findings are not an immediate threat, and nothing shows that people's online banking is at risk today. The concern is about the coming years, and about data copied now being opened later.</p></details>
+<details><summary>Do quantum computers exist?</summary><p>Yes, but today's are far too small to break the locks used in banking. Nobody knows exactly when one will be big enough, which is why experts plan ahead.</p></details>
+<details><summary>Is this just hype?</summary><p>The timing is uncertain, but the plans are real. Standards were published in 2024, governments set dates in 2026, and some regulators, like Saudi Arabia's central bank, already have deadlines for banks.</p></details>
+<details><summary>What does AI have to do with it?</summary><p>AI is getting good at finding weak spots in maths. In December 2026, AI companies reported weaknesses in some of today's cryptography. Getting ready for both quantum computers and smarter code-breaking tools is sometimes called PQAI: post-quantum and post-AI.</p></details>
+<details><summary>Does this affect crypto too?</summary><p>Yes. Crypto wallets use the same kind of keys, and blockchain records are permanent. Anything exposed on a public chain today stays exposed.</p></details>
+</section>
+
+<section class="sec" id="words">
+<p class="no"><b>10</b>Glossary</p>
+<h2>Words you'll hear</h2>
+<dl class="gl">
+<div><dt>Encryption</dt><dd>Scrambling information so only someone with the right key can read it.</dd></div>
+<div><dt>Public and secret key</dt><dd>A matched pair. You share the public one; the secret one proves it's you.</dd></div>
+<div><dt>Signature</dt><dd>A digital stamp made with your secret key that proves a payment came from you.</dd></div>
+<div><dt>Quantum computer</dt><dd>A new kind of computer that can solve certain maths puzzles far faster.</dd></div>
+<div><dt>Post-quantum cryptography</dt><dd>New locks designed to stay safe even against quantum computers.</dd></div>
+<div><dt>Harvest now, decrypt later</dt><dd>Copying locked data today to open it once the tools exist.</dd></div>
+<div><dt>Crypto-agility</dt><dd>Being able to swap one lock for another without rebuilding everything.</dd></div>
+<div><dt>PQAI</dt><dd>Post-quantum and post-AI: preparing for quantum computers and AI-powered code breaking.</dd></div>
+<div><dt>Hash</dt><dd>A one-way fingerprint of data that is easy to make and practically impossible to reverse.</dd></div>
+<div><dt>Zero-knowledge proof</dt><dd>Proving something is true without showing the details behind it.</dd></div>
+</dl>
+</section>
+
+<section class="end"><h2>How ready is your institution?</h2><p>Five quick questions, about a minute, and a list of where to start.</p><div class="acts"><a class="cta" href="readiness.html">Take the readiness check</a><a class="cta ghost" href="mailto:bd@miden.team" data-contact>Talk to Miden</a></div></section>
+<p class="src">Sources: <a href="https://www.nist.gov/cybersecurity-and-privacy/what-post-quantum-cryptography" rel="noopener">NIST on post-quantum cryptography</a> · <a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-nist-ir8547-pqc-transition-20261030-csa-st/" rel="noopener">NIST's final transition plan</a> · <a href="https://cybersecuritynews.com/nist-quantum-vulnerable-encryption/" rel="noopener">NIST's December 3 statement</a> · <a href="https://www.qusecure.com/anthropic-openai-cryptography-statement/" rel="noopener">Anthropic and OpenAI's statement</a> · <a href="https://postquantum.com/security-pqc/sama-quantum-circular-inventory/" rel="noopener">SAMA's circular</a> · <a href="https://www.gov.uk/government/publications/advancing-a-coordinated-roadmap-for-the-transition-to-post-quantum-cryptography-in-the-financial-sector" rel="noopener">G7 roadmap</a></p>
+</main>
+</div>
+
+<footer class="foot"><div>
+<a href="https://miden.xyz"><img src="img/miden-logo.svg" alt="Miden" width="84" height="26"></a>
+<nav aria-label="Social">
+<a href="https://x.com/0xMiden" aria-label="Miden on X"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M25.2932 2.42059H29.7466L20.0173 14.7226L31.463 31.4628H22.5011L15.4819 21.3099L7.45028 31.4628H2.99426L13.4006 18.3044L2.42078 2.42059H11.6101L17.9549 11.7007L25.2932 2.42059ZM23.7302 28.5138H26.1979L10.2693 5.2146H7.62126L23.7302 28.5138Z" fill="currentcolor"/></svg></a>
+<a href="https://t.me/BuildOnMiden" aria-label="Miden on Telegram"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M16.9414 6.10352e-05C13.5908 6.10352e-05 10.3153 0.993645 7.52933 2.85517C4.74337 4.71671 2.57195 7.36257 1.28971 10.4582C0.00746994 13.5537 -0.328032 16.9602 0.325647 20.2463C0.979326 23.5328 2.59284 26.5512 4.96213 28.9208C7.33139 31.2899 10.35 32.9034 13.6364 33.5571C16.9225 34.2108 20.329 33.8751 23.4246 32.5929C26.5202 31.3107 29.166 29.1395 31.0276 26.3534C32.8892 23.5675 33.8827 20.2921 33.8827 16.9413C33.8827 12.4482 32.0978 8.13916 28.9208 4.96204C25.7436 1.78493 21.4344 6.10352e-05 16.9414 6.10352e-05ZM25.2639 11.6048L22.4897 24.713C22.2779 25.6448 21.7273 25.8566 20.9438 25.433L16.7085 22.299L14.5908 24.2684C14.4911 24.3986 14.3629 24.5046 14.2162 24.578C14.0694 24.6513 13.9078 24.6903 13.7437 24.692L14.0402 20.4566L21.8755 13.3625C22.2355 13.066 21.8755 12.8966 21.3673 13.1931L11.7531 19.2284L7.51781 17.9154C6.60722 17.6401 6.58604 17.0048 7.7084 16.5813L24.0356 10.2284C24.8404 9.99541 25.518 10.4613 25.2639 11.6048Z" fill="currentcolor"/></svg></a>
+<a href="https://github.com/0xMiden/" aria-label="Miden on GitHub"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M16.9413 0.000183105C7.58086 0.000183105 0 7.77267 0 17.3697C0 25.0561 4.84963 31.5477 11.5834 33.8481C12.4305 34.0006 12.7472 33.4795 12.7472 33.0233C12.7472 32.6112 12.7266 31.2443 12.7266 29.7883C8.47064 30.5918 7.37018 28.7248 7.03136 27.749C6.83985 27.2493 6.01488 25.7071 5.29304 25.2947C4.70084 24.9685 3.85378 24.165 5.27242 24.1438C6.6071 24.1227 7.56024 25.4034 7.87842 25.9245C9.40314 28.5528 11.8383 27.8127 12.812 27.3565C12.9594 26.2282 13.4042 25.4685 13.8918 25.0333C10.122 24.5999 6.18429 23.1016 6.18429 16.4574C6.18429 14.5694 6.83985 13.0062 7.91968 11.7903C7.75027 11.3553 7.15805 9.57457 8.0891 7.18662C8.0891 7.18662 9.50774 6.73049 12.7487 8.96739C14.104 8.5762 15.5433 8.38135 16.984 8.38135C18.4233 8.38135 19.864 8.5777 21.2193 8.96739C24.4603 6.70934 25.8773 7.18662 25.8773 7.18662C26.8101 9.57457 26.2161 11.3553 26.0467 11.7903C27.1266 13.0062 27.7837 14.5468 27.7837 16.4574C27.7837 23.1228 23.8239 24.5984 20.054 25.0333C20.6684 25.5772 21.1972 26.6193 21.1972 28.2476C21.1972 30.5705 21.1766 32.4374 21.1766 33.0233C21.1766 33.4795 21.4948 34.0234 22.3404 33.8496C29.0344 31.5477 33.8826 25.0333 33.8826 17.3697C33.8826 7.77267 26.3018 0.000183105 16.9413 0.000183105Z" fill="currentcolor"/></svg></a>
+</nav>
+<small>© 2026 Miden</small>
+</div></footer>
+<script src="forms.js"></script>
+<script src="guide.js"></script>
+</body>
+</html>

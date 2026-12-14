@@ -1,0 +1,40 @@
+# pqai-website
+
+Target: repo `0xMiden/pqai-website` (internal), served at `pqai.miden.xyz`, deployed by Dominik through Cloudflare.
+Sources: two Claude artifacts, "Post-Quantum Security, Explained" (guide) and "Quantum Readiness Check" (quiz).
+
+## Decisions (Gaylord, 2026-12-14)
+
+- Stack: plain static HTML/CSS/JS, no framework. Docusaurus rejected (this is a scroll-down explainer and a quiz, not docs).
+- The readiness check is part of the site.
+- Roadmap links go to https://www.miden.xyz/blog/miden-pqai-roadmap for now.
+- Keep the per-section accent colours for now.
+- Drop anything unnecessary or out of place.
+- Visual style follows miden.xyz first, docs site as fallback.
+
+## Done
+
+- [x] Guide at `public/index.html`, copy unchanged, 4 widgets ported (lock demo, Mosca sliders, timeline, chain comparison)
+- [x] Readiness check at `public/readiness.html`: 5 questions, tips, score, per-area bars, next steps, reading list
+- [x] Miden fonts (Seasonmix, Soehne Buch), logo, favicon, social icons, all self-hosted; no third-party requests
+- [x] Header nav and miden.xyz-style footer
+- [x] Meta tags and share image
+- [x] README with preview and deploy steps
+- [x] Checked in Chrome at 1440 px and 375 px: no horizontal overflow, fonts load, every widget and the full quiz flow behave, all links resolve
+
+## Dropped from the artifacts
+
+- "Draft for internal review. Not legal, security or investment advice." footer line
+- Unused data: the six "voices" entries the guide never displayed, two unused reading links, one unused next step
+- Google Fonts and the hand-drawn stand-in logo
+
+## Open
+
+- [x] Contact form in place (dialog) and quiz email step, both posting to Brevo, both off until their URL is set in `public/forms.js` (Gaylord 2026-12-14: in-page form, Brevo for capture)
+- [ ] Brevo: create attributes, two forms and the notify automation (steps in README), paste the two URLs, then do one real submission of each
+- [x] Quiz email step reworded to "Enter your work email to see your results" (nothing emails them)
+- [x] `bd@miden.team` confirmed
+- [ ] Scoring logic (`score`, `tier`) is only covered by the in-page `console.assert`; move it under `node --test` when it next changes
+- [ ] Share image is the generic Miden one; a PQAI-specific one would be better
+- [ ] Push to `0xMiden/pqai-website` on Gaylord's go (plain git reaches it; the repo is empty, so it has no base branch for a PR yet)
+- [ ] Dominik: Cloudflare Pages, output directory `public`, no build command
