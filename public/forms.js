@@ -21,9 +21,9 @@ if(!dlg){dlg=document.createElement("dialog");dlg.className="pop contact";dlg.se
 dlg.addEventListener("click",e=>{if(e.target===dlg||e.target.closest(".x"))dlg.close()})}
 dlg.innerHTML=`<form class="gate">
 <h2 id="ct">${title}</h2>
-<label for="ce">Work email</label><input id="ce" name="EMAIL" type="email" autocomplete="email" required>
-<label for="cc">Company <span>optional</span></label><input id="cc" name="COMPANY" type="text" autocomplete="organization">
-<label for="cm">How can we help?</label><textarea id="cm" name="MESSAGE" rows="4" maxlength="2000" required></textarea>
+<label for="ce">Work email</label><input id="ce" name="EMAIL" type="email" maxlength="200" autocomplete="email" required>
+<label for="cc">Company <span>optional</span></label><input id="cc" name="COMPANY" type="text" maxlength="200" autocomplete="organization">
+<label for="cm">How can we help?</label><textarea id="cm" name="MESSAGE" rows="4" maxlength="500" required></textarea>
 <p class="err" role="alert"></p>
 <div class="pa"><button class="go">Send</button><button class="x" type="button">Cancel</button></div>
 </form>`;

@@ -51,3 +51,13 @@ test("in-page links on the guide have a target",()=>{
 const html=read("index.html");
 for(const [,id] of html.matchAll(/href="#([^"]+)"/g))assert.ok(html.includes(`id="${id}"`),"no element with id "+id);
 });
+
+test("form fields stay within Brevo's limits (200 chars single line, 500 multi-line)",()=>{
+const src=read("forms.js")+read("readiness.js");
+const fields=[...src.matchAll(/<(input|textarea)\b[^>]*\bname="(?!OPT_IN)[A-Z_]+"[^>]*>/g)];
+assert.ok(fields.length>=6,"expected the contact and readiness fields");
+for(const [tag,kind] of fields){
+const max=+(tag.match(/maxlength="(\d+)"/)||[])[1];
+assert.ok(max<=(kind==="textarea"?500:200),"missing or too large maxlength: "+tag);
+}
+});

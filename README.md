@@ -61,7 +61,7 @@ const BREVO={contact:"",results:""};
 Setup in Brevo:
 
 1. Create contact attributes (text): `COMPANY`, `ROLE`, `MESSAGE`, `SOURCE`, `READINESS_SCORE`, `READINESS_TIER`.
-2. Create two sign-up forms, one per list (for example "PQAI contact" and "PQAI readiness"), with captcha and double opt-in off.
+2. Create two sign-up forms, one per list (for example "PQAI contact" and "PQAI readiness"), each with all of its fields added, no Captcha block and "No confirmation email". Opt-in field on for readiness only.
 3. From each form's embed code, copy the `action` URL (it looks like `https://xxxx.sibforms.com/serve/...`) into `BREVO`.
 4. For the contact form, add a Brevo automation that emails the team when a contact joins that list, including `MESSAGE` and `SOURCE`.
 
