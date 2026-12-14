@@ -107,8 +107,8 @@ app.innerHTML=`<section class="scr">
 <h2>Enter your work email to see your results</h2>
 <p class="help">Your score, how you did in each area, the three steps to start with, and reading picked for your level.</p>
 <form class="gate" id="gf">
-<label for="em">Work email</label><input id="em" name="EMAIL" type="email" autocomplete="email" placeholder="name@yourbank.com" required>
-<div class="two"><div><label for="co">Company <span>optional</span></label><input id="co" name="COMPANY" type="text" autocomplete="organization"></div><div><label for="ro">Role <span>optional</span></label><input id="ro" name="ROLE" type="text" autocomplete="organization-title"></div></div>
+<label for="em">Work email</label><input id="em" name="EMAIL" type="email" maxlength="200" autocomplete="email" placeholder="name@yourbank.com" required>
+<div class="two"><div><label for="co">Company <span>optional</span></label><input id="co" name="COMPANY" type="text" maxlength="200" autocomplete="organization"></div><div><label for="ro">Role <span>optional</span></label><input id="ro" name="ROLE" type="text" maxlength="200" autocomplete="organization-title"></div></div>
 <label class="chk"><input name="OPT_IN" value="1" type="checkbox" required> I agree that Miden can contact me about post-quantum readiness. I can unsubscribe anytime.</label>
 <button class="go">Show my results ›</button>
 </form>

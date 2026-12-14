@@ -31,7 +31,10 @@ Sources: two Claude artifacts, "Post-Quantum Security, Explained" (guide) and "Q
 ## Open
 
 - [x] Contact form in place (dialog) and quiz email step, both posting to Brevo, both off until their URL is set in `public/forms.js` (Gaylord 2026-12-14: in-page form, Brevo for capture)
-- [ ] Brevo: create attributes, two forms and the notify automation (steps in README), paste the two URLs, then do one real submission of each
+- [x] Brevo attributes and both forms created by Gaylord; URLs wired in `public/forms.js`
+- [ ] Gaylord: finish the notify automation, then one real submission of each form and check the contact lands in its Brevo list (Brevo replies "success" even to an empty post, so only the list proves it)
+- [x] Real submissions of both forms landed in Brevo (Gaylord, 2026-12-14); opt-in field then added to the readiness form (`OPT_IN`, value 1, same as the site sends); both forms on "No confirmation email"
+- [ ] One more readiness submission now that Brevo requires the opt-in; notify automation for PQAI readiness
 - [x] Quiz email step reworded to "Enter your work email to see your results" (nothing emails them)
 - [x] `bd@miden.team` confirmed
 - [ ] Scoring logic (`score`, `tier`) is only covered by the in-page `console.assert`; move it under `node --test` when it next changes

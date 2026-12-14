@@ -1,7 +1,10 @@
 // Brevo form endpoints (the "action" URL of each Brevo form's embed code).
-// While one is empty that form is off: contact links stay plain email links,
+// Empty one to switch that form off: contact links become plain email links,
 // and the readiness check shows results without asking for an email.
-const BREVO={contact:"",results:""};
+const BREVO={
+contact:"https://68670707.sibforms.com/serve/MUIFAMGwUN0zM6wbBRTmZplpuveMnh2PApLqqefcoJQSpSKYL_P0XOHlCCKmWmNH8DjEdUp5-jh8xH5ZNEYv7UFo4w2QfqlEAOG9UKxkTg1XAh1AexCbqtdJtEzEKEwOWOekttiBuSOMcwVXImtWccfPFYRySedwgso00O1Woh1JEjDk66yh-BUoRzJ3KfE0x38Etf-nfQkRmbZKjA==",
+results:"https://68670707.sibforms.com/serve/MUIFAFUfmaRWZUI8_G31nvstQAiw3lF9q8v2OCzACV7oADG24xf3-_IEwSYQtSNGdWqkvep5jIICnVih0hD59HeLp96XGg6pc82LNNSrKUCCj5gfzkXKuRwyA31RKC32tioSvm8kzwayN5KBk731Vbv3Cd3eUmv2cY1Q3e9WyZ9zzJcmP3AQziML-u6VXFU0Newa0-dakqY3v9kzVg=="
+};
 const CONTACT_EMAIL="bd@miden.team";
 
 // Posts the way Brevo's own embed script does. Throws if Brevo does not confirm.
@@ -21,9 +24,9 @@ if(!dlg){dlg=document.createElement("dialog");dlg.className="pop contact";dlg.se
 dlg.addEventListener("click",e=>{if(e.target===dlg||e.target.closest(".x"))dlg.close()})}
 dlg.innerHTML=`<form class="gate">
 <h2 id="ct">${title}</h2>
-<label for="ce">Work email</label><input id="ce" name="EMAIL" type="email" autocomplete="email" required>
-<label for="cc">Company <span>optional</span></label><input id="cc" name="COMPANY" type="text" autocomplete="organization">
-<label for="cm">How can we help?</label><textarea id="cm" name="MESSAGE" rows="4" maxlength="2000" required></textarea>
+<label for="ce">Work email</label><input id="ce" name="EMAIL" type="email" maxlength="200" autocomplete="email" required>
+<div class="two"><div><label for="cc">Company <span>optional</span></label><input id="cc" name="COMPANY" type="text" maxlength="200" autocomplete="organization"></div><div><label for="cr">Role <span>optional</span></label><input id="cr" name="ROLE" type="text" maxlength="200" autocomplete="organization-title"></div></div>
+<label for="cm">How can we help?</label><textarea id="cm" name="MESSAGE" rows="4" maxlength="500" required></textarea>
 <p class="err" role="alert"></p>
 <div class="pa"><button class="go">Send</button><button class="x" type="button">Cancel</button></div>
 </form>`;

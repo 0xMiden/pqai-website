@@ -47,24 +47,20 @@ The share image tag points at `https://pqai.miden.xyz/img/og.jpg`. Update it in 
 
 ## Forms (Brevo)
 
-Two forms post to Brevo. Both are **off until their URL is set** at the top of `public/forms.js`:
-
-```js
-const BREVO={contact:"",results:""};
-```
+Two forms post to Brevo, to the URLs in `BREVO` at the top of `public/forms.js`. Emptying a URL switches that form off.
 
 | Setting | What turns on | While empty |
 | --- | --- | --- |
-| `contact` | "Talk to Miden" and the "Book a ..." buttons open a short form in place | They are plain email links |
-| `results` | The readiness check asks for a work email before showing results | Results show straight away |
+| `contact` (Brevo form "PQAI contact") | "Talk to Miden" and the "Book a ..." buttons open a short form in place | They are plain email links |
+| `results` (Brevo form "PQAI readiness") | The readiness check asks for a work email before showing results | Results show straight away |
 
 Setup in Brevo:
 
 1. Create contact attributes (text): `COMPANY`, `ROLE`, `MESSAGE`, `SOURCE`, `READINESS_SCORE`, `READINESS_TIER`.
-2. Create two sign-up forms, one per list (for example "PQAI contact" and "PQAI readiness"), with captcha and double opt-in off.
+2. Create two sign-up forms, one per list (for example "PQAI contact" and "PQAI readiness"), each with all of its fields added, no Captcha block and "No confirmation email". Opt-in field on for readiness only.
 3. From each form's embed code, copy the `action` URL (it looks like `https://xxxx.sibforms.com/serve/...`) into `BREVO`.
 4. For the contact form, add a Brevo automation that emails the team when a contact joins that list, including `MESSAGE` and `SOURCE`.
 
-Fields sent: `EMAIL`, `COMPANY`, `MESSAGE`, `SOURCE` (contact) and `EMAIL`, `COMPANY`, `ROLE`, `OPT_IN`, `READINESS_SCORE`, `READINESS_TIER`, `SOURCE` (readiness).
+Fields sent: `EMAIL`, `COMPANY`, `ROLE`, `MESSAGE`, `SOURCE` (contact) and `EMAIL`, `COMPANY`, `ROLE`, `OPT_IN`, `READINESS_SCORE`, `READINESS_TIER`, `SOURCE` (readiness).
 
-Not yet tested against a real Brevo form: do one real submission of each after setting the URLs. If Brevo is unreachable, the contact form shows the email address and the readiness check still shows results.
+Brevo answers "success" even to an empty submission, so its reply does not prove a contact was saved. After any change to the forms, do one real submission of each and check the contact appears in its Brevo list. If Brevo is unreachable, the contact form shows the email address and the readiness check still shows results.

@@ -29,8 +29,10 @@ const {ctx}=loadForms({success:false});
 await assert.rejects(ctx.brevoSend("contact",{EMAIL:"a@b.co"}));
 });
 
-test("both forms ship switched off",()=>{
-assert.match(read("forms.js"),/const BREVO=\{contact:"",results:""\};/);
+test("both forms point at two different Brevo forms",()=>{
+const [,contact,results]=read("forms.js").match(/const BREVO=\{\s*contact:"([^"]*)",\s*results:"([^"]*)"\s*\};/);
+for(const u of [contact,results])assert.match(u,/^https:\/\/68670707\.sibforms\.com\/serve\/[\w-]+==$/);
+assert.notEqual(contact,results);
 });
 
 test("the quiz email step only promises what happens: results on screen",()=>{
@@ -50,4 +52,23 @@ for(const r of refs)assert.ok(existsSync(new URL(r,pub)),`${page} points to miss
 test("in-page links on the guide have a target",()=>{
 const html=read("index.html");
 for(const [,id] of html.matchAll(/href="#([^"]+)"/g))assert.ok(html.includes(`id="${id}"`),"no element with id "+id);
+});
+
+test("form fields stay within Brevo's limits (200 chars single line, 500 multi-line)",()=>{
+const src=read("forms.js")+read("readiness.js");
+const fields=[...src.matchAll(/<(input|textarea)\b[^>]*\bname="(?!OPT_IN)[A-Z_]+"[^>]*>/g)];
+assert.ok(fields.length>=6,"expected the contact and readiness fields");
+for(const [tag,kind] of fields){
+const max=+(tag.match(/maxlength="(\d+)"/)||[])[1];
+assert.ok(max<=(kind==="textarea"?500:200),"missing or too large maxlength: "+tag);
+}
+});
+
+test("the contact form asks for the fields the Brevo contact form has",()=>{
+const names=[...read("forms.js").matchAll(/<(?:input|textarea)\b[^>]*\bname="([A-Z_]+)"/g)].map(m=>m[1]);
+assert.deepEqual(names,["EMAIL","COMPANY","ROLE","MESSAGE"]);
+});
+
+test("the readiness email step sends the consent tick the way Brevo's opt-in field expects",()=>{
+assert.match(read("readiness.js"),/<input name="OPT_IN" value="1" type="checkbox" required>/);
 });
