@@ -3,6 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import vm from "node:vm";
 import {readFileSync,existsSync} from "node:fs";
+import {checkPrimeSync} from "node:crypto";
 
 const pub=new URL("../public/",import.meta.url);
 const read=f=>readFileSync(new URL(f,pub),"utf8");
@@ -71,4 +72,48 @@ assert.deepEqual(names,["EMAIL","COMPANY","ROLE","MESSAGE"]);
 
 test("the readiness email step sends the consent tick the way Brevo's opt-in field expects",()=>{
 assert.match(read("readiness.js"),/<input name="OPT_IN" value="1" type="checkbox" required>/);
+});
+
+const content=()=>["index.html","guide.js","readiness.js"].map(read).join("\n");
+
+test("claims link to the original source where one exists",()=>{
+const c=content();
+for(const secondary of ["qusecure.com","cybersecuritynews.com","cloudsecurityalliance.org","postquantum.com"])assert.ok(!c.includes(secondary),secondary+" is still linked");
+for(const primary of ["nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf","nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security","anthropic.com/news/joint-statement-cryptography","rulebook.sama.gov.sa/en/enhancement-operational-resilience-address-quantum-computing-risks"])assert.ok(c.includes(primary),primary+" is missing");
+});
+
+test("the NIST and Mastercard point links to both of them",()=>{
+const take=read("index.html").split('<li class="take">').find(t=>t.includes("Mastercard"));
+assert.match(take,/href="https:\/\/www\.nist\.gov\/pqc\//);
+assert.match(take,/href="https:\/\/www\.mastercard\.com\//);
+});
+
+test("PQAI is credited to Justin Drake's post the first time it appears",()=>{
+const body=read("index.html").split("<main>")[1];
+assert.match(body.slice(body.indexOf("PQAI")-200,body.indexOf("PQAI")+4),/Justin Drake.*<a href="https:\/\/x\.com\/drakefjustin\/status\/2127538864520671319"[^>]*>PQAI$/s);
+});
+
+// Loads guide.js against stand-in page elements that accept anything.
+function loadGuide(){
+const els={};
+const el=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.iterator?()=>[][Symbol.iterator]():k===Symbol.toPrimitive?()=>0:(t[k]??=el()),set:(t,k,v)=>(t[k]=v,true),apply:()=>el()});
+vm.runInContext(read("guide.js"),vm.createContext({document:{getElementById:id=>els[id]??=el()},setTimeout:f=>f(),clearTimeout(){}}));
+return els;
+}
+test("the lock demo splits a real-size public number (617 digits) into its two primes, with no hash in sight",()=>{
+const html=read("index.html");
+assert.ok(!html.includes("Type something secret")&&!read("guide.js").includes("scramble"));
+const els=loadGuide();
+const n=BigInt(els.num.textContent);
+assert.equal(String(n).length,617);
+els.quantum.onclick();
+const [p,q]=els.rq.textContent.match(/\d{300,}/g).map(BigInt);
+assert.ok(checkPrimeSync(p)&&checkPrimeSync(q)&&p*q===n);
+});
+
+test("the lock demo says which puzzles fall to a quantum computer and that Miden's lattice signatures rest on another",()=>{
+const demo=read("index.html").split('<div class="toy lock">')[1].split("</section>")[0];
+assert.match(demo,/elliptic curve/);
+assert.match(demo,/Miden also supports signatures built on[^<]*lattices, which have held up so far\./);
+assert.ok(!content().includes("aren't known to")&&!content().includes("private data that's already public"));
 });

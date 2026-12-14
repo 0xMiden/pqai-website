@@ -82,9 +82,9 @@ button{font-size:inherit;color:inherit;cursor:pointer}
 .three p{margin:0;font-size:16px}
 @media(max-width:700px){.three{grid-template-columns:minmax(0,1fr)}}
 
-.lock label{font-size:15px}
-.lock input{display:block;width:100%;margin:6px 0 12px;font:17px var(--text);padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;min-height:48px;background:#fff;color:var(--ink)}
-.scramble{font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:#fff;border-radius:12px;border:1px solid var(--line);padding:12px 14px;word-break:break-all;color:var(--mute)}
+.lock .ask{margin:0 0 12px;font-size:16px}
+.num{font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:#fff;border-radius:12px;border:1px solid var(--line);padding:12px 14px;word-break:break-all;color:var(--mute)}
+.lock .out{overflow-wrap:anywhere}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 .lane{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;align-items:center;font-size:15px;margin-top:12px}
 .trk{height:12px;border-radius:6px;background:#ece6de;overflow:hidden}
@@ -113,7 +113,7 @@ button{font-size:inherit;color:inherit;cursor:pointer}
 .panel{margin-top:16px;background:#fff;border-radius:14px;border:1px solid var(--line);padding:16px 18px;min-height:140px}
 .panel h3{font-size:20px;margin-bottom:6px}
 .panel p{margin:0;font-size:16px}
-.panel a,.take a{font-size:14px;display:inline-block;margin-top:8px}
+.panel a,.take a{font-size:14px;display:inline-block;margin:8px 14px 0 0}
 
 .sw{display:flex;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px;width:max-content;max-width:100%}
 .sw button{border:0;background:none;border-radius:999px;padding:10px 16px;min-height:44px}
