@@ -1,0 +1,53 @@
+// Run with: node --test
+import test from "node:test";
+import assert from "node:assert/strict";
+import vm from "node:vm";
+import {readFileSync,existsSync} from "node:fs";
+
+const pub=new URL("../public/",import.meta.url);
+const read=f=>readFileSync(new URL(f,pub),"utf8");
+
+// Loads forms.js with a stand-in for the browser and for Brevo's reply.
+function loadForms(reply){
+const calls=[];
+const ctx=vm.createContext({FormData,document:{addEventListener(){}},
+fetch:async(url,o)=>{calls.push({url,fields:Object.fromEntries(o.body)});return {json:async()=>reply}}});
+vm.runInContext(read("forms.js"),ctx);
+vm.runInContext('BREVO.contact="https://brevo.test/c"',ctx);
+return {ctx,calls};
+}
+
+test("brevoSend posts the fields the way Brevo's embed does",async()=>{
+const {ctx,calls}=loadForms({success:true});
+await ctx.brevoSend("contact",{EMAIL:"a@b.co",MESSAGE:"hi"});
+assert.equal(calls[0].url,"https://brevo.test/c?isAjax=1");
+assert.deepEqual(calls[0].fields,{EMAIL:"a@b.co",MESSAGE:"hi",email_address_check:"",locale:"en"});
+});
+
+test("brevoSend throws when Brevo does not confirm",async()=>{
+const {ctx}=loadForms({success:false});
+await assert.rejects(ctx.brevoSend("contact",{EMAIL:"a@b.co"}));
+});
+
+test("both forms ship switched off",()=>{
+assert.match(read("forms.js"),/const BREVO=\{contact:"",results:""\};/);
+});
+
+test("the quiz email step only promises what happens: results on screen",()=>{
+const js=read("readiness.js");
+assert.doesNotMatch(js,/send your (full )?results/i);
+assert.match(js,/<h2>Enter your work email to see your results<\/h2>/);
+});
+
+test("every local file the pages point to exists",()=>{
+for(const page of ["index.html","readiness.html","styles.css"]){
+const refs=[...read(page).matchAll(/(?:src|href)="([^"#:]+)"|url\(([^)]+)\)/g)].map(m=>m[1]||m[2]);
+assert.ok(refs.length>0,page+" has no local references");
+for(const r of refs)assert.ok(existsSync(new URL(r,pub)),`${page} points to missing ${r}`);
+}
+});
+
+test("in-page links on the guide have a target",()=>{
+const html=read("index.html");
+for(const [,id] of html.matchAll(/href="#([^"]+)"/g))assert.ok(html.includes(`id="${id}"`),"no element with id "+id);
+});

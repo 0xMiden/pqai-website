@@ -104,8 +104,8 @@ app.innerHTML=`<section class="scr">
 <div class="art"><svg aria-hidden="true">${lines(42)}</svg><div class="n" style="filter:blur(10px)">${pts*10}</div><div class="ar">Your result is ready</div></div>
 <div class="body">
 <p class="help" style="margin:0 0 8px">You're in the <b style="color:var(--a)">${T.name}</b> group.</p>
-<h2>Where should we send your full results?</h2>
-<p class="help">Get your score, how you did in each area, the three steps to start with, and reading picked for your level.</p>
+<h2>Enter your work email to see your results</h2>
+<p class="help">Your score, how you did in each area, the three steps to start with, and reading picked for your level.</p>
 <form class="gate" id="gf">
 <label for="em">Work email</label><input id="em" name="EMAIL" type="email" autocomplete="email" placeholder="name@yourbank.com" required>
 <div class="two"><div><label for="co">Company <span>optional</span></label><input id="co" name="COMPANY" type="text" autocomplete="organization"></div><div><label for="ro">Role <span>optional</span></label><input id="ro" name="ROLE" type="text" autocomplete="organization-title"></div></div>

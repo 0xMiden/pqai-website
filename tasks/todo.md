@@ -32,8 +32,9 @@ Sources: two Claude artifacts, "Post-Quantum Security, Explained" (guide) and "Q
 
 - [x] Contact form in place (dialog) and quiz email step, both posting to Brevo, both off until their URL is set in `public/forms.js` (Gaylord 2026-12-14: in-page form, Brevo for capture)
 - [ ] Brevo: create attributes, two forms and the notify automation (steps in README), paste the two URLs, then do one real submission of each
-- [ ] Quiz email step says "Where should we send your full results?" but nothing emails the results; add a Brevo automation that does, or reword
-- [ ] Confirm `bd@miden.team` as the address behind the contact form
+- [x] Quiz email step reworded to "Enter your work email to see your results" (nothing emails them)
+- [x] `bd@miden.team` confirmed
+- [ ] Scoring logic (`score`, `tier`) is only covered by the in-page `console.assert`; move it under `node --test` when it next changes
 - [ ] Share image is the generic Miden one; a PQAI-specific one would be better
 - [ ] Push to `0xMiden/pqai-website` on Gaylord's go (plain git reaches it; the repo is empty, so it has no base branch for a PR yet)
 - [ ] Dominik: Cloudflare Pages, output directory `public`, no build command

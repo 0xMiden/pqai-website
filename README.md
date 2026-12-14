@@ -22,6 +22,14 @@ python3 -m http.server 8765 --directory public
 
 Then open http://127.0.0.1:8765.
 
+## Tests
+
+```
+node --test
+```
+
+No install needed (Node 20 or later). Write the failing test first, then the change.
+
 ## Deploy
 
 Publish the `public/` folder as a static site. There is nothing to install or build.
