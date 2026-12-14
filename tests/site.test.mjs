@@ -110,3 +110,9 @@ els.quantum.onclick();
 const [p,q]=els.rq.textContent.match(/\d{300,}/g).map(BigInt);
 assert.ok(checkPrimeSync(p)&&checkPrimeSync(q)&&p*q===n);
 });
+
+test("the lock demo says which puzzles fall to a quantum computer and that Miden's lattice signatures rest on another",()=>{
+const demo=read("index.html").split('<div class="toy lock">')[1].split("</section>")[0];
+assert.match(demo,/elliptic curve/);
+assert.match(demo,/Miden also supports signatures built on[^<]*lattices[^<]*aren't known to solve/);
+});
