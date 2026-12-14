@@ -3,6 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import vm from "node:vm";
 import {readFileSync,existsSync} from "node:fs";
+import {checkPrimeSync} from "node:crypto";
 
 const pub=new URL("../public/",import.meta.url);
 const read=f=>readFileSync(new URL(f,pub),"utf8");
@@ -99,18 +100,13 @@ const el=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.iterator?()=>[][Symbo
 vm.runInContext(read("guide.js"),vm.createContext({document:{getElementById:id=>els[id]??=el()},setTimeout:f=>f(),clearTimeout(){}}));
 return els;
 }
-const isPrime=n=>{for(let d=2;d*d<=n;d++)if(n%d===0)return false;return n>1};
-
-test("the lock demo is about splitting a public number into two primes, with no hash in sight",()=>{
+test("the lock demo splits a real-size public number (617 digits) into its two primes, with no hash in sight",()=>{
 const html=read("index.html");
 assert.ok(!html.includes("Type something secret")&&!read("guide.js").includes("scramble"));
 const els=loadGuide();
-for(let k=0;k<3;k++){
-const n=Number(els.num.textContent.replaceAll(",",""));
+const n=BigInt(els.num.textContent);
+assert.equal(String(n).length,617);
 els.quantum.onclick();
-const [p,q]=els.rq.textContent.match(/[\d,]+/g).map(s=>Number(s.replaceAll(",","")));
-assert.ok(isPrime(p)&&isPrime(q)&&p*q===n&&n>1e10,`${p} × ${q} should be the primes of ${n}`);
-els.again.onclick();
-assert.notEqual(els.rq.textContent.includes("×"),true);
-}
+const [p,q]=els.rq.textContent.match(/\d{300,}/g).map(BigInt);
+assert.ok(checkPrimeSync(p)&&checkPrimeSync(q)&&p*q===n);
 });

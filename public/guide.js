@@ -1,15 +1,12 @@
 {
 const $=id=>document.getElementById(id);
 
-// Lock demo: a public number made of two secret primes. Multiplying them is easy, splitting the result is the puzzle.
-const isPrime=n=>{for(let d=2;d*d<=n;d++)if(n%d===0)return false;return n>1};
-const prime=()=>{let n;do n=1e5+Math.floor(Math.random()*9e5);while(!isPrime(n));return n};
-const fmt=n=>n.toLocaleString("en-US");
-let p,q,tm;
-const newLock=()=>{clearTimeout(tm);p=prime();q=prime();$("num").textContent=fmt(p*q);["tn","tq"].forEach(k=>{$(k).style.transition="none";$(k).style.width="0"});$("rn").textContent="";$("rq").textContent=""};
-$("again").onclick=newLock;newLock();
-$("normal").onclick=()=>{$("tn").style.transition="width 3s linear";$("tn").style.width="3%";$("rn").textContent="Still trying… with a real key, this takes far longer than a lifetime."};
-$("quantum").onclick=()=>{$("tq").style.transition="width 1.6s ease";$("tq").style.width="100%";$("rq").textContent="Working…";tm=setTimeout(()=>{$("rq").textContent=`Found: ${fmt(p)} × ${fmt(q)}`},1700)};
+// Lock demo: a real-size public number (617 digits, like an RSA-2048 key) made for this page from two primes.
+const P=168897775650666163153437686222184867690842472330179098220626172547531915825964390897879791269321697507347083221664714755854016601686453867339397686497458588597189879335883257711744905242347788112767787497576205289546343042223881251063814790691914768975225542590584664520382252346974408978367804772212094302153n,
+Q=164328915901519321847721370510503082492522785879103017204669065986637118921116955512108296552779101271545311888961565655088309050977878206019891243068252623483798637139101104991520522680371778469184973765880537932525514686456636397756838126982435730572129858854218306685732129197069117791490940825252425546861n;
+$("num").textContent=P*Q;
+$("normal").onclick=()=>{$("tn").style.transition="width 3s linear";$("tn").style.width="3%";$("rn").textContent="Still trying… with the best publicly known methods, this would take far longer than a lifetime."};
+$("quantum").onclick=()=>{$("tq").style.transition="width 1.6s ease";$("tq").style.width="100%";$("rq").textContent="Working…";setTimeout(()=>{$("rq").textContent=`Found: ${P} × ${Q}`},1700)};
 
 // Mosca's rule: secrecy years + switching years, compared with arrival years.
 const upd=()=>{

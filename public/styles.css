@@ -83,7 +83,8 @@ button{font-size:inherit;color:inherit;cursor:pointer}
 @media(max-width:700px){.three{grid-template-columns:minmax(0,1fr)}}
 
 .lock .ask{margin:0 0 12px;font-size:16px}
-.num{font:600 clamp(24px,5vw,34px)/1.2 var(--title);background:#fff;border-radius:12px;border:1px solid var(--line);padding:14px 16px;font-variant-numeric:tabular-nums}
+.num{font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:#fff;border-radius:12px;border:1px solid var(--line);padding:12px 14px;word-break:break-all;color:var(--mute)}
+.lock .out{overflow-wrap:anywhere}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 .lane{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;align-items:center;font-size:15px;margin-top:12px}
 .trk{height:12px;border-radius:6px;background:#ece6de;overflow:hidden}
