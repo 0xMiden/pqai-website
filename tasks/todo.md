@@ -34,10 +34,12 @@ Sources: two Claude artifacts, "Post-Quantum Security, Explained" (guide) and "Q
 - [x] Brevo attributes and both forms created by Gaylord; URLs wired in `public/forms.js`
 - [ ] Gaylord: finish the notify automation, then one real submission of each form and check the contact lands in its Brevo list (Brevo replies "success" even to an empty post, so only the list proves it)
 - [x] Real submissions of both forms landed in Brevo (Gaylord, 2026-12-14); opt-in field then added to the readiness form (`OPT_IN`, value 1, same as the site sends); both forms on "No confirmation email"
-- [ ] One more readiness submission now that Brevo requires the opt-in; notify automation for PQAI readiness
+- [x] Notify automation for PQAI readiness (Gaylord, 2026-12-14)
+- [ ] One more readiness submission now that Brevo requires the opt-in
 - [x] Quiz email step reworded to "Enter your work email to see your results" (nothing emails them)
 - [x] `bd@miden.team` confirmed
 - [ ] Scoring logic (`score`, `tier`) is only covered by the in-page `console.assert`; move it under `node --test` when it next changes
 - [ ] Share image is the generic Miden one; a PQAI-specific one would be better
-- [ ] Push to `0xMiden/pqai-website` on Gaylord's go (plain git reaches it; the repo is empty, so it has no base branch for a PR yet)
+- [x] PR #1 (site) and PR #2 (Brevo) merged by Gaylord
+- [x] Content accuracy audit (2026-12-14): every cited source read; wording and sources fixed on branch `content-accuracy`. Kept on Gaylord's call: local proving as the framing, the Compare toggle, "banned after 2035", the online banking answer, the G7 supplier list, "payment networks", "specialist suppliers"
 - [ ] Dominik: Cloudflare Pages, output directory `public`, no build command

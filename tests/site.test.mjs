@@ -72,3 +72,22 @@ assert.deepEqual(names,["EMAIL","COMPANY","ROLE","MESSAGE"]);
 test("the readiness email step sends the consent tick the way Brevo's opt-in field expects",()=>{
 assert.match(read("readiness.js"),/<input name="OPT_IN" value="1" type="checkbox" required>/);
 });
+
+const content=()=>["index.html","guide.js","readiness.js"].map(read).join("\n");
+
+test("claims link to the original source where one exists",()=>{
+const c=content();
+for(const secondary of ["qusecure.com","cybersecuritynews.com","cloudsecurityalliance.org","postquantum.com"])assert.ok(!c.includes(secondary),secondary+" is still linked");
+for(const primary of ["nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf","nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security","anthropic.com/news/joint-statement-cryptography","rulebook.sama.gov.sa/en/enhancement-operational-resilience-address-quantum-computing-risks"])assert.ok(c.includes(primary),primary+" is missing");
+});
+
+test("the NIST and Mastercard point links to both of them",()=>{
+const take=read("index.html").split('<li class="take">').find(t=>t.includes("Mastercard"));
+assert.match(take,/href="https:\/\/www\.nist\.gov\/pqc\//);
+assert.match(take,/href="https:\/\/www\.mastercard\.com\//);
+});
+
+test("PQAI is credited to Justin Drake's post the first time it appears",()=>{
+const body=read("index.html").split("<main>")[1];
+assert.match(body.slice(body.indexOf("PQAI")-200,body.indexOf("PQAI")+4),/Justin Drake.*<a href="https:\/\/x\.com\/drakefjustin\/status\/2127538864520671319"[^>]*>PQAI$/s);
+});

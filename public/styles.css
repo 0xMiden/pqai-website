@@ -113,7 +113,7 @@ button{font-size:inherit;color:inherit;cursor:pointer}
 .panel{margin-top:16px;background:#fff;border-radius:14px;border:1px solid var(--line);padding:16px 18px;min-height:140px}
 .panel h3{font-size:20px;margin-bottom:6px}
 .panel p{margin:0;font-size:16px}
-.panel a,.take a{font-size:14px;display:inline-block;margin-top:8px}
+.panel a,.take a{font-size:14px;display:inline-block;margin:8px 14px 0 0}
 
 .sw{display:flex;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px;width:max-content;max-width:100%}
 .sw button{border:0;background:none;border-radius:999px;padding:10px 16px;min-height:44px}

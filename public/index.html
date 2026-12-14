@@ -130,7 +130,7 @@
 <p class="no"><b>5</b>Why now</p>
 <h2>Why now, and not in ten years?</h2>
 <p>Nobody knows the exact day a quantum computer will be strong enough. People are acting now for three reasons:</p>
-<ul><li>Data stolen today can be opened later, so waiting doesn't keep it safe.</li><li>Changing locks takes years, because banks have keys in apps, cards, systems and dozens of suppliers.</li><li>The dates moved closer. In October 2026, NIST, the US standards body, published its final plan: today's main locks are phased out after 2030 and banned after 2035. In early December, US security agencies urged a faster switch, AI companies reported weaknesses they'd found in some of today's cryptography, and NIST said an even faster timetable is coming.</li></ul>
+<ul><li>Data stolen today can be opened later, so waiting doesn't keep it safe.</li><li>Changing locks takes years, because banks have keys in apps, cards, systems and dozens of suppliers.</li><li>The dates moved closer. In October 2026, NIST, the US standards body, published its final plan: today's main locks are phased out after 2030 and banned after 2035. In early December, US security agencies urged a faster switch, NIST said an even faster timetable is coming, and AI companies reported weaknesses they'd found in some of today's cryptography. Preparing for both quantum computers and AI code breaking is what Ethereum's Justin Drake calls <a href="https://x.com/drakefjustin/status/2127538864520671319" target="_blank" rel="noopener">PQAI</a>: post-quantum and post-AI.</li></ul>
 <div class="tl"><p class="lbl">Tap a date</p><div class="dots" id="dots" role="tablist" aria-label="Timeline"></div><div class="panel" id="panel" role="tabpanel" aria-live="polite"></div></div>
 </section>
 
@@ -152,14 +152,14 @@
 <div class="tx">
 <p class="k">How Miden helps</p>
 <h2>Private finance, built for the post-quantum era.</h2>
-<p>Miden is a network for payments and assets where balances stay private and supervisors can still check what they need. It was designed with quantum computers in mind from the start.</p>
+<p>Miden is a network for payments and assets where balances stay private and each application decides who can see what. It was designed with quantum computers in mind from the start.</p>
 <div class="pts">
 <div><h3>Quantum-resistant proofs</h3><p>Every Miden transaction is checked with hash-based proofs, a kind of maths believed to resist quantum attacks.</p></div>
-<div><h3>Private data stays off the public record</h3><p>Transactions are proven on the user's own device, so the network confirms they're valid without seeing balances or amounts. There's less data out there to harvest.</p></div>
-<div><h3>Switch locks without moving money</h3><p>Accounts in Bread, Miden's wallet, can already change to a quantum-safe signature while keeping the same address.</p></div>
+<div><h3>Private data stays off the public record</h3><p>Transactions can be proven on the user's own device, so the network confirms they're valid without seeing balances or amounts. There's less data out there to harvest.</p></div>
+<div><h3>Switch locks without moving money</h3><p>Accounts in Bread, Miden's wallet, can already switch to Falcon, a post-quantum signature, while keeping the same address.</p></div>
 </div>
 <div class="acts"><a class="cta" href="https://www.miden.xyz/blog/miden-pqai-roadmap">Read our PQAI roadmap</a><a class="cta ghost" href="mailto:bd@miden.team" data-contact>Talk to Miden</a></div>
-<small>Some parts, like validator signatures and bridges, are still in progress. The roadmap shows what's done and what's next.</small>
+<small>Some parts, like validator signatures, encryption of private payment details and bridges, are still in progress. The roadmap shows what's done and what's next.</small>
 </div></section>
 
 <section class="sec" id="voices" style="--c:#5f7f88">
@@ -167,10 +167,10 @@
 <h2>Five things the industry agrees on</h2>
 <p>We read what regulators, payment networks and standards bodies published this year. Beyond the headlines, the same five points keep coming up, and they say a lot about how this will play out.</p>
 <ol class="takes">
-<li class="take"><div><h3>The list comes before the fix</h3><p>The plans we read start by finding where the old locks are. Europol and FS-ISAC call an inventory of everything that relies on these keys a critical first step, and Saudi Arabia's central bank made it a deadline. Institutions that skip it end up guessing what to protect.</p><a href="https://www.europol.europa.eu/cms/sites/default/files/documents/Post-quantum-cryptography-report.pdf" target="_blank" rel="noopener">Europol and FS-ISAC ↗</a></div></li>
+<li class="take"><div><h3>The list comes before the fix</h3><p>The plans we read start by finding where the old locks are. A joint report from Europol's financial forum, FS-ISAC and a Canadian working group calls an inventory of everything that relies on these keys a critical first step, and Saudi Arabia's central bank made it a deadline. Institutions that skip it end up guessing what to protect.</p><a href="https://www.europol.europa.eu/cms/sites/default/files/documents/Post-quantum-cryptography-report.pdf" target="_blank" rel="noopener">Europol and FS-ISAC ↗</a></div></li>
 <li class="take"><div><h3>Your suppliers set your speed</h3><p>Banks can't switch alone. The G7 roadmap treats cryptography as a supply chain issue: hardware, cloud, card and core banking providers all have to move first or together. The slowest supplier often decides the real deadline.</p><a href="https://www.gov.uk/government/publications/advancing-a-coordinated-roadmap-for-the-transition-to-post-quantum-cryptography-in-the-financial-sector" target="_blank" rel="noopener">G7 Cyber Expert Group ↗</a></div></li>
-<li class="take"><div><h3>It's a habit, not a one-off project</h3><p>The December AI findings showed that locks can weaken faster than planned. NIST asked the field to rethink how long today's locks will last, and payment networks like Mastercard treat the ability to keep changing locks as a core principle. The goal is being able to switch again.</p><a href="https://cybersecuritynews.com/nist-quantum-vulnerable-encryption/" target="_blank" rel="noopener">NIST and Mastercard ↗</a></div></li>
-<li class="take"><div><h3>Long-lived data goes first</h3><p>Europol's framework ranks systems by how long their data must stay secret and how exposed it is. Records that must stay private for a decade are already at risk today, while a password that changes monthly can wait.</p><a href="https://www.europol.europa.eu/cms/sites/default/files/documents/Post-quantum-cryptography-report.pdf" target="_blank" rel="noopener">Europol and FS-ISAC ↗</a></div></li>
+<li class="take"><div><h3>It's a habit, not a one-off project</h3><p>New AI research showed that locks can weaken faster than planned. NIST asked the field to rethink how long today's locks will last, and payment networks like Mastercard treat the ability to keep changing locks as a core principle. The goal is being able to switch again.</p><a href="https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security" target="_blank" rel="noopener">NIST ↗</a><a href="https://www.mastercard.com/content/dam/mccom/shared/news-and-trends/insights/2026/quantum-whitepaper/Quantum-readiness-whitepaper.pdf" target="_blank" rel="noopener">Mastercard ↗</a></div></li>
+<li class="take"><div><h3>Long-lived data goes first</h3><p>The same report ranks each use by how long its data must stay secret, how exposed it is and how bad a breach would be. Records that must stay private for a decade are already at risk today, while a password that changes monthly can wait.</p><a href="https://www.europol.europa.eu/cms/sites/default/files/documents/Post-quantum-cryptography-report.pdf" target="_blank" rel="noopener">Europol and FS-ISAC ↗</a></div></li>
 <li class="take"><div><h3>Privacy is the missing piece</h3><p>Much of the guidance focuses on replacing signatures and securing connections. Fewer ask what happens to private data that's already public or permanently recorded, such as transaction histories on public blockchains. That's the part we think deserves far more attention, and it's why Miden keeps sensitive data off the public record.</p><a href="#miden">Miden's view ↑</a></div></li>
 </ol>
 </section>
@@ -178,7 +178,7 @@
 <section class="sec" id="start" style="--c:#3f6e3c">
 <p class="no"><b>8</b>How it's done</p>
 <h2>How institutions switch to new locks</h2>
-<p>The G7's financial cyber experts describe the journey in six stages. Every organization is at a different point, and most are still near the start.</p>
+<p>The G7's financial cyber experts describe the journey in six stages. Every organization is at a different point, and many have only just started.</p>
 <ol class="stages">
 <li><div><b>Awareness</b><p>Leaders and teams learn what quantum computers and AI mean for their locks.</p><small>For example, a short briefing for the board and the security team.</small></div></li>
 <li><div><b>Inventory</b><p>List every system, app, card and supplier that uses these keys.</p><small>For example, a spreadsheet of systems, which locks they use and who owns them.</small></div></li>
@@ -217,7 +217,7 @@
 </section>
 
 <section class="end"><h2>How ready is your institution?</h2><p>Five quick questions, about a minute, and a list of where to start.</p><div class="acts"><a class="cta" href="readiness.html">Take the readiness check</a><a class="cta ghost" href="mailto:bd@miden.team" data-contact>Talk to Miden</a></div></section>
-<p class="src">Sources: <a href="https://www.nist.gov/cybersecurity-and-privacy/what-post-quantum-cryptography" rel="noopener">NIST on post-quantum cryptography</a> · <a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-nist-ir8547-pqc-transition-20261030-csa-st/" rel="noopener">NIST's final transition plan</a> · <a href="https://cybersecuritynews.com/nist-quantum-vulnerable-encryption/" rel="noopener">NIST's December 3 statement</a> · <a href="https://www.qusecure.com/anthropic-openai-cryptography-statement/" rel="noopener">Anthropic and OpenAI's statement</a> · <a href="https://postquantum.com/security-pqc/sama-quantum-circular-inventory/" rel="noopener">SAMA's circular</a> · <a href="https://www.gov.uk/government/publications/advancing-a-coordinated-roadmap-for-the-transition-to-post-quantum-cryptography-in-the-financial-sector" rel="noopener">G7 roadmap</a></p>
+<p class="src">Sources: <a href="https://www.nist.gov/cybersecurity-and-privacy/what-post-quantum-cryptography" rel="noopener">NIST on post-quantum cryptography</a> · <a href="https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf" rel="noopener">NIST's final transition plan</a> · <a href="https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security" rel="noopener">NIST's December 3 statement</a> · <a href="https://www.anthropic.com/news/joint-statement-cryptography" rel="noopener">Anthropic and OpenAI's statement</a> · <a href="https://rulebook.sama.gov.sa/en/enhancement-operational-resilience-address-quantum-computing-risks" rel="noopener">SAMA's circular</a> · <a href="https://www.gov.uk/government/publications/advancing-a-coordinated-roadmap-for-the-transition-to-post-quantum-cryptography-in-the-financial-sector" rel="noopener">G7 roadmap</a> · <a href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities" rel="noopener">US agencies' joint statement</a> · <a href="https://www.mastercard.com/content/dam/mccom/shared/news-and-trends/insights/2026/quantum-whitepaper/Quantum-readiness-whitepaper.pdf" rel="noopener">Mastercard's quantum paper</a></p>
 </main>
 </div>
 
