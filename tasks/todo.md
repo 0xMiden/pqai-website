@@ -25,14 +25,15 @@ Sources: two Claude artifacts, "Post-Quantum Security, Explained" (guide) and "Q
 ## Dropped from the artifacts
 
 - "Draft for internal review. Not legal, security or investment advice." footer line
-- Quiz email gate (it said "Prototype: emails aren't stored yet"; a static site has nowhere to store them). Results now show right after the last question.
 - Unused data: the six "voices" entries the guide never displayed, two unused reading links, one unused next step
 - Google Fonts and the hand-drawn stand-in logo
 
 ## Open
 
-- [ ] Confirm `mailto:bd@miden.team` for "Talk to Miden", "Talk to us" and the three "Book a ..." buttons (taken from the Notion page "Website P2 — Homepage CTAs")
-- [ ] Email capture on the quiz: wanted? It needs a form backend (decision for Gaylord and Dominik)
+- [x] Contact form in place (dialog) and quiz email step, both posting to Brevo, both off until their URL is set in `public/forms.js` (Gaylord 2026-12-14: in-page form, Brevo for capture)
+- [ ] Brevo: create attributes, two forms and the notify automation (steps in README), paste the two URLs, then do one real submission of each
+- [ ] Quiz email step says "Where should we send your full results?" but nothing emails the results; add a Brevo automation that does, or reword
+- [ ] Confirm `bd@miden.team` as the address behind the contact form
 - [ ] Share image is the generic Miden one; a PQAI-specific one would be better
-- [ ] Push to `0xMiden/pqai-website` (needs `gh auth login` as guelowrd and Gaylord's go)
+- [ ] Push to `0xMiden/pqai-website` on Gaylord's go (plain git reaches it; the repo is empty, so it has no base branch for a PR yet)
 - [ ] Dominik: Cloudflare Pages, output directory `public`, no build command

@@ -1,5 +1,4 @@
 {
-const TALK="mailto:bd@miden.team";
 // Reading list: t title, s source, u url
 const L={
 nist:{t:"What is post-quantum cryptography?",s:"NIST",u:"https://www.nist.gov/cybersecurity-and-privacy/what-post-quantum-cryptography"},
@@ -89,14 +88,36 @@ dlg.innerHTML=`<div class="band"><span>${q.cta?"Quick fact · and an offer":"Qui
 <p class="learn">${q.l}</p>
 ${ext(q.m,"more")}Read more: ${L[q.m].t} ↗</a>
 ${q.cta?`<p class="offer">${q.cta}</p>`:""}
-<form method="dialog" class="pa"><button class="go" autofocus>${last?"See my results":"Next question"}</button>${q.cta?`<a href="${TALK}">Talk to us</a>`:""}</form>
+<form method="dialog" class="pa"><button class="go" autofocus>${last?"See my results":"Next question"}</button>${q.cta?`<a href="mailto:${CONTACT_EMAIL}" data-contact>Talk to us</a>`:""}</form>
 </div>`;
 dlg.showModal();
 }
 // Any way of closing the tip (button, Enter, Escape, click outside) moves on.
-dlg.addEventListener("close",()=>{if(i===Q.length-1)results();else{i++;question()}});
+dlg.addEventListener("close",()=>{if(i<Q.length-1){i++;question()}else if(BREVO.results)gate();else results()});
 dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
 
+// Email step before the results. A failed save never blocks the results.
+function gate(){
+i=Q.length;setProg();
+const pts=score(ans),T=tier(pts);colors(T);
+app.innerHTML=`<section class="scr">
+<div class="art"><svg aria-hidden="true">${lines(42)}</svg><div class="n" style="filter:blur(10px)">${pts*10}</div><div class="ar">Your result is ready</div></div>
+<div class="body">
+<p class="help" style="margin:0 0 8px">You're in the <b style="color:var(--a)">${T.name}</b> group.</p>
+<h2>Where should we send your full results?</h2>
+<p class="help">Get your score, how you did in each area, the three steps to start with, and reading picked for your level.</p>
+<form class="gate" id="gf">
+<label for="em">Work email</label><input id="em" name="EMAIL" type="email" autocomplete="email" placeholder="name@yourbank.com" required>
+<div class="two"><div><label for="co">Company <span>optional</span></label><input id="co" name="COMPANY" type="text" autocomplete="organization"></div><div><label for="ro">Role <span>optional</span></label><input id="ro" name="ROLE" type="text" autocomplete="organization-title"></div></div>
+<label class="chk"><input name="OPT_IN" value="1" type="checkbox" required> I agree that Miden can contact me about post-quantum readiness. I can unsubscribe anytime.</label>
+<button class="go">Show my results ›</button>
+</form>
+</div></section>`;
+const f=$("gf");$("em").focus();
+f.onsubmit=async e=>{e.preventDefault();f.querySelector(".go").disabled=true;
+try{await brevoSend("results",{...Object.fromEntries(new FormData(f)),READINESS_SCORE:pts*10,READINESS_TIER:T.name,SOURCE:"Readiness check"})}catch{}
+results()};
+}
 function results(){
 i=Q.length;setProg();
 const pts=score(ans),pct=pts*10,T=tier(pts);colors(T);
@@ -116,7 +137,7 @@ app.innerHTML=`<section class="res">
 <div class="steps">${shown.map(x=>`<div class="step"><p>${x.s}</p>${ext(x.m)}${L[x.m].t} ↗</a></div>`).join("")}</div>
 </div>
 <aside class="side">
-<div class="offer2"><h3>${T.offer.h}</h3><p>${T.offer.p}</p><a class="go" href="${TALK}">${T.offer.b} ›</a></div>
+<div class="offer2"><h3>${T.offer.h}</h3><p>${T.offer.p}</p><a class="go" href="mailto:${CONTACT_EMAIL}" data-contact>${T.offer.b} ›</a></div>
 <div class="reads"><h3>Read next</h3>${T.reads.map(k=>`${ext(k)}${L[k].t} ↗<span>${L[k].s}</span></a>`).join("")}</div>
 <div class="ea"><button id="copy" type="button">Copy my results</button><button id="again" type="button">Start over</button><span id="copied" role="status"></span></div>
 </aside>

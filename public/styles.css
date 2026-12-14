@@ -257,3 +257,21 @@ button{font-size:inherit;color:inherit;cursor:pointer}
 .ea span{font-size:14px;color:var(--mute)}
 @media(max-width:820px){.rh,.rbody{grid-template-columns:minmax(0,1fr)}}
 [tabindex="-1"]:focus{outline:0}
+
+/* Forms: quiz email step and contact dialog */
+.gate{display:grid;gap:8px;margin-top:22px;max-width:520px}
+.gate label{font-size:15px}
+.gate label span,.gate .chk{font-family:var(--text);font-weight:400;color:var(--mute)}
+.gate input:not([type=checkbox]),.gate textarea{font:16px var(--text);color:var(--ink);padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;min-height:48px;width:100%;resize:vertical}
+.gate .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:6px}
+.gate .two div{display:grid;gap:8px}
+.gate .chk{display:flex;gap:10px;align-items:flex-start;margin-top:8px}
+.gate .chk input{flex:none;width:20px;height:20px;margin:3px 0 0;accent-color:var(--or)}
+.gate>.go{justify-self:start;margin-top:6px}
+.gate .go:disabled{opacity:.6}
+.gate .x:not(.go){border:0;background:none;min-height:46px;padding:0 12px;font:16px var(--text);color:var(--mute)}
+.gate .err{color:#b3261e;font-size:14px;margin:0}
+.gate h2{font-size:26px;margin-bottom:6px}
+.gate p{margin:0}
+.contact .gate{margin:0;padding:24px;max-width:none;color:var(--ink);text-align:left}
+@media(max-width:600px){.gate .two{grid-template-columns:minmax(0,1fr)}}
