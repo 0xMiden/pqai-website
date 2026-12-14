@@ -29,8 +29,10 @@ const {ctx}=loadForms({success:false});
 await assert.rejects(ctx.brevoSend("contact",{EMAIL:"a@b.co"}));
 });
 
-test("both forms ship switched off",()=>{
-assert.match(read("forms.js"),/const BREVO=\{contact:"",results:""\};/);
+test("both forms point at two different Brevo forms",()=>{
+const [,contact,results]=read("forms.js").match(/const BREVO=\{\s*contact:"([^"]*)",\s*results:"([^"]*)"\s*\};/);
+for(const u of [contact,results])assert.match(u,/^https:\/\/68670707\.sibforms\.com\/serve\/[\w-]+==$/);
+assert.notEqual(contact,results);
 });
 
 test("the quiz email step only promises what happens: results on screen",()=>{
