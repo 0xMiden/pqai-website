@@ -65,6 +65,6 @@ Setup in Brevo:
 3. From each form's embed code, copy the `action` URL (it looks like `https://xxxx.sibforms.com/serve/...`) into `BREVO`.
 4. For the contact form, add a Brevo automation that emails the team when a contact joins that list, including `MESSAGE` and `SOURCE`.
 
-Fields sent: `EMAIL`, `COMPANY`, `MESSAGE`, `SOURCE` (contact) and `EMAIL`, `COMPANY`, `ROLE`, `OPT_IN`, `READINESS_SCORE`, `READINESS_TIER`, `SOURCE` (readiness).
+Fields sent: `EMAIL`, `COMPANY`, `ROLE`, `MESSAGE`, `SOURCE` (contact) and `EMAIL`, `COMPANY`, `ROLE`, `OPT_IN`, `READINESS_SCORE`, `READINESS_TIER`, `SOURCE` (readiness).
 
 Not yet tested against a real Brevo form: do one real submission of each after setting the URLs. If Brevo is unreachable, the contact form shows the email address and the readiness check still shows results.

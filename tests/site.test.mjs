@@ -61,3 +61,8 @@ const max=+(tag.match(/maxlength="(\d+)"/)||[])[1];
 assert.ok(max<=(kind==="textarea"?500:200),"missing or too large maxlength: "+tag);
 }
 });
+
+test("the contact form asks for the fields the Brevo contact form has",()=>{
+const names=[...read("forms.js").matchAll(/<(?:input|textarea)\b[^>]*\bname="([A-Z_]+)"/g)].map(m=>m[1]);
+assert.deepEqual(names,["EMAIL","COMPANY","ROLE","MESSAGE"]);
+});
