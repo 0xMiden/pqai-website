@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import vm from "node:vm";
-import {readFileSync,existsSync} from "node:fs";
+import {readFileSync,existsSync,readdirSync} from "node:fs";
 import {checkPrimeSync} from "node:crypto";
 
 const pub=new URL("../public/",import.meta.url);
@@ -100,7 +100,7 @@ const el=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.iterator?()=>[][Symbo
 vm.runInContext(read("guide.js"),vm.createContext({document:{getElementById:id=>els[id]??=el()},setTimeout:f=>f(),clearTimeout(){}}));
 return els;
 }
-test("the lock demo splits a real-size public number (617 digits) into its two primes, with no hash in sight",()=>{
+test("the factoring demo splits a real-size public number (617 digits) into its two primes, with no hash in sight",()=>{
 const html=read("index.html");
 assert.ok(!html.includes("Type something secret")&&!read("guide.js").includes("scramble"));
 const els=loadGuide();
@@ -111,15 +111,15 @@ const [p,q]=els.rq.textContent.match(/\d{300,}/g).map(BigInt);
 assert.ok(checkPrimeSync(p)&&checkPrimeSync(q)&&p*q===n);
 });
 
-test("the lock demo says which puzzles fall to a quantum computer and that Miden's lattice signatures rest on another",()=>{
-const demo=read("index.html").split('<div class="toy lock">')[1].split("</section>")[0];
+test("the factoring demo says which puzzles fall to a quantum computer and that Miden's lattice signatures rest on another",()=>{
+const demo=read("index.html").split('<div class="toy factor">')[1].split("</section>")[0];
 assert.match(demo,/elliptic curve/);
 assert.match(demo,/Miden also supports lattice-based signatures[^<]*held up so far\./);
 assert.ok(!content().includes("aren't known to")&&!content().includes("private data that's already public"));
 });
 
 test("the copy uses the field's own vocabulary",()=>{
-const prose=content().replaceAll('class="toy lock"',"").replace(/https?:[^"]+/g,"").replace(/Quantum-safe signatures in Google Cloud KMS|MAS consultation on quantum-safe migration timelines/g,"");
+const prose=content().replace(/https?:[^"]+/g,"").replace(/Quantum-safe signatures in Google Cloud KMS|MAS consultation on quantum-safe migration timelines/g,"");
 for(const w of [/\blocks?\b/i,/\b(un)?locked\b/i,/secret key/i,/puzzle/i,/\bstamp\b/i,/code.breaking/i,/scrambl/i,/weak spots/i,/quantum-safe/i,/crypto wallets/i,/\bmaths\b/i])assert.ok(!w.test(prose),w+" is still in the copy: "+(prose.match(w)||[""])[0]);
 assert.match(prose,/private key/);
 });
@@ -182,4 +182,17 @@ test("every page asks for the same tagged stylesheet, so a redesign never meets 
 const tags=["index.html","readiness.html","404.html"].map(f=>read(f).match(/href="\/?styles\.css\?v=(\d+)"/)?.[1]);
 assert.ok(tags[0],"index.html links the stylesheet without a version tag");
 assert.deepEqual(tags,[tags[0],tags[0],tags[0]]);
+});
+
+test("the stylesheet carries no font, font file or variable it does not use",()=>{
+const css=read("styles.css");
+for(const f of readdirSync(new URL("fonts/",pub)).filter(f=>f.endsWith(".woff2")))assert.ok(css.includes("fonts/"+f),f+" is not used");
+for(const [,fam] of css.matchAll(/@font-face\{font-family:"?([^";]+)"?;/g))assert.ok(css.split(fam).length>2,fam+" is declared but never used");
+for(const [,v] of css.matchAll(/(--[\w-]+):/g))assert.ok(css.includes(`var(${v}`),v+" is never read");
+});
+
+test("the question card in the hero shows the readiness check's real first question",()=>{
+const card=read("index.html").match(/<a class="qcard".*?<\/a>/s)[0];
+const [,area,t,h,o]=read("readiness.js").match(/\{area:"([^"]+)",[^\n]*?t:"([^"]+)",h:"([^"]+)",o:\[([^\]]+)\]/);
+for(const text of [area,t,h,...JSON.parse(`[${o}]`)])assert.ok(card.includes(`>${text}<`),`the hero card is missing "${text}"`);
 });

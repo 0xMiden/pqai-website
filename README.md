@@ -13,7 +13,7 @@ Everything served lives in `public/`. It is plain HTML, CSS and JavaScript: no f
 | `public/forms.js` | Contact form and the Brevo settings |
 | `public/styles.css` | Styles for both pages |
 | `public/404.html`, `public/_headers` | The "page not found" page, and a Cloudflare Pages header that stops other sites framing this one |
-| `public/fonts/`, `public/img/` | Miden fonts, logo, favicon and share image, copied from miden.xyz |
+| `public/fonts/`, `public/img/` | Fonts (Blot Sans for headings, with its licence; Söhne for text), logo, favicon, share image and the hero image |
 
 ## Preview locally
 
