@@ -151,10 +151,12 @@ app.innerHTML=`<section class="res">
 window.scrollTo(0,0);$("rt").focus({preventScroll:true});
 requestAnimationFrame(()=>app.querySelectorAll(".fill").forEach(f=>f.style.width=f.dataset.w+"%"));
 $("again").onclick=intro;
+// The tips carry <b> tags for the page; the report wants their text only. A template parses them without running anything.
+const plain=h=>Object.assign(document.createElement("template"),{innerHTML:h}).content.textContent;
 $("pdf").onclick=async()=>{const m=$("pdfmsg");m.textContent="Preparing…";
 try{const r=await fetch("fonts/BlotSans-Medium.ttf");if(!r.ok)throw 0;
 const pdf=reportPdf({date:new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}),company,tier:T.name,color:T.a,line:T.line,pct,
-areas:Q.map((q,k)=>({area:q.area,color:q.a,q:q.t,a:q.o[ans[k]],v:ans[k],tip:q.l.replace(/<[^>]+>/g,""),more:L[q.m]})),
+areas:Q.map((q,k)=>({area:q.area,color:q.a,q:q.t,a:q.o[ans[k]],v:ans[k],tip:plain(q.l),more:L[q.m]})),
 steps:Q.map((q,k)=>({q,v:ans[k]})).filter(x=>x.v<2).sort((x,y)=>x.v-y.v).map(x=>({s:x.q.fix,link:L[x.q.fm]})),
 dates:DATES.map(([when,title,text,u])=>({when,title,text,u})),reads:T.reads.map(k=>L[k]),offer:T.offer,email:CONTACT_EMAIL},new Uint8Array(await r.arrayBuffer()));
 const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([pdf],{type:"application/pdf"}));a.download="quantum-readiness-report-by-miden.pdf";a.click();m.textContent=""}

@@ -234,7 +234,7 @@ assert.ok(pdf.includes("/Title (Quantum readiness report by Miden)"));
 for(const s of ["QUANTUM READINESS REPORT BY MIDEN","Getting there","40","15 December 2026","Banque G\xe9n\xe9rale","How you scored by area","Your answers","Where to start","Key dates","Read next","Walk through your gaps","Answer 4","Step 3 to take.","It\x92s a tip"])
 assert.ok(pdf.includes(hex(s)),`"${s}" is not in the report`);
 const urls=[...data.areas.map(a=>a.more.u),...data.steps.map(x=>x.link.u),...data.dates.map(x=>x.u),...data.reads.map(x=>x.u),"mailto:"+data.email];
-for(const u of urls)assert.ok(pdf.includes("/URI ("+u.replace(/[()]/g,"\\$&")+")"),u+" is not a link in the report");
+for(const u of urls)assert.ok(pdf.includes("/URI ("+u.replace(/[\\()]/g,"\\$&")+")"),u+" is not a link in the report");
 assert.match(pdf,/\/FontFile2 \d+ 0 R/);
 assert.ok(sampleReport({steps:[]}).pdf.includes(hex("You scored full marks in every area.")));
 assert.match(pdf,/\/BaseFont \/BlotSans-Medium/);
