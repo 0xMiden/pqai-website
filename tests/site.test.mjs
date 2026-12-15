@@ -93,10 +93,11 @@ const body=read("index.html").split("<main>")[1];
 assert.match(body.slice(body.indexOf("PQAI")-200,body.indexOf("PQAI")+4),/Justin Drake.*<a href="https:\/\/x\.com\/drakefjustin\/status\/2127538864520671319"[^>]*>PQAI$/s);
 });
 
-// Loads guide.js against stand-in page elements that accept anything.
+// A stand-in page element that accepts anything.
+const el=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.iterator?()=>[][Symbol.iterator]():k===Symbol.toPrimitive?()=>0:(t[k]??=el()),set:(t,k,v)=>(t[k]=v,true),apply:()=>el()});
+// Loads guide.js against stand-in page elements.
 function loadGuide(){
 const els={};
-const el=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.iterator?()=>[][Symbol.iterator]():k===Symbol.toPrimitive?()=>0:(t[k]??=el()),set:(t,k,v)=>(t[k]=v,true),apply:()=>el()});
 vm.runInContext(read("guide.js"),vm.createContext({document:{getElementById:id=>els[id]??=el()},setTimeout:f=>f(),clearTimeout(){}}));
 return els;
 }
@@ -156,7 +157,6 @@ assert.match(read("_headers"),/^\/\*\n  X-Frame-Options: DENY$/m);
 });
 
 test("the readiness scoring self-check passes",()=>{
-const el=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.iterator?()=>[][Symbol.iterator]():k===Symbol.toPrimitive?()=>0:(t[k]??=el()),set:(t,k,v)=>(t[k]=v,true),apply:()=>el()});
 let checked=0;
 vm.runInContext(read("readiness.js"),vm.createContext({document:el(),window:el(),console:{assert:(ok,msg)=>{checked++;assert.ok(ok,msg)}}}));
 assert.equal(checked,1);
@@ -167,7 +167,7 @@ const html=read("index.html");
 const tiles=[...html.match(/<nav class="toc".*?<\/nav>/s)[0].matchAll(/<li( class="(\w+)")?><a href="#?([\w.]+)"/g)];
 let n=0;
 for(const [,,cls,id] of tiles){if(cls)continue;n++;
-assert.match(html,new RegExp(`<section class="sec[^"]*" id="${id}"[^>]*>\\s*<p class="no"><b>${n}</b>`),`tile ${n} (#${id}) does not match its section number`);}
+assert.match(html,new RegExp(`<section class="sec[^"]*" id="${id}"[^>]*>\\s*<p class="no"><b>${String(n).padStart(2,"0")}</b>`),`tile ${n} (#${id}) does not match its section number`);}
 assert.equal(n,10);
 assert.match(html,/<li class="m"><a href="#miden">/);
 const css=read("styles.css");

@@ -1,4 +1,4 @@
-/* Fonts, logo and base tokens follow miden.xyz. Section accents are this site's own. */
+/* Logo and base tokens follow miden.xyz. Section accents are this site's own. */
 @font-face{font-family:"Blot Sans";src:url(fonts/BlotSans-Medium.woff2) format("woff2");font-weight:500 600;font-display:swap}
 @font-face{font-family:"Soehne Buch";src:url(fonts/soehne-buch.woff2) format("woff2");font-weight:400;font-display:swap}
 
@@ -54,8 +54,7 @@ button{font-size:inherit;color:inherit;cursor:pointer}
 .nb{white-space:nowrap}
 .miden .art{position:relative;background:radial-gradient(90% 70% at 20% 100%,#d9551b 0%,rgba(217,85,27,0) 70%),radial-gradient(80% 70% at 90% 60%,#a9bcc2 0%,rgba(169,188,194,0) 70%),linear-gradient(180deg,#f8efe6 0%,#f3c9a0 55%,#e88a4a 100%);min-height:220px}
 .miden .art svg{position:absolute;inset:0;width:100%;height:100%}
-.toc,.brief,.sec{background:#fff;border-radius:24px;margin-top:14px}
-.toc{background:none;border-radius:0}
+.toc,.sec{margin-top:14px}
 .toc h2{font-size:clamp(28px,3.4vw,36px);letter-spacing:-.025em;margin-bottom:22px}
 .toc ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:t}
 .toc li{counter-increment:t}
@@ -69,7 +68,7 @@ button{font-size:inherit;color:inherit;cursor:pointer}
 .toc li.m a::before{content:"From Miden";color:var(--b)}
 .toc li.rc a{background:var(--or);color:#fff;justify-content:flex-end}
 .toc li.rc a::before{content:none}
-.brief{border-radius:0;padding:0 0 clamp(36px,5vw,60px);margin-top:clamp(40px,5vw,64px);counter-reset:b}
+.brief{padding:0 0 clamp(36px,5vw,60px);margin-top:clamp(40px,5vw,64px);counter-reset:b}
 .brief h2{font-size:clamp(28px,3.4vw,36px);letter-spacing:-.025em;margin-bottom:22px}
 .brief ul{margin:0;padding:0;list-style:none}
 .brief li{counter-increment:b;display:grid;grid-template-columns:48px minmax(0,1fr);align-items:baseline;padding:16px 0;border-top:1px solid var(--line);font:600 clamp(17px,1.8vw,19px)/1.3 var(--title);letter-spacing:-.01em}
@@ -79,18 +78,13 @@ button{font-size:inherit;color:inherit;cursor:pointer}
 @media(max-width:900px){.toc ol{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){.toc ol{grid-template-columns:repeat(2,minmax(0,1fr))}.toc a{min-height:120px;font-size:17px}}
 
-.sec{padding:clamp(28px,4vw,52px) clamp(24px,4vw,48px) clamp(24px,4vw,48px);position:relative;overflow:hidden;scroll-margin-top:12px}
-.sec{border-radius:0}
+.sec{--hs:clamp(28px,4vw,42px);--nw:calc(var(--hs)*1.2 + clamp(10px,1.6vw,18px));padding:clamp(28px,4vw,52px) clamp(24px,4vw,48px) clamp(24px,4vw,48px);position:relative;overflow:hidden;scroll-margin-top:12px}
 .sec::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:linear-gradient(90deg,var(--c,#c4521c),#f3c9a0 70%,#a9bcc2)}
 /* Section number hangs beside the heading at heading size. */
-.wrap{counter-reset:sn}
-.sec{--hs:clamp(28px,4vw,42px);--nw:calc(var(--hs)*1.2 + clamp(10px,1.6vw,18px))}
-.sec .no{position:relative;counter-increment:sn;margin:0;height:0;font-size:0}
-.no b{position:absolute;left:0;top:0}
-.no b::before{content:counter(sn,decimal-leading-zero);font:600 var(--hs)/1.1 var(--title);letter-spacing:-.015em;color:var(--c,#c4521c)}
-@supports(content:"a"/""){.no b::before{content:counter(sn,decimal-leading-zero)/""}}
+.sec .no{position:relative;margin:0;height:0}
+.no b{position:absolute;left:0;top:0;font:600 var(--hs)/1.1 var(--title);letter-spacing:-.015em;color:var(--c,#c4521c)}
 .no+h2{padding-left:var(--nw)}
-.sec h2{font-size:clamp(28px,4vw,42px);text-wrap:balance}
+.sec h2{font-size:var(--hs);text-wrap:balance}
 .sec p{margin:14px 0 0;max-width:64ch}
 .sec ul{margin:14px 0 0;padding-left:22px;max-width:64ch}
 .sec li{margin:8px 0}
