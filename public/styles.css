@@ -279,6 +279,7 @@ button{font-size:inherit;color:inherit;cursor:pointer}
 .reads a span{display:block;font-size:13px;color:var(--mute)}
 .ea{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .ea button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:10px 18px;min-height:44px;font-size:15px}
+.ea span{font-size:14px;color:var(--mute)}
 @media(max-width:820px){.rh,.rbody{grid-template-columns:minmax(0,1fr)}}
 [tabindex="-1"]:focus{outline:0}
 
@@ -299,11 +300,3 @@ button{font-size:inherit;color:inherit;cursor:pointer}
 .gate p{margin:0}
 .contact .gate{margin:0;padding:24px;max-width:none;color:var(--ink);text-align:left}
 @media(max-width:600px){.gate .two{grid-template-columns:minmax(0,1fr)}}
-
-/* Results as a PDF: the browser's print dialog saves the page, in colour, without the header and buttons. */
-@media print{
-*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.top,.ea{display:none}
-.res{animation:none}
-.score,.step,.offer2,.reads{break-inside:avoid}
-}

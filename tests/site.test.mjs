@@ -197,12 +197,71 @@ const [,area,t,h,o]=read("readiness.js").match(/\{area:"([^"]+)",[^\n]*?t:"([^"]
 for(const text of [area,t,h,...JSON.parse(`[${o}]`)])assert.ok(card.includes(`>${text}<`),`the hero card is missing "${text}"`);
 });
 
-test("results can be saved as a PDF through the browser's print dialog, with the page's buttons left out",()=>{
-const js=read("readiness.js"),css=read("styles.css");
-assert.match(js,/<button id="pdf" type="button">Print or save as PDF<\/button>/);
-assert.match(js,/\$\("pdf"\)\.onclick=\(\)=>print\(\)/);
-assert.ok(!/Copy my results|clipboard|id="copied"/.test(js),"the copy button is still there");
-const print=css.match(/@media print\{(.*)\}\s*$/s)?.[1]||"";
-assert.match(print,/\.top,\.ea\{display:none\}/);
-assert.match(print,/print-color-adjust:exact/);
+// Builds a report with the real writer and the real font, from made-up answers.
+function sampleReport(over={}){
+const ctx=vm.createContext({TextEncoder,Uint8Array,URL});
+vm.runInContext(read("report.js"),ctx);
+const link=n=>({t:"Source "+n,s:"Publisher "+n,u:"https://example.test/"+n+"?a=(1)"});
+const data={date:"15 December 2026",company:"Banque Générale",tier:"Getting there",color:"#6b2a55",line:"The foundations are moving.",pct:40,
+areas:["Visibility","Exposure","Agility","Vendors","Governance"].map((area,k)=>({area,color:"#25386e",q:"Question "+k+"?",a:"Answer "+k,v:k%3,tip:"It\u2019s a tip that runs long enough to wrap onto a second line of the page, so the writer has to break it somewhere sensible.",more:link("tip"+k)})),
+steps:[0,1,2,3].map(k=>({s:"Step "+k+" to take.",link:link("step"+k)})),
+dates:[{when:"2030",title:"Old algorithms phased out",text:"Text.",u:"https://example.test/date"}],
+reads:[link("read0"),link("read1")],offer:{h:"Walk through your gaps",p:"A working session."},email:"bd@example.test",...over};
+const bytes=ctx.reportPdf(data,new Uint8Array(readFileSync(new URL("fonts/BlotSans-Medium.ttf",pub))));
+return {data,bytes,pdf:Buffer.from(bytes).toString("latin1")};
+}
+const hex=s=>Buffer.from(s,"latin1").toString("hex");
+
+test("the readiness report is a well-formed PDF: every object sits where the index says",()=>{
+const {pdf}=sampleReport();
+assert.ok(pdf.startsWith("%PDF-1.4\n"));
+assert.ok(pdf.endsWith("%%EOF"));
+const at=+pdf.match(/startxref\n(\d+)\n%%EOF$/)[1];
+assert.equal(pdf.slice(at,at+5),"xref\n");
+const entries=[...pdf.slice(at).matchAll(/(\d{10}) 00000 n \n/g)].map(m=>+m[1]);
+assert.ok(entries.length>=8);
+entries.forEach((off,k)=>assert.ok(pdf.startsWith(`${k+1} 0 obj\n`,off),`object ${k+1} is not at ${off}`));
+assert.equal(+pdf.match(/\/Size (\d+)/)[1],entries.length+1);
+for(const [,n,body] of pdf.matchAll(/\/Length (\d+)[^>]*>>\nstream\n([\s\S]*?)\nendstream/g))assert.equal(body.length,+n);
+const pages=pdf.match(/\/Type \/Page\b/g).length;
+assert.equal(+pdf.match(/\/Count (\d+)/)[1],pages);
+assert.ok(pages>=2,"the sample should need a second page");
+});
+
+test("the readiness report carries the result, every section and every link, with Blot Sans embedded",()=>{
+const {data,pdf}=sampleReport();
+for(const s of ["Getting there","40","15 December 2026","Banque G\xe9n\xe9rale","How you scored by area","Your answers","Where to start","Key dates","Read next","Walk through your gaps","Answer 4","Step 3 to take.","It\x92s a tip"])
+assert.ok(pdf.includes(hex(s)),`"${s}" is not in the report`);
+const urls=[...data.areas.map(a=>a.more.u),...data.steps.map(x=>x.link.u),...data.dates.map(x=>x.u),...data.reads.map(x=>x.u),"mailto:"+data.email];
+for(const u of urls)assert.ok(pdf.includes("/URI ("+u.replace(/[()]/g,"\\$&")+")"),u+" is not a link in the report");
+assert.match(pdf,/\/FontFile2 \d+ 0 R/);
+assert.ok(sampleReport({steps:[]}).pdf.includes(hex("You scored full marks in every area.")));
+assert.match(pdf,/\/BaseFont \/BlotSans-Medium/);
+});
+
+test("no line of the report runs past the right margin",()=>{
+const {pdf}=sampleReport({line:"word ".repeat(120)});
+const ctx=vm.createContext({});vm.runInContext(read("report.js")+";this.m={BLOT,HELV}",ctx);
+assert.equal(ctx.m.HELV.length,95);assert.equal(ctx.m.BLOT.w.length,224);
+let n=0;
+for(const [,f,size,x,h] of pdf.matchAll(/BT \/(\w) ([\d.]+) Tf [\d. ]+ rg ([\d.]+) [\d.]+ Td <([0-9a-f]*)> Tj ET/g)){n++;
+const w=Buffer.from(h,"hex").reduce((t,c)=>t+(f==="B"?ctx.m.BLOT.w[c-32]:(ctx.m.HELV[c-32]??556)),0)*size/1000;
+assert.ok(+x+w<=595-48+1,`a line ends at ${Math.round(+x+w)}pt`);}
+assert.ok(n>40);
+});
+
+test("the results page offers the report as a PDF download and nothing to copy",()=>{
+const js=read("readiness.js");
+assert.match(js,/<button id="pdf" type="button">Download my report \(PDF\)<\/button>/);
+assert.match(js,/a\.download="quantum-readiness-report\.pdf"/);
+assert.ok(!/Copy my results|clipboard|print\(\)/.test(js));
+assert.ok(!read("styles.css").includes("@media print"));
+assert.match(read("readiness.html"),/<script src="report\.js"><\/script>\s*<script src="readiness\.js">/);
+});
+
+test("the report's key dates say exactly what the guide's timeline says",()=>{
+const guide=read("guide.js");
+const dates=[...read("readiness.js").match(/const DATES=\[(.*?)\];/s)[1].matchAll(/\["([^"]+)","([^"]+)","([^"]+)","([^"]+)"\]/g)];
+assert.ok(dates.length>=3);
+for(const [,when,title,text,u] of dates)assert.ok(guide.includes(`["${when}","${title}","${text}","${u}"]`),`"${title}" differs from the guide's timeline`);
 });
