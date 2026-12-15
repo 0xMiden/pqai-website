@@ -25,15 +25,21 @@ const Q=[
 ];
 const TIERS=[
 {min:0,name:"Quantum curious",a:"#d9551b",b:"#f3c9a0",line:"You're at the start, like most institutions. The good news: the first steps are cheap, clear and don't need a big budget.",offer:{h:"Get a 30-minute intro",p:"We'll walk your team through the basics: what's at risk, which dates apply to you, and where to start.",b:"Book an intro"},reads:["nist","dec","banks"]},
-{min:4,name:"Getting there",a:"#6b2a55",b:"#d9b3c8",line:"The foundations are moving. A few gaps will decide how fast you can go, and they're usually vendors and dates.",offer:{h:"Walk through your gaps",p:"A working session on the gaps below, with what peers are doing and what regulators are asking for.",b:"Book a working session"},reads:["ir8547","mas","gcp"]},
+{min:4,name:"Getting there",a:"#6b2a55",b:"#d9b3c8",line:"The foundations are moving. A few gaps will decide how fast you can go, and they're usually vendors and dates.",offer:{h:"Walk through your gaps",p:"A working session on your gaps, with what peers are doing and what regulators are asking for.",b:"Book a working session"},reads:["ir8547","mas","gcp"]},
 {min:8,name:"Ahead of the curve",a:"#3f6e3c",b:"#c6d9bb",line:"You're further along than most institutions. Keep the dates real, the vendors honest and the plan ready to move faster.",offer:{h:"Talk to our cryptographers",p:"A technical session with Miden's team on hash-based proofs, signature migration and keeping private data safe long term.",b:"Book a technical session"},reads:["nistdec","falcon","miden"]}
+];
+// Key dates for the report: when, title, text, source. Copied from the guide's timeline (a test keeps them identical).
+const DATES=[
+["Dec 31, 2026","First bank deadline","Saudi Arabia's central bank wants banks, finance and payment firms to have procedures for listing all their cryptographic assets by the end of 2026, and a full risk assessment by March 2027.","https://rulebook.sama.gov.sa/en/enhancement-operational-resilience-address-quantum-computing-risks"],
+["2030","Old algorithms phased out","Under NIST's plan, today's public-key algorithms are phased out after 2030. Singapore's central bank has proposed that financial institutions move their critical systems by the end of 2030.","https://www.mas.gov.sg/publications/consultations/2026/consultation-paper-on-quantum-safe-migration-guidance-and-timelines-for-the-financial-sector"],
+["2035","Old algorithms banned","NIST bans today's public-key algorithms after 2035. Because migration takes years, the work has to start well before.","https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf"]
 ];
 const score=ans=>ans.reduce((s,v)=>s+v,0);
 const tier=pts=>TIERS.findLast(t=>pts>=t.min);
 // Self-check: tier boundaries over the 0..10 point range.
 console.assert(tier(0).name==="Quantum curious"&&tier(3).name==="Quantum curious"&&tier(4).name==="Getting there"&&tier(7).name==="Getting there"&&tier(8).name==="Ahead of the curve"&&tier(10).name==="Ahead of the curve"&&score([2,1,0,2,1])===6,"readiness scoring is broken");
 
-let i=-1,ans=[],wait=0;
+let i=-1,ans=[],wait=0,company="";
 const app=document.getElementById("app"),dlg=document.getElementById("pop"),meter=document.getElementById("meter");
 const $=id=>document.getElementById(id);
 const ext=(k,cls="")=>`<a ${cls&&`class="${cls}"`} href="${L[k].u}" target="_blank" rel="noopener">`;
@@ -114,7 +120,7 @@ app.innerHTML=`<section class="scr">
 </form>
 </div></section>`;
 const f=$("gf");$("em").focus();
-f.onsubmit=async e=>{e.preventDefault();f.querySelector(".go").disabled=true;
+f.onsubmit=async e=>{e.preventDefault();f.querySelector(".go").disabled=true;company=f.elements.COMPANY.value.trim();
 try{await brevoSend("results",{...Object.fromEntries(new FormData(f)),READINESS_SCORE:pts*10,READINESS_TIER:T.name,SOURCE:"Readiness check"})}catch{}
 results()};
 }
@@ -139,13 +145,22 @@ app.innerHTML=`<section class="res">
 <aside class="side">
 <div class="offer2"><h3>${T.offer.h}</h3><p>${T.offer.p}</p><a class="go" href="mailto:${CONTACT_EMAIL}" data-contact>${T.offer.b} ›</a></div>
 <div class="reads"><h3>Read next</h3>${T.reads.map(k=>`${ext(k)}${L[k].t} ↗<span>${L[k].s}</span></a>`).join("")}</div>
-<div class="ea"><button id="copy" type="button">Copy my results</button><button id="again" type="button">Start over</button><span id="copied" role="status"></span></div>
+<div class="ea"><button id="pdf" type="button">Download my report (PDF)</button><button id="again" type="button">Start over</button><span id="pdfmsg" role="status"></span></div>
 </aside>
 </div></section>`;
 window.scrollTo(0,0);$("rt").focus({preventScroll:true});
 requestAnimationFrame(()=>app.querySelectorAll(".fill").forEach(f=>f.style.width=f.dataset.w+"%"));
 $("again").onclick=intro;
-$("copy").onclick=async()=>{const txt=[`Quantum readiness: ${pct}/100 (${T.name})`,...steps.map((x,k)=>`${k+1}. ${x.s}`)].join("\n");try{await navigator.clipboard.writeText(txt);$("copied").textContent="Copied."}catch{$("copied").textContent="Copy isn't available here."}};
+// The tips carry <b> tags for the page; the report wants their text only. A template parses them without running anything.
+const plain=h=>Object.assign(document.createElement("template"),{innerHTML:h}).content.textContent;
+$("pdf").onclick=async()=>{const m=$("pdfmsg");m.textContent="Preparing…";
+try{const r=await fetch("fonts/BlotSans-Medium.ttf");if(!r.ok)throw 0;
+const pdf=reportPdf({date:new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}),company,tier:T.name,color:T.a,line:T.line,pct,
+areas:Q.map((q,k)=>({area:q.area,color:q.a,q:q.t,a:q.o[ans[k]],v:ans[k],tip:plain(q.l),more:L[q.m]})),
+steps:Q.map((q,k)=>({q,v:ans[k]})).filter(x=>x.v<2).sort((x,y)=>x.v-y.v).map(x=>({s:x.q.fix,link:L[x.q.fm]})),
+dates:DATES.map(([when,title,text,u])=>({when,title,text,u})),reads:T.reads.map(k=>L[k]),offer:T.offer,email:CONTACT_EMAIL},new Uint8Array(await r.arrayBuffer()));
+const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([pdf],{type:"application/pdf"}));a.download="quantum-readiness-report-by-miden.pdf";a.click();m.textContent=""}
+catch{m.textContent="That didn't work. Please try again."}};
 }
 document.addEventListener("keydown",e=>{
 if(e.metaKey||e.ctrlKey||e.altKey||dlg.open)return;

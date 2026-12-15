@@ -10,6 +10,7 @@ Everything served lives in `public/`. It is plain HTML, CSS and JavaScript: no f
 | --- | --- |
 | `public/index.html` + `guide.js` | The guide (one scrolling page with four small interactive demos) |
 | `public/readiness.html` + `readiness.js` | The readiness check (questions, scoring and results all run in the browser) |
+| `public/report.js` | The downloadable readiness report: writes the PDF in the browser, with no library |
 | `public/forms.js` | Contact form and the Brevo settings |
 | `public/styles.css` | Styles for both pages |
 | `public/404.html`, `public/_headers` | The "page not found" page, and a Cloudflare Pages header that stops other sites framing this one |
@@ -47,6 +48,14 @@ The share image tag points at `https://pqai.miden.xyz/img/og.jpg`. Update it in 
 - Guide text is in `public/index.html`. The timeline entries are at the top of `public/guide.js`.
 - Questions, answers, tips, result tiers and reading links are the data tables at the top of `public/readiness.js`.
 - The contact address is `CONTACT_EMAIL` in `public/forms.js`, plus the two `mailto:` links in `index.html` (the fallback when JavaScript is off).
+
+## The readiness report (PDF)
+
+"Download my report" on the results page builds a PDF in the browser: the score, all five answers with their tips, every step to take, key dates, reading and how to reach Miden.
+
+- The layout is in `public/report.js`. Its text comes from the tables in `public/readiness.js`; the key dates are copied from the guide's timeline, and a test fails if the two differ.
+- Headings use `public/fonts/BlotSans-Medium.ttf`, a copy of the heading font trimmed to Western European characters so it can sit inside the PDF. Body text is Helvetica, which every PDF reader has. If the heading font changes, regenerate the TTF and the width table at the top of `report.js` (fontTools: subset the woff2 to the Windows-1252 characters, save as TTF, read the advance widths).
+- Text in other scripts (a company name in Cyrillic, say) prints as "?".
 
 ## Forms (Brevo)
 
