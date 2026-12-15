@@ -145,6 +145,23 @@ test("both forms link to Miden's privacy policy",()=>{
 for(const f of ["forms.js","readiness.js"])assert.match(read(f),/<a href="https:\/\/www\.miden\.xyz\/privacy" target="_blank" rel="noopener">Privacy policy<\/a>/,f);
 });
 
+test("the not-found page works from any address: every local reference is absolute and exists",()=>{
+const refs=[...read("404.html").matchAll(/(?:src|href)="([^"#:]+)"/g)].map(m=>m[1]);
+assert.ok(refs.length>2);
+for(const r of refs){assert.ok(r.startsWith("/"),r+" is relative");assert.ok(r==="/"||existsSync(new URL(r.slice(1),pub)),"missing "+r);}
+});
+
+test("other sites cannot show this one inside a frame",()=>{
+assert.match(read("_headers"),/^\/\*\n  X-Frame-Options: DENY$/m);
+});
+
+test("the readiness scoring self-check passes",()=>{
+const el=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.iterator?()=>[][Symbol.iterator]():k===Symbol.toPrimitive?()=>0:(t[k]??=el()),set:(t,k,v)=>(t[k]=v,true),apply:()=>el()});
+let checked=0;
+vm.runInContext(read("readiness.js"),vm.createContext({document:el(),window:el(),console:{assert:(ok,msg)=>{checked++;assert.ok(ok,msg)}}}));
+assert.equal(checked,1);
+});
+
 test("contents tiles carry the same numbers as the sections; the Miden tile has a label in place of a number",()=>{
 const html=read("index.html");
 const tiles=[...html.match(/<nav class="toc".*?<\/nav>/s)[0].matchAll(/<li( class="(\w+)")?><a href="#?([\w.]+)"/g)];
