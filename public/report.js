@@ -35,7 +35,7 @@ const h2=s=>{need(90);y-=16;rect(M,y,CW,.75,"#e3dccf");y-=6;text(s,{f:"B",size:1
 page();
 // Cover band in the result's colour.
 rect(0,H-168,W,168,d.color);
-put("MIDEN  ·  QUANTUM READINESS REPORT",M,H-50,"H",8.5,"#ffffff");
+put("QUANTUM READINESS REPORT BY MIDEN",M,H-50,"H",8.5,"#ffffff");
 put(d.tier,M,H-98,"B",34,"#ffffff");
 put([d.date,d.company].filter(Boolean).join("  ·  "),M,H-124,"H",10.5,"#ffffff");
 const sc=String(d.pct);
@@ -101,7 +101,7 @@ obj(3,"/Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncodi
 obj(4,`/Type /Font /Subtype /TrueType /BaseFont /BlotSans-Medium /Encoding /WinAnsiEncoding /FirstChar 32 /LastChar 255 /Widths [${BLOT.w.join(" ")}] /FontDescriptor 5 0 R`);
 obj(5,`/Type /FontDescriptor /FontName /BlotSans-Medium /Flags 32 /FontBBox [${BLOT.bbox}] /ItalicAngle 0 /Ascent ${BLOT.ascent} /Descent ${BLOT.descent} /CapHeight ${BLOT.cap} /StemV 110 /FontFile2 6 0 R`);
 obj(6,`/Length1 ${font.length}`,font);
-obj(7,`/Title ${str("Quantum readiness report")} /Producer ${str("pqai.miden.xyz")}`);
+obj(7,`/Title ${str("Quantum readiness report by Miden")} /Producer ${str("pqai.miden.xyz")}`);
 pages.forEach((p,k)=>{
 const annots=p.links.map(l=>`<< /Type /Annot /Subtype /Link /Rect [${l.r.join(" ")}] /Border [0 0 0] /A << /S /URI /URI ${str(l.url)} >> >>`).join(" ");
 obj(kids[k],`/Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /H 3 0 R /B 4 0 R >> >> /Contents ${kids[k]+1} 0 R /Annots [${annots}]`);

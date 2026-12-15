@@ -157,7 +157,7 @@ const pdf=reportPdf({date:new Date().toLocaleDateString("en-GB",{day:"numeric",m
 areas:Q.map((q,k)=>({area:q.area,color:q.a,q:q.t,a:q.o[ans[k]],v:ans[k],tip:q.l.replace(/<[^>]+>/g,""),more:L[q.m]})),
 steps:Q.map((q,k)=>({q,v:ans[k]})).filter(x=>x.v<2).sort((x,y)=>x.v-y.v).map(x=>({s:x.q.fix,link:L[x.q.fm]})),
 dates:DATES.map(([when,title,text,u])=>({when,title,text,u})),reads:T.reads.map(k=>L[k]),offer:T.offer,email:CONTACT_EMAIL},new Uint8Array(await r.arrayBuffer()));
-const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([pdf],{type:"application/pdf"}));a.download="quantum-readiness-report.pdf";a.click();m.textContent=""}
+const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([pdf],{type:"application/pdf"}));a.download="quantum-readiness-report-by-miden.pdf";a.click();m.textContent=""}
 catch{m.textContent="That didn't work. Please try again."}};
 }
 document.addEventListener("keydown",e=>{
