@@ -230,7 +230,8 @@ assert.ok(pages>=2,"the sample should need a second page");
 
 test("the readiness report carries the result, every section and every link, with Blot Sans embedded",()=>{
 const {data,pdf}=sampleReport();
-for(const s of ["Getting there","40","15 December 2026","Banque G\xe9n\xe9rale","How you scored by area","Your answers","Where to start","Key dates","Read next","Walk through your gaps","Answer 4","Step 3 to take.","It\x92s a tip"])
+assert.ok(pdf.includes("/Title (Quantum readiness report by Miden)"));
+for(const s of ["QUANTUM READINESS REPORT BY MIDEN","Getting there","40","15 December 2026","Banque G\xe9n\xe9rale","How you scored by area","Your answers","Where to start","Key dates","Read next","Walk through your gaps","Answer 4","Step 3 to take.","It\x92s a tip"])
 assert.ok(pdf.includes(hex(s)),`"${s}" is not in the report`);
 const urls=[...data.areas.map(a=>a.more.u),...data.steps.map(x=>x.link.u),...data.dates.map(x=>x.u),...data.reads.map(x=>x.u),"mailto:"+data.email];
 for(const u of urls)assert.ok(pdf.includes("/URI ("+u.replace(/[()]/g,"\\$&")+")"),u+" is not a link in the report");
@@ -253,7 +254,7 @@ assert.ok(n>40);
 test("the results page offers the report as a PDF download and nothing to copy",()=>{
 const js=read("readiness.js");
 assert.match(js,/<button id="pdf" type="button">Download my report \(PDF\)<\/button>/);
-assert.match(js,/a\.download="quantum-readiness-report\.pdf"/);
+assert.match(js,/a\.download="quantum-readiness-report-by-miden\.pdf"/);
 assert.ok(!/Copy my results|clipboard|print\(\)/.test(js));
 assert.ok(!read("styles.css").includes("@media print"));
 assert.match(read("readiness.html"),/<script src="report\.js"><\/script>\s*<script src="readiness\.js">/);
