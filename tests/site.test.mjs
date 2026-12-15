@@ -130,14 +130,12 @@ assert.match(html,/Hash functions and symmetric encryption[^<]*expected to hold/
 assert.match(html,/ncsc\.gov\.uk\/news\/ncsc-statement-on-recent-post-quantum-cryptography-research/);
 });
 
-test("the readiness check opens the guide as the hero's button, above the contents, and the banner repeats it further down",()=>{
+test("the readiness check banner opens the guide, above the contents, and matches the one further down",()=>{
 const html=read("index.html");
-const hero=html.match(/<div class="hero">.*?<nav class="toc"/s)[0];
-assert.match(hero,/<a class="big" href="readiness\.html">Take the readiness check ›<\/a>/);
-assert.match(hero,/How exposed is your institution\?.*Five questions, one minute, and a clear list of where to start\./s);
 const bans=html.match(/<section class="ban">.*?<\/section>/gs);
-assert.equal(bans.length,1);
-assert.ok(html.indexOf(bans[0])>html.indexOf('<nav class="toc"'));
+assert.equal(bans.length,2);
+assert.equal(bans[0],bans[1]);
+assert.ok(html.indexOf(bans[0])<html.indexOf('<nav class="toc"'));
 assert.match(bans[0],/Five questions, one minute, and a clear list of where to start\..*href="readiness\.html"/s);
 });
 
@@ -162,15 +160,16 @@ vm.runInContext(read("readiness.js"),vm.createContext({document:el(),window:el()
 assert.equal(checked,1);
 });
 
-test("contents tiles carry the same numbers as the sections; the Miden tile has a label in place of a number",()=>{
+test("contents entries carry the same numbers as the sections; the Miden entry has no number",()=>{
 const html=read("index.html");
-const tiles=[...html.match(/<nav class="toc".*?<\/nav>/s)[0].matchAll(/<li( class="(\w+)")?><a href="#?([\w.]+)"/g)];
+const items=[...html.match(/<nav class="toc".*?<\/nav>/s)[0].matchAll(/<li( class="(\w+)")?><a href="#([\w.]+)"/g)];
 let n=0;
-for(const [,,cls,id] of tiles){if(cls)continue;n++;
-assert.match(html,new RegExp(`<section class="sec[^"]*" id="${id}"[^>]*>\\s*<p class="no"><b>${n}</b>`),`tile ${n} (#${id}) does not match its section number`);}
+for(const [,,cls,id] of items){if(cls)continue;n++;
+assert.match(html,new RegExp(`<section class="sec[^"]*" id="${id}"[^>]*>\\s*<p class="no"><b>${n}</b>`),`entry ${n} (#${id}) does not match its section number`);}
 assert.equal(n,10);
 assert.match(html,/<li class="m"><a href="#miden">/);
-const css=read("styles.css");
-assert.match(css,/\.toc li\.rc,\.toc li\.m\{counter-increment:none\}/);
-assert.match(css,/\.toc li\.m a::before\{content:"From Miden"/);
+assert.match(read("styles.css"),/\.toc li\.m\{counter-increment:none\}/);
+const all=html.match(/<nav class="toc".*?<\/nav>/s)[0].match(/<li/g).length;
+assert.equal(all%2,0,`${all} entries leave the two columns uneven`);
+assert.match(html,/<li class="m"><a href="readiness\.html">Take the readiness check ›<\/a><\/li>\s*<\/ol>/);
 });
