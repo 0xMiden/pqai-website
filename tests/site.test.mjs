@@ -169,4 +169,7 @@ assert.match(html,new RegExp(`<section class="sec[^"]*" id="${id}"[^>]*>\\s*<p c
 assert.equal(n,10);
 assert.match(html,/<li class="m"><a href="#miden">/);
 assert.match(read("styles.css"),/\.toc li\.m\{counter-increment:none\}/);
+const all=html.match(/<nav class="toc".*?<\/nav>/s)[0].match(/<li/g).length;
+assert.equal(all%2,0,`${all} entries leave the two columns uneven`);
+assert.match(html,/<li class="m"><a href="readiness\.html">Take the readiness check ›<\/a><\/li>\s*<\/ol>/);
 });
