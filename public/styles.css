@@ -1,12 +1,13 @@
 /* Fonts, logo and base tokens follow miden.xyz. Section accents are this site's own. */
 @font-face{font-family:Seasonmix;src:url(fonts/SeasonMix-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Blot Sans";src:url(fonts/BlotSans-Medium.woff2) format("woff2");font-weight:500 600;font-display:swap}
 @font-face{font-family:"Soehne Buch";src:url(fonts/soehne-buch.woff2) format("woff2");font-weight:400;font-display:swap}
 
-:root{color-scheme:light;--ink:#2e2b27;--mute:#5c5c5c;--line:#e3dccf;--or:#c4521c;--paper:#f7f2ec;--soft:#fbf8f4;--warm:#dfd8d3;--a:#d9551b;--b:#f3c9a0;
---title:Seasonmix,Arial,sans-serif;--text:"Soehne Buch",Arial,sans-serif}
+:root{color-scheme:light;--ink:#2e2b27;--mute:#5c5c5c;--line:#e3dccf;--or:#c4521c;--paper:#f7f2ec;--soft:#f9f9f9;--warm:#dfd8d3;--a:#d9551b;--b:#f3c9a0;
+--title:"Blot Sans",Arial,sans-serif;--text:"Soehne Buch",Arial,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 var(--text);overflow-x:clip}
+body{margin:0;background:#fff;color:var(--ink);font:18px/1.6 var(--text);overflow-x:clip}
 /* Each font ships one weight, so emphasis switches family instead of faking bold. */
 h1,h2,h3,b,strong,dt,label,button,.btn,.cta{font-family:var(--title);font-weight:600}
 h1,h2,h3{letter-spacing:-.015em;line-height:1.1;margin:0}
@@ -23,7 +24,7 @@ button{font-size:inherit;color:inherit;cursor:pointer}
 .nav ul a:hover,.nav ul a[aria-current]{color:var(--or)}
 @media(max-width:480px){.nav ul{gap:4px 14px;font-size:14px}}
 .foot{background:var(--warm);margin-top:40px;padding:28px max(3vw,16px)}
-.foot div{max-width:900px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px}
+.foot div{max-width:1080px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px}
 .foot img{display:block;width:84px;height:26px}
 .foot nav{display:flex;gap:28px}
 .foot nav a{width:28px;height:28px;color:#e65303}
@@ -31,37 +32,65 @@ button{font-size:inherit;color:inherit;cursor:pointer}
 .foot small{color:var(--mute);font-size:14px}
 
 /* Guide */
-.wrap{max-width:900px;margin:0 auto;padding:clamp(12px,2vw,20px) max(3vw,14px) 0}
-.cover{border-radius:24px;overflow:hidden;background:#fff;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);min-height:360px}
-.cover .l{padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;justify-content:flex-end}
-.cover h1{font-size:clamp(38px,5vw,54px);text-wrap:balance}
+.wrap{max-width:1080px;margin:0 auto;padding:clamp(12px,2vw,20px) max(3vw,14px) 0}
+.hero{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(48px,8vw,88px);align-items:center;padding:clamp(24px,3vw,40px) 0 clamp(40px,5vw,72px)}
+.hero h1{font-size:clamp(44px,7vw,78px);line-height:.98;letter-spacing:-.035em;text-wrap:balance}
+.hero .sub{font-size:clamp(18px,2vw,22px);line-height:1.5;color:var(--mute);margin:24px 0 0;max-width:42ch}
+.hero .act{margin-top:34px}
+.big{display:inline-flex;align-items:center;min-height:58px;padding:0 32px;border-radius:999px;background:var(--or);color:#fff;text-decoration:none;font:600 18px var(--title)}
+.hero .cap{font-size:15px;line-height:1.5;color:var(--mute);margin:14px 0 0}
+.hero .cap b{color:var(--ink)}
+.hero .stage{position:relative;height:620px;border-radius:28px;background:#f8efe6 url(img/cover-gradient.jpg) center/cover no-repeat}
+/* Preview of the readiness check's first question; the whole card links to the check. */
+.qcard{position:absolute;left:-48px;right:36px;top:50%;transform:translateY(-46%);display:block;background:#fff;color:var(--ink);text-decoration:none;border-radius:22px;padding:28px 30px 30px;box-shadow:0 30px 80px rgba(110,40,0,.28),0 2px 6px rgba(110,40,0,.12)}
+.qk{margin:0 0 12px;font-size:14px;color:var(--a)}
+.qk b{display:inline-grid;place-items:center;width:30px;height:24px;border-radius:7px;background:var(--a);color:#fff;font-size:13px;margin-right:8px}
+.qt{font:600 24px/1.15 var(--title);letter-spacing:-.015em;margin:0;text-wrap:balance}
+.qcard .help{font-size:16px;margin-top:10px}
+.qcard .opts{margin-top:20px;max-width:none}
+.qcard .opt{min-height:52px}
+.qcard .hint{margin-top:16px}
+@media(max-width:800px){.hero{grid-template-columns:minmax(0,1fr);gap:28px}.hero .stage{height:auto;padding:24px 16px}.qcard{position:static;transform:none;padding:22px 20px 24px}}
 .hl{color:var(--or)}
 .nb{white-space:nowrap}
-.cover .sub{font-size:clamp(18px,2vw,21px);color:var(--mute);margin:14px 0 0;max-width:30ch}
-.cover .r,.miden .art{position:relative;background:radial-gradient(90% 70% at 20% 100%,#d9551b 0%,rgba(217,85,27,0) 70%),radial-gradient(80% 70% at 90% 60%,#a9bcc2 0%,rgba(169,188,194,0) 70%),linear-gradient(180deg,#f8efe6 0%,#f3c9a0 55%,#e88a4a 100%);min-height:220px}
-.cover .r svg,.miden .art svg{position:absolute;inset:0;width:100%;height:100%}
+.miden .art{position:relative;background:radial-gradient(90% 70% at 20% 100%,#d9551b 0%,rgba(217,85,27,0) 70%),radial-gradient(80% 70% at 90% 60%,#a9bcc2 0%,rgba(169,188,194,0) 70%),linear-gradient(180deg,#f8efe6 0%,#f3c9a0 55%,#e88a4a 100%);min-height:220px}
+.miden .art svg{position:absolute;inset:0;width:100%;height:100%}
 .toc,.brief,.sec{background:#fff;border-radius:24px;margin-top:14px}
-.toc{padding:clamp(20px,3vw,32px)}
-.toc h2,.brief h2{font-size:22px}
-.toc h2{margin-bottom:12px}
-.toc ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 24px;counter-reset:t}
+.toc{background:none;border-radius:0}
+.toc h2{font-size:clamp(28px,3.4vw,36px);letter-spacing:-.025em;margin-bottom:22px}
+.toc ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:t}
 .toc li{counter-increment:t}
-.toc a{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
-.toc a::before{content:counter(t,decimal-leading-zero);color:var(--or);font-variant-numeric:tabular-nums}
-.toc a:hover{color:var(--or)}
-/* The Miden section has no number, so its entry gets a mark and the numbers after it match the sections. */
-.toc li.m{counter-increment:none}
-.toc li.m a::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--or);align-self:center;margin:0 7px}
-.brief{padding:clamp(22px,3.5vw,36px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:18px 32px}
-.brief ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
-.brief li{padding-left:18px;position:relative;font-size:17px}
-.brief li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:2px;background:var(--or)}
-@media(max-width:700px){.cover,.brief,.toc ol{grid-template-columns:minmax(0,1fr)}.cover .r{order:-1;min-height:170px}}
+.toc a{display:flex;flex-direction:column;justify-content:space-between;gap:28px;height:100%;min-height:148px;padding:18px 18px 20px;border-radius:16px;background:var(--soft);text-decoration:none;color:var(--ink);font:600 19px/1.2 var(--title);letter-spacing:-.01em;transition:background .15s}
+.toc a::before{content:counter(t,decimal-leading-zero);color:var(--or);font-size:15px;letter-spacing:0}
+.toc a:hover{background:#f0f0f0}
+/* The twelfth tile fills the grid with the readiness check. */
+.toc li.rc,.toc li.m{counter-increment:none}
+/* The Miden section has no number: its tile is dark like the section and carries a label. */
+.toc li.m a{background:var(--ink);color:#f4efe8}
+.toc li.m a::before{content:"From Miden";color:var(--b)}
+.toc li.rc a{background:var(--or);color:#fff;justify-content:flex-end}
+.toc li.rc a::before{content:none}
+.brief{border-radius:0;padding:0 0 clamp(36px,5vw,60px);margin-top:clamp(40px,5vw,64px);counter-reset:b}
+.brief h2{font-size:clamp(28px,3.4vw,36px);letter-spacing:-.025em;margin-bottom:22px}
+.brief ul{margin:0;padding:0;list-style:none}
+.brief li{counter-increment:b;display:grid;grid-template-columns:48px minmax(0,1fr);align-items:baseline;padding:16px 0;border-top:1px solid var(--line);font:600 clamp(17px,1.8vw,19px)/1.3 var(--title);letter-spacing:-.01em}
+.brief li:last-child{border-bottom:1px solid var(--line)}
+.brief li::before{content:counter(b,decimal-leading-zero);color:var(--or);font-size:14px;letter-spacing:0}
+@media(max-width:700px){.brief li{grid-template-columns:40px minmax(0,1fr);padding-right:0}}
+@media(max-width:900px){.toc ol{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.toc ol{grid-template-columns:repeat(2,minmax(0,1fr))}.toc a{min-height:120px;font-size:17px}}
 
 .sec{padding:clamp(28px,4vw,52px) clamp(24px,4vw,48px) clamp(24px,4vw,48px);position:relative;overflow:hidden;scroll-margin-top:12px}
+.sec{border-radius:0}
 .sec::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:linear-gradient(90deg,var(--c,#c4521c),#f3c9a0 70%,#a9bcc2)}
-.no{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--c,#c4521c);margin:0 0 10px}
-.no b{width:30px;height:30px;border-radius:9px;background:var(--c,#c4521c);color:#fff;display:grid;place-items:center;font-size:14px}
+/* Section number hangs beside the heading at heading size. */
+.wrap{counter-reset:sn}
+.sec{--hs:clamp(28px,4vw,42px);--nw:calc(var(--hs)*1.2 + clamp(10px,1.6vw,18px))}
+.sec .no{position:relative;counter-increment:sn;margin:0;height:0;font-size:0}
+.no b{position:absolute;left:0;top:0}
+.no b::before{content:counter(sn,decimal-leading-zero);font:600 var(--hs)/1.1 var(--title);letter-spacing:-.015em;color:var(--c,#c4521c)}
+@supports(content:"a"/""){.no b::before{content:counter(sn,decimal-leading-zero)/""}}
+.no+h2{padding-left:var(--nw)}
 .sec h2{font-size:clamp(28px,4vw,42px);text-wrap:balance}
 .sec p{margin:14px 0 0;max-width:64ch}
 .sec ul{margin:14px 0 0;padding-left:22px;max-width:64ch}

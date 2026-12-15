@@ -130,8 +130,11 @@ assert.match(html,/Hash functions and symmetric encryption[^<]*expected to hold/
 assert.match(html,/ncsc\.gov\.uk\/news\/ncsc-statement-on-recent-post-quantum-cryptography-research/);
 });
 
-test("the readiness check banner appears once, further down the guide",()=>{
+test("the readiness check opens the guide as the hero's button, above the contents, and the banner repeats it further down",()=>{
 const html=read("index.html");
+const hero=html.match(/<div class="hero">.*?<nav class="toc"/s)[0];
+assert.match(hero,/<a class="big" href="readiness\.html">Take the readiness check ›<\/a>/);
+assert.match(hero,/How exposed is your institution\?.*Five questions, one minute, and a clear list of where to start\./s);
 const bans=html.match(/<section class="ban">.*?<\/section>/gs);
 assert.equal(bans.length,1);
 assert.ok(html.indexOf(bans[0])>html.indexOf('<nav class="toc"'));
@@ -159,16 +162,24 @@ vm.runInContext(read("readiness.js"),vm.createContext({document:el(),window:el()
 assert.equal(checked,1);
 });
 
-test("contents entries carry the same numbers as the sections; the Miden entry has no number",()=>{
+test("contents tiles carry the same numbers as the sections; the Miden tile has a label in place of a number",()=>{
 const html=read("index.html");
-const items=[...html.match(/<nav class="toc".*?<\/nav>/s)[0].matchAll(/<li( class="(\w+)")?><a href="#([\w.]+)"/g)];
+const tiles=[...html.match(/<nav class="toc".*?<\/nav>/s)[0].matchAll(/<li( class="(\w+)")?><a href="#?([\w.]+)"/g)];
 let n=0;
-for(const [,,cls,id] of items){if(cls)continue;n++;
-assert.match(html,new RegExp(`<section class="sec[^"]*" id="${id}"[^>]*>\\s*<p class="no"><b>${n}</b>`),`entry ${n} (#${id}) does not match its section number`);}
+for(const [,,cls,id] of tiles){if(cls)continue;n++;
+assert.match(html,new RegExp(`<section class="sec[^"]*" id="${id}"[^>]*>\\s*<p class="no"><b>${n}</b>`),`tile ${n} (#${id}) does not match its section number`);}
 assert.equal(n,10);
 assert.match(html,/<li class="m"><a href="#miden">/);
-assert.match(read("styles.css"),/\.toc li\.m\{counter-increment:none\}/);
+const css=read("styles.css");
+assert.match(css,/\.toc li\.rc,\.toc li\.m\{counter-increment:none\}/);
+assert.match(css,/\.toc li\.m a::before\{content:"From Miden"/);
 const all=html.match(/<nav class="toc".*?<\/nav>/s)[0].match(/<li/g).length;
-assert.equal(all%2,0,`${all} entries leave the two columns uneven`);
-assert.match(html,/<li class="m"><a href="readiness\.html">Take the readiness check ›<\/a><\/li>\s*<\/ol>/);
+assert.equal(all%4,0,`${all} tiles leave the four-column grid uneven`);
+assert.match(html,/<li class="rc"><a href="readiness\.html">Take the readiness check&nbsp;›<\/a><\/li>\s*<\/ol>/);
+});
+
+test("every page asks for the same tagged stylesheet, so a redesign never meets styles a browser saved earlier",()=>{
+const tags=["index.html","readiness.html","404.html"].map(f=>read(f).match(/href="\/?styles\.css\?v=(\d+)"/)?.[1]);
+assert.ok(tags[0],"index.html links the stylesheet without a version tag");
+assert.deepEqual(tags,[tags[0],tags[0],tags[0]]);
 });
