@@ -160,6 +160,7 @@ const el=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.iterator?()=>[][Symbo
 let checked=0;
 vm.runInContext(read("readiness.js"),vm.createContext({document:el(),window:el(),console:{assert:(ok,msg)=>{checked++;assert.ok(ok,msg)}}}));
 assert.equal(checked,1);
+});
 
 test("contents tiles carry the same numbers as the sections; the Miden tile has a label in place of a number",()=>{
 const html=read("index.html");
