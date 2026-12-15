@@ -43,6 +43,7 @@ The share image tag points at `https://pqai.miden.xyz/img/og.jpg`. Update it in 
 
 ## Editing content
 
+- After a change to `public/styles.css` that goes with changed HTML, raise the `?v=` number on the stylesheet link in the three HTML files. Browsers keep the stylesheet for hours, and the new number makes them fetch it again.
 - Guide text is in `public/index.html`. The timeline entries are at the top of `public/guide.js`.
 - Questions, answers, tips, result tiers and reading links are the data tables at the top of `public/readiness.js`.
 - The contact address is `CONTACT_EMAIL` in `public/forms.js`, plus the two `mailto:` links in `index.html` (the fallback when JavaScript is off).

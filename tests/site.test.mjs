@@ -177,3 +177,9 @@ const all=html.match(/<nav class="toc".*?<\/nav>/s)[0].match(/<li/g).length;
 assert.equal(all%4,0,`${all} tiles leave the four-column grid uneven`);
 assert.match(html,/<li class="rc"><a href="readiness\.html">Take the readiness check&nbsp;›<\/a><\/li>\s*<\/ol>/);
 });
+
+test("every page asks for the same tagged stylesheet, so a redesign never meets styles a browser saved earlier",()=>{
+const tags=["index.html","readiness.html","404.html"].map(f=>read(f).match(/href="\/?styles\.css\?v=(\d+)"/)?.[1]);
+assert.ok(tags[0],"index.html links the stylesheet without a version tag");
+assert.deepEqual(tags,[tags[0],tags[0],tags[0]]);
+});
