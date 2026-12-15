@@ -130,12 +130,14 @@ assert.match(html,/Hash functions and symmetric encryption[^<]*expected to hold/
 assert.match(html,/ncsc\.gov\.uk\/news\/ncsc-statement-on-recent-post-quantum-cryptography-research/);
 });
 
-test("the readiness check banner opens the guide, above the contents, and matches the one further down",()=>{
+test("the readiness check opens the guide as the hero's button, above the contents, and the banner repeats it further down",()=>{
 const html=read("index.html");
+const hero=html.match(/<div class="hero">.*?<nav class="toc"/s)[0];
+assert.match(hero,/<a class="big" href="readiness\.html">Take the readiness check ›<\/a>/);
+assert.match(hero,/How exposed is your institution\?.*Five questions, one minute, and a clear list of where to start\./s);
 const bans=html.match(/<section class="ban">.*?<\/section>/gs);
-assert.equal(bans.length,2);
-assert.equal(bans[0],bans[1]);
-assert.ok(html.indexOf(bans[0])<html.indexOf('<nav class="toc"'));
+assert.equal(bans.length,1);
+assert.ok(html.indexOf(bans[0])>html.indexOf('<nav class="toc"'));
 assert.match(bans[0],/Five questions, one minute, and a clear list of where to start\..*href="readiness\.html"/s);
 });
 

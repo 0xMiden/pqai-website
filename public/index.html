@@ -12,7 +12,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="preload" href="fonts/SeasonMix-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/MidenSans-Medium.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/soehne-buch.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -28,15 +28,23 @@
 </header>
 
 <main>
-<div class="cover">
+<div class="hero">
 <div class="l">
 <h1><span class="nb">Post-quantum</span> security, <span class="hl">explained.</span></h1>
 <p class="sub">What it is, what could go wrong, and why the people who protect money are acting now, in plain words.</p>
+<div class="act"><a class="big" href="readiness.html">Take the readiness check ›</a>
+<p class="cap"><b>How exposed is your institution?</b><br>Five questions, one minute, and a clear list of where to start.</p></div>
 </div>
-<div class="r" aria-hidden="true"><svg viewBox="0 0 400 420" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="rgba(255,255,255,.75)" stroke-width="1.2"><rect x="110" y="140" width="180" height="150" rx="16"/><path d="M150 140v-40a50 50 0 0 1 100 0v40"/><circle cx="200" cy="205" r="16"/><path d="M200 221v32"/><circle cx="200" cy="215" r="150" stroke-dasharray="3 6"/><circle cx="200" cy="215" r="110" stroke-dasharray="1 5"/><path d="M40 360h320M40 380h320" stroke-dasharray="2 6"/><rect x="300" y="40" width="70" height="50" stroke-dasharray="2 4"/></g></svg></div>
+<div class="stage" aria-hidden="true">
+<a class="qcard" href="readiness.html" tabindex="-1" style="--a:#d9551b;--b:#f3c9a0">
+<p class="qk"><b>01</b>Visibility</p>
+<p class="qt">Do you know where your organization uses encryption keys?</p>
+<p class="help">Payments, apps, cards, internal systems and supplier software.</p>
+<div class="opts"><span class="opt"><kbd>A</kbd><span>Not really</span></span><span class="opt"><kbd>B</kbd><span>For some systems</span></span><span class="opt"><kbd>C</kbd><span>Yes, we keep a full list</span></span></div>
+<p class="hint">Question 1 of 5</p>
+</a>
 </div>
-
-<section class="ban"><div><h2>How exposed is your institution?</h2><p>Five questions, one minute, and a clear list of where to start.</p></div><a class="cta" href="readiness.html">Take the readiness check ›</a></section>
+</div>
 
 <nav class="toc" aria-label="Contents"><h2>In this guide</h2><ol>
 <li><a href="#what">What is post-quantum cryptography?</a></li>
@@ -50,6 +58,7 @@
 <li><a href="#start">How institutions migrate</a></li>
 <li><a href="#faq">Questions people ask</a></li>
 <li><a href="#words">Words you'll hear</a></li>
+<li class="rc"><a href="readiness.html">Take the readiness check&nbsp;›</a></li>
 </ol></nav>
 
 <section class="brief" aria-label="Summary"><h2>The brief</h2><ul>
