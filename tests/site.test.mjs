@@ -266,3 +266,16 @@ const dates=[...read("readiness.js").match(/const DATES=\[(.*?)\];/s)[1].matchAl
 assert.ok(dates.length>=3);
 for(const [,when,title,text,u] of dates)assert.ok(guide.includes(`["${when}","${title}","${text}","${u}"]`),`"${title}" differs from the guide's timeline`);
 });
+
+test("both pages share a preview image that exists, is 1200x630 and is light",()=>{
+for(const p of ["index.html","readiness.html"]){
+const img=read(p).match(/<meta property="og:image" content="https:\/\/pqai\.miden\.xyz\/([^"]+)">/)[1];
+assert.equal(img,"img/preview.jpg",p);
+const b=readFileSync(new URL(img,pub));
+assert.ok(b.length<400_000,"preview image is "+b.length+" bytes");
+// The size sits in the JPEG's start-of-frame block: FF C0 or FF C2, length, precision, height, width.
+let i=2;while(b[i+1]!==0xc0&&b[i+1]!==0xc2)i+=2+b.readUInt16BE(i+2);
+assert.deepEqual([b.readUInt16BE(i+7),b.readUInt16BE(i+5)],[1200,630]);
+}
+assert.ok(!existsSync(new URL("img/og.jpg",pub)),"the old preview image is still there");
+});

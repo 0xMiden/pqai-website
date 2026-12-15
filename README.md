@@ -40,7 +40,7 @@ The site is on Cloudflare Pages, connected to this repository: every merge to `m
 - `pqai-website.pages.dev` redirects to `pqai.miden.xyz` (a Bulk Redirect in Cloudflare).
 - `main` is protected by a ruleset: changes go through a pull request with one approval, and the `test` check must pass.
 
-The share image tag points at `https://pqai.miden.xyz/img/og.jpg`. Update it in both HTML files if the domain changes.
+The share image tag points at `https://pqai.miden.xyz/img/preview.jpg`. Update it in both HTML files if the domain changes.
 
 ## Editing content
 
