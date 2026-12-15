@@ -64,7 +64,10 @@ button{font-size:inherit;color:inherit;cursor:pointer}
 .toc a::before{content:counter(t,decimal-leading-zero);color:var(--or);font-size:15px;letter-spacing:0}
 .toc a:hover{background:#f0f0f0}
 /* The twelfth tile fills the grid with the readiness check. */
-.toc li.rc{counter-increment:none}
+.toc li.rc,.toc li.m{counter-increment:none}
+/* The Miden section has no number: its tile is dark like the section and carries a label. */
+.toc li.m a{background:var(--ink);color:#f4efe8}
+.toc li.m a::before{content:"From Miden";color:var(--b)}
 .toc li.rc a{background:var(--or);color:#fff;justify-content:flex-end}
 .toc li.rc a::before{content:none}
 .brief{border-radius:0;padding:0 0 clamp(36px,5vw,60px);margin-top:clamp(40px,5vw,64px);counter-reset:b}

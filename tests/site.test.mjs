@@ -144,3 +144,16 @@ assert.match(bans[0],/Five questions, one minute, and a clear list of where to s
 test("both forms link to Miden's privacy policy",()=>{
 for(const f of ["forms.js","readiness.js"])assert.match(read(f),/<a href="https:\/\/www\.miden\.xyz\/privacy" target="_blank" rel="noopener">Privacy policy<\/a>/,f);
 });
+
+test("contents tiles carry the same numbers as the sections; the Miden tile has a label in place of a number",()=>{
+const html=read("index.html");
+const tiles=[...html.match(/<nav class="toc".*?<\/nav>/s)[0].matchAll(/<li( class="(\w+)")?><a href="#?([\w.]+)"/g)];
+let n=0;
+for(const [,,cls,id] of tiles){if(cls)continue;n++;
+assert.match(html,new RegExp(`<section class="sec[^"]*" id="${id}"[^>]*>\\s*<p class="no"><b>${n}</b>`),`tile ${n} (#${id}) does not match its section number`);}
+assert.equal(n,10);
+assert.match(html,/<li class="m"><a href="#miden">/);
+const css=read("styles.css");
+assert.match(css,/\.toc li\.rc,\.toc li\.m\{counter-increment:none\}/);
+assert.match(css,/\.toc li\.m a::before\{content:"From Miden"/);
+});
