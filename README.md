@@ -12,6 +12,7 @@ Everything served lives in `public/`. It is plain HTML, CSS and JavaScript: no f
 | `public/readiness.html` + `readiness.js` | The readiness check (questions, scoring and results all run in the browser) |
 | `public/forms.js` | Contact form and the Brevo settings |
 | `public/styles.css` | Styles for both pages |
+| `public/404.html`, `public/_headers` | The "page not found" page, and a Cloudflare Pages header that stops other sites framing this one |
 | `public/fonts/`, `public/img/` | Miden fonts, logo, favicon and share image, copied from miden.xyz |
 
 ## Preview locally
@@ -32,10 +33,11 @@ No install needed (Node 20 or later). Write the failing test first, then the cha
 
 ## Deploy
 
-Publish the `public/` folder as a static site. There is nothing to install or build.
+The site is on Cloudflare Pages, connected to this repository: every merge to `main` goes live at `pqai.miden.xyz` about a minute later. Each commit on GitHub shows a "Cloudflare Pages" check with the result.
 
-- Cloudflare Pages: build command empty, output directory `public`.
-- Any other static host works the same way.
+- Cloudflare Pages settings: production branch `main`, build command `exit 0`, output directory `public`.
+- `pqai-website.pages.dev` redirects to `pqai.miden.xyz` (a Bulk Redirect in Cloudflare).
+- `main` is protected by a ruleset: changes go through a pull request with one approval, and the `test` check must pass.
 
 The share image tag points at `https://pqai.miden.xyz/img/og.jpg`. Update it in both HTML files if the domain changes.
 
