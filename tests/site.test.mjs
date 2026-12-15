@@ -196,3 +196,13 @@ const card=read("index.html").match(/<a class="qcard".*?<\/a>/s)[0];
 const [,area,t,h,o]=read("readiness.js").match(/\{area:"([^"]+)",[^\n]*?t:"([^"]+)",h:"([^"]+)",o:\[([^\]]+)\]/);
 for(const text of [area,t,h,...JSON.parse(`[${o}]`)])assert.ok(card.includes(`>${text}<`),`the hero card is missing "${text}"`);
 });
+
+test("results can be saved as a PDF through the browser's print dialog, with the page's buttons left out",()=>{
+const js=read("readiness.js"),css=read("styles.css");
+assert.match(js,/<button id="pdf" type="button">Print or save as PDF<\/button>/);
+assert.match(js,/\$\("pdf"\)\.onclick=\(\)=>print\(\)/);
+assert.ok(!/Copy my results|clipboard|id="copied"/.test(js),"the copy button is still there");
+const print=css.match(/@media print\{(.*)\}\s*$/s)?.[1]||"";
+assert.match(print,/\.top,\.ea\{display:none\}/);
+assert.match(print,/print-color-adjust:exact/);
+});

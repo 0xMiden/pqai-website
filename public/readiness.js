@@ -139,13 +139,13 @@ app.innerHTML=`<section class="res">
 <aside class="side">
 <div class="offer2"><h3>${T.offer.h}</h3><p>${T.offer.p}</p><a class="go" href="mailto:${CONTACT_EMAIL}" data-contact>${T.offer.b} ›</a></div>
 <div class="reads"><h3>Read next</h3>${T.reads.map(k=>`${ext(k)}${L[k].t} ↗<span>${L[k].s}</span></a>`).join("")}</div>
-<div class="ea"><button id="copy" type="button">Copy my results</button><button id="again" type="button">Start over</button><span id="copied" role="status"></span></div>
+<div class="ea"><button id="pdf" type="button">Print or save as PDF</button><button id="again" type="button">Start over</button></div>
 </aside>
 </div></section>`;
 window.scrollTo(0,0);$("rt").focus({preventScroll:true});
 requestAnimationFrame(()=>app.querySelectorAll(".fill").forEach(f=>f.style.width=f.dataset.w+"%"));
 $("again").onclick=intro;
-$("copy").onclick=async()=>{const txt=[`Quantum readiness: ${pct}/100 (${T.name})`,...steps.map((x,k)=>`${k+1}. ${x.s}`)].join("\n");try{await navigator.clipboard.writeText(txt);$("copied").textContent="Copied."}catch{$("copied").textContent="Copy isn't available here."}};
+$("pdf").onclick=()=>print();
 }
 document.addEventListener("keydown",e=>{
 if(e.metaKey||e.ctrlKey||e.altKey||dlg.open)return;
