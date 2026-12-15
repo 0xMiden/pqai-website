@@ -159,3 +159,14 @@ let checked=0;
 vm.runInContext(read("readiness.js"),vm.createContext({document:el(),window:el(),console:{assert:(ok,msg)=>{checked++;assert.ok(ok,msg)}}}));
 assert.equal(checked,1);
 });
+
+test("contents entries carry the same numbers as the sections; the Miden entry has no number",()=>{
+const html=read("index.html");
+const items=[...html.match(/<nav class="toc".*?<\/nav>/s)[0].matchAll(/<li( class="(\w+)")?><a href="#([\w.]+)"/g)];
+let n=0;
+for(const [,,cls,id] of items){if(cls)continue;n++;
+assert.match(html,new RegExp(`<section class="sec[^"]*" id="${id}"[^>]*>\\s*<p class="no"><b>${n}</b>`),`entry ${n} (#${id}) does not match its section number`);}
+assert.equal(n,10);
+assert.match(html,/<li class="m"><a href="#miden">/);
+assert.match(read("styles.css"),/\.toc li\.m\{counter-increment:none\}/);
+});

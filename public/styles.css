@@ -49,6 +49,9 @@ button{font-size:inherit;color:inherit;cursor:pointer}
 .toc a{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
 .toc a::before{content:counter(t,decimal-leading-zero);color:var(--or);font-variant-numeric:tabular-nums}
 .toc a:hover{color:var(--or)}
+/* The Miden section has no number, so its entry gets a mark and the numbers after it match the sections. */
+.toc li.m{counter-increment:none}
+.toc li.m a::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--or);align-self:center;margin:0 7px}
 .brief{padding:clamp(22px,3.5vw,36px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:18px 32px}
 .brief ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
 .brief li{padding-left:18px;position:relative;font-size:17px}
