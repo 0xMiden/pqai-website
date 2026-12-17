@@ -47,7 +47,7 @@ The share image tag points at `https://pqai.miden.xyz/img/preview.jpg`. Update i
 - After a change to `public/styles.css` that goes with changed HTML, raise the `?v=` number on the stylesheet link in the three HTML files. Browsers keep the stylesheet for hours, and the new number makes them fetch it again.
 - Guide text is in `public/index.html`. The timeline entries are at the top of `public/guide.js`.
 - Questions, answers, tips, result tiers and reading links are the data tables at the top of `public/readiness.js`.
-- After the five scored questions the check asks one more, `ONCHAIN` ("Is your institution working on anything onchain?"). It never changes the score. It picks the offer on the results page from `OFFERS`: the Miden one-pager, the roadmap, or a call for teams building onchain.
+- After the five scored questions the check asks one more, `ONCHAIN` ("Is your institution working on anything onchain?"). It never changes the score. The answer is saved with the lead as `ONCHAIN_BUILDING_STATUS`, and it picks the offer on the results page from `OFFERS`: the Miden one-pager, the roadmap, or a call for teams building onchain.
 - `ONE_PAGER_URL` and `ROADMAP_PAGE_URL` in `public/readiness.js` hold the addresses of the two one-page documents. While `ONE_PAGER_URL` is empty, people who are not onchain get the roadmap offer; while `ROADMAP_PAGE_URL` is empty, the roadmap offer opens the roadmap blog post.
 - The contact address is `CONTACT_EMAIL` in `public/forms.js`, plus the two `mailto:` links in `index.html` (the fallback when JavaScript is off).
 
@@ -70,7 +70,7 @@ Two forms post to Brevo, to the URLs in `BREVO` at the top of `public/forms.js`.
 
 Setup in Brevo:
 
-1. Create contact attributes (text): `COMPANY`, `ROLE`, `MESSAGE`, `SOURCE`, `READINESS_SCORE`, `READINESS_TIER`.
+1. Create contact attributes (text): `COMPANY`, `ROLE`, `MESSAGE`, `SOURCE`, `READINESS_SCORE`, `READINESS_TIER`, `ONCHAIN_BUILDING_STATUS`.
 2. Create two sign-up forms, one per list (for example "PQAI contact" and "PQAI readiness"), each with all of its fields added, no Captcha block and "No confirmation email". Opt-in field on for readiness only.
 3. From each form's embed code, copy the `action` URL (it looks like `https://xxxx.sibforms.com/serve/...`) into `BREVO`.
 4. For the contact form, add a Brevo automation that emails the team when a contact joins that list, including `MESSAGE` and `SOURCE`.

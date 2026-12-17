@@ -309,7 +309,8 @@ assert.match(offer(1).u,/^https:\/\//);
 assert.match(offer(2).h,/Miden team/);
 // Until the one-pager has an address, people who are not onchain get the roadmap, never a dead link.
 const o=offer(0);assert.ok(o.u&&/^https:\/\//.test(o.u));
-assert.ok(!/ONCHAIN:/.test(js),"the onchain answer stays on the page: nothing new is sent to Brevo");
+assert.ok(js.includes('SOURCE:"Readiness check",ONCHAIN_BUILDING_STATUS:ONCHAIN.o[onchain]'),"the onchain answer is not sent with the lead");
+assert.match(read("../README.md"),/`READINESS_TIER`, `ONCHAIN_BUILDING_STATUS`/);
 });
 
 test("the Miden section leads with the use case and keeps post-quantum as the reason it stays safe",()=>{

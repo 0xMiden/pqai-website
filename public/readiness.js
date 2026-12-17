@@ -154,7 +154,7 @@ app.innerHTML=`<section class="scr">
 </div></section>`;
 const f=$("gf");$("em").focus();
 f.onsubmit=async e=>{e.preventDefault();f.querySelector(".go").disabled=true;company=f.elements.COMPANY.value.trim();
-try{await brevoSend("results",{...Object.fromEntries(new FormData(f)),READINESS_SCORE:pts*10,READINESS_TIER:T.name,SOURCE:"Readiness check"})}catch{}
+try{await brevoSend("results",{...Object.fromEntries(new FormData(f)),READINESS_SCORE:pts*10,READINESS_TIER:T.name,SOURCE:"Readiness check",ONCHAIN_BUILDING_STATUS:ONCHAIN.o[onchain]})}catch{}
 results()};
 }
 function results(){
