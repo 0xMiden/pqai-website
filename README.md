@@ -32,6 +32,10 @@ node --test
 
 No install needed (Node 20 or later). Write the failing test first, then the change.
 
+## Contributing
+
+The rules for changes, for people and coding agents alike, are in [`AGENTS.md`](AGENTS.md).
+
 ## Deploy
 
 The site is on Cloudflare Pages, connected to this repository: every merge to `main` goes live at `pqai.miden.xyz` about a minute later. Each commit on GitHub shows a "Cloudflare Pages" check with the result.
@@ -75,6 +79,6 @@ Setup in Brevo:
 3. From each form's embed code, copy the `action` URL (it looks like `https://xxxx.sibforms.com/serve/...`) into `BREVO`.
 4. For the contact form, add a Brevo automation that emails the team when a contact joins that list, including `MESSAGE` and `SOURCE`.
 
-Fields sent: `EMAIL`, `COMPANY`, `ROLE`, `MESSAGE`, `SOURCE` (contact) and `EMAIL`, `COMPANY`, `ROLE`, `OPT_IN`, `READINESS_SCORE`, `READINESS_TIER`, `SOURCE` (readiness).
+Fields sent: `EMAIL`, `COMPANY`, `ROLE`, `MESSAGE`, `SOURCE` (contact) and `EMAIL`, `COMPANY`, `ROLE`, `OPT_IN`, `READINESS_SCORE`, `READINESS_TIER`, `SOURCE`, `ONCHAIN_BUILDING_STATUS` (readiness).
 
 Brevo answers "success" even to an empty submission, so its reply does not prove a contact was saved. After any change to the forms, do one real submission of each and check the contact appears in its Brevo list. If Brevo is unreachable, the contact form shows the email address and the readiness check still shows results.
