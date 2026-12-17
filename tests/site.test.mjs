@@ -311,6 +311,7 @@ assert.match(offer(2).h,/Miden team/);
 const o=offer(0);assert.ok(o.u&&/^https:\/\//.test(o.u));
 assert.ok(js.includes('SOURCE:"Readiness check",ONCHAIN_BUILDING_STATUS:ONCHAIN.o[onchain]'),"the onchain answer is not sent with the lead");
 assert.match(read("../README.md"),/`READINESS_TIER`, `ONCHAIN_BUILDING_STATUS`/);
+assert.match(read("../README.md"),/`SOURCE`, `ONCHAIN_BUILDING_STATUS` \(readiness\)/,"the README list of fields sent leaves out the onchain answer");
 });
 
 test("the Miden section leads with the use case and keeps post-quantum as the reason it stays safe",()=>{
