@@ -98,14 +98,14 @@ app.querySelectorAll(".opt").forEach((b,k)=>b.classList.toggle("sel",k===v));
 wait=setTimeout(()=>{wait=0;pop()},260);
 }
 function pop(){
-const q=Q[i],last=i===Q.length-1;
+const q=Q[i];
 dlg.innerHTML=`<div class="band"><span>${q.cta?"Quick fact · and an offer":"Quick fact"}</span></div>
 <div class="in">
 <p class="react" id="pr">${q.r[ans[i]]}</p>
 <p class="learn">${q.l}</p>
 ${ext(q.m,"more")}Read more: ${L[q.m].t} ↗</a>
 ${q.cta?`<p class="offer">${q.cta}</p>`:""}
-<form method="dialog" class="pa"><button class="go" autofocus>${last?"See my results":"Next question"}</button>${q.cta?`<a href="mailto:${CONTACT_EMAIL}" data-contact>Talk to us</a>`:""}</form>
+<form method="dialog" class="pa"><button class="go" autofocus>Next question</button>${q.cta?`<a href="mailto:${CONTACT_EMAIL}" data-contact>Talk to us</a>`:""}</form>
 </div>`;
 dlg.showModal();
 }

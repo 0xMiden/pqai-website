@@ -326,3 +326,7 @@ const {pdf}=sampleReport({offer:{h:"See what's live and what's next",p:"Roadmap 
 assert.ok(pdf.includes("/URI (https://example.test/roadmap-one-page)"));
 assert.ok(pdf.includes(hex("Read the roadmap")));
 });
+
+test("the last tip leads to the onchain question, so its button does not promise results",()=>{
+assert.ok(!read("readiness.js").includes("See my results"));
+});
