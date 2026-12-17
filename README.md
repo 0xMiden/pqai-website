@@ -32,6 +32,10 @@ node --test
 
 No install needed (Node 20 or later). Write the failing test first, then the change.
 
+## Contributing
+
+The rules for changes, for people and coding agents alike, are in [`AGENTS.md`](AGENTS.md).
+
 ## Deploy
 
 The site is on Cloudflare Pages, connected to this repository: every merge to `main` goes live at `pqai.miden.xyz` about a minute later. Each commit on GitHub shows a "Cloudflare Pages" check with the result.
