@@ -24,10 +24,21 @@ const Q=[
 {area:"Governance",a:"#5f7f88",b:"#d3e0e3",t:"Is someone in charge of this, with a deadline?",h:"A named owner, a budget and a date to be done.",o:["Not yet","An owner, but no date","An owner, a budget and a date"],r:["That's the first thing to change.","Dates turn a plan into a project.","That's what moving looks like."],l:"NIST plans to retire today's public-key algorithms after 2030 and ban them after 2035, and says a faster schedule is coming. Some regulators, like Saudi Arabia's SAMA, already have deadlines for banks.",m:"mas",fix:"Name an owner, brief the board and put dates on the plan, working back from 2030 and 2035.",fm:"ir8547"}
 ];
 const TIERS=[
-{min:0,name:"Quantum curious",a:"#d9551b",b:"#f3c9a0",line:"You're at the start, like most institutions. The good news: the first steps are cheap, clear and don't need a big budget.",offer:{h:"Get a 30-minute intro",p:"We'll walk your team through the basics: what's at risk, which dates apply to you, and where to start.",b:"Book an intro"},reads:["nist","dec","banks"]},
-{min:4,name:"Getting there",a:"#6b2a55",b:"#d9b3c8",line:"The foundations are moving. A few gaps will decide how fast you can go, and they're usually vendors and dates.",offer:{h:"Walk through your gaps",p:"A working session on your gaps, with what peers are doing and what regulators are asking for.",b:"Book a working session"},reads:["ir8547","mas","gcp"]},
-{min:8,name:"Ahead of the curve",a:"#3f6e3c",b:"#c6d9bb",line:"You're further along than most institutions. Keep the dates real, the vendors honest and the plan ready to move faster.",offer:{h:"Talk to our cryptographers",p:"A technical session with Miden's team on hash-based proofs, signature migration and keeping private data safe long term.",b:"Book a technical session"},reads:["nistdec","falcon","miden"]}
+{min:0,name:"Quantum curious",a:"#d9551b",b:"#f3c9a0",line:"You're at the start, like most institutions. The good news: the first steps are cheap, clear and don't need a big budget.",reads:["nist","dec","banks"]},
+{min:4,name:"Getting there",a:"#6b2a55",b:"#d9b3c8",line:"The foundations are moving. A few gaps will decide how fast you can go, and they're usually vendors and dates.",reads:["ir8547","mas","gcp"]},
+{min:8,name:"Ahead of the curve",a:"#3f6e3c",b:"#c6d9bb",line:"You're further along than most institutions. Keep the dates real, the vendors honest and the plan ready to move faster.",reads:["nistdec","falcon","miden"]}
 ];
+// One more question after the scored five. It never changes the score: it picks the offer on the results page.
+const ONCHAIN={t:"Is your institution working on anything onchain?",h:"Tokenized assets, stablecoins, payments or settlement.",o:["Not on our agenda","We're exploring it","Yes, building or live"]};
+// Addresses of the two one-page documents. While one is empty its offer falls back to the roadmap post, so nobody meets a dead link.
+const ONE_PAGER_URL="",ROADMAP_PAGE_URL="";
+// Offer per onchain answer. h heading, p text, b button, u link. No u: the button opens the contact form.
+const OFFERS=[
+{h:"Miden in one page",p:"What Miden is, who it is for and what is live today, on a single page.",b:"Get the one-pager",u:ONE_PAGER_URL},
+{h:"See what's live and what's next",p:"Our roadmap shows what is post-quantum on Miden today and what comes next.",b:"Read the roadmap",u:ROADMAP_PAGE_URL||L.miden.u},
+{h:"Talk to the Miden team",p:"Tell us what you are building and we'll show you how it would run privately on Miden.",b:"Book a call"}
+];
+const offer=k=>k===0&&!OFFERS[0].u?OFFERS[1]:OFFERS[k];
 // Key dates for the report: when, title, text, source. Copied from the guide's timeline (a test keeps them identical).
 const DATES=[
 ["Dec 31, 2026","First bank deadline","Saudi Arabia's central bank wants banks, finance and payment firms to have procedures for listing all their cryptographic assets by the end of 2026, and a full risk assessment by March 2027.","https://rulebook.sama.gov.sa/en/enhancement-operational-resilience-address-quantum-computing-risks"],
@@ -39,7 +50,7 @@ const tier=pts=>TIERS.findLast(t=>pts>=t.min);
 // Self-check: tier boundaries over the 0..10 point range.
 console.assert(tier(0).name==="Quantum curious"&&tier(3).name==="Quantum curious"&&tier(4).name==="Getting there"&&tier(7).name==="Getting there"&&tier(8).name==="Ahead of the curve"&&tier(10).name==="Ahead of the curve"&&score([2,1,0,2,1])===6,"readiness scoring is broken");
 
-let i=-1,ans=[],wait=0,company="";
+let i=-1,ans=[],onchain,wait=0,company="";
 const app=document.getElementById("app"),dlg=document.getElementById("pop"),meter=document.getElementById("meter");
 const $=id=>document.getElementById(id);
 const ext=(k,cls="")=>`<a ${cls&&`class="${cls}"`} href="${L[k].u}" target="_blank" rel="noopener">`;
@@ -53,12 +64,12 @@ for(let k=0;k<4;k++){const y=20+k*18+r()*6;out+=`<line x1="8%" y1="${y}%" x2="92
 return out+`<rect x="70%" y="12%" width="16%" height="14%" fill="none" stroke="rgba(255,255,255,.6)" stroke-dasharray="2 4"/>`}
 
 function intro(){
-i=-1;ans=[];setProg();colors(Q[0]);
+i=-1;ans=[];onchain=undefined;setProg();colors(Q[0]);
 app.innerHTML=`<section class="scr">
 <div class="art"><svg aria-hidden="true">${lines(3)}</svg><div class="n">Q</div><div class="ar">Quantum readiness review</div></div>
 <div class="body">
 <h1>Is your institution <span class="hl nb">quantum-ready?</span></h1>
-<p class="help">Five quick questions, about a minute. After each one, a short tip explains what it means. Updated December 2026.</p>
+<p class="help">Six quick questions, about a minute. After each one, a short tip explains what it means. Updated December 2026.</p>
 <p class="primer"><b>In short:</b> quantum computers are expected to break the public-key cryptography that protects banking today. Post-quantum standards exist, and migrating takes years, so institutions are starting now.</p>
 <div><button class="go" id="start" type="button">Let's go <small class="kb">press Enter ↵</small></button></div>
 </div></section>`;
@@ -72,14 +83,14 @@ app.innerHTML=`<section class="scr">
 <h2 id="qt">${q.t}</h2>
 <p class="help">${q.h}</p>
 <div class="opts" role="group" aria-labelledby="qt">${q.o.map((o,v)=>`<button class="opt${ans[i]===v?" sel":""}" type="button"><kbd>${"ABC"[v]}</kbd><span>${o}</span></button>`).join("")}</div>
-<p class="hint">Question ${i+1} of ${Q.length}<span class="kb"> · press A, B or C</span>${i>0?` · <a href="#" id="prev">Go back</a>`:""}</p>
+<p class="hint">Question ${i+1} of ${Q.length+1}<span class="kb"> · press A, B or C</span>${i>0?` · <a href="#" id="prev">Go back</a>`:""}</p>
 </div></section>`;
 const opts=[...app.querySelectorAll(".opt")];
 opts.forEach((b,v)=>b.onclick=()=>pick(v));
 if(i>0)$("prev").onclick=e=>{e.preventDefault();back()};
 opts[0].focus();
 }
-function back(){if(i>0&&!dlg.open&&!wait){i--;question()}}
+function back(){if(i>0&&i<=Q.length&&!dlg.open&&!wait){i--;question()}}
 function pick(v){
 if(dlg.open||wait)return;
 ans[i]=v;setProg();
@@ -87,24 +98,46 @@ app.querySelectorAll(".opt").forEach((b,k)=>b.classList.toggle("sel",k===v));
 wait=setTimeout(()=>{wait=0;pop()},260);
 }
 function pop(){
-const q=Q[i],last=i===Q.length-1;
+const q=Q[i];
 dlg.innerHTML=`<div class="band"><span>${q.cta?"Quick fact · and an offer":"Quick fact"}</span></div>
 <div class="in">
 <p class="react" id="pr">${q.r[ans[i]]}</p>
 <p class="learn">${q.l}</p>
 ${ext(q.m,"more")}Read more: ${L[q.m].t} ↗</a>
 ${q.cta?`<p class="offer">${q.cta}</p>`:""}
-<form method="dialog" class="pa"><button class="go" autofocus>${last?"See my results":"Next question"}</button>${q.cta?`<a href="mailto:${CONTACT_EMAIL}" data-contact>Talk to us</a>`:""}</form>
+<form method="dialog" class="pa"><button class="go" autofocus>Next question</button>${q.cta?`<a href="mailto:${CONTACT_EMAIL}" data-contact>Talk to us</a>`:""}</form>
 </div>`;
 dlg.showModal();
 }
 // Any way of closing the tip (button, Enter, Escape, click outside) moves on.
-dlg.addEventListener("close",()=>{if(i<Q.length-1){i++;question()}else if(BREVO.results)gate();else results()});
+dlg.addEventListener("close",()=>{if(i<Q.length-1){i++;question()}else extra()});
 dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
 
+// The unscored question. i sits at Q.length while it shows, one past the last scored question.
+function extra(){
+i=Q.length;setProg();
+app.innerHTML=`<section class="scr">
+<div class="art"><svg aria-hidden="true">${lines(11)}</svg><div class="n">+1</div><div class="ar">About you</div></div>
+<div class="body">
+<h2 id="qt">${ONCHAIN.t}</h2>
+<p class="help">${ONCHAIN.h} This one doesn't change your score.</p>
+<div class="opts" role="group" aria-labelledby="qt">${ONCHAIN.o.map((o,v)=>`<button class="opt${onchain===v?" sel":""}" type="button"><kbd>${"ABC"[v]}</kbd><span>${o}</span></button>`).join("")}</div>
+<p class="hint">Question ${Q.length+1} of ${Q.length+1}<span class="kb"> · press A, B or C</span> · <a href="#" id="prev">Go back</a></p>
+</div></section>`;
+const opts=[...app.querySelectorAll(".opt")];
+opts.forEach((b,v)=>b.onclick=()=>pickExtra(v));
+$("prev").onclick=e=>{e.preventDefault();back()};
+opts[0].focus();
+}
+function pickExtra(v){
+if(wait)return;
+onchain=v;
+app.querySelectorAll(".opt").forEach((b,k)=>b.classList.toggle("sel",k===v));
+wait=setTimeout(()=>{wait=0;if(BREVO.results)gate();else results()},260);
+}
 // Email step before the results. A failed save never blocks the results.
 function gate(){
-i=Q.length;setProg();
+i=Q.length+1;setProg();
 const pts=score(ans),T=tier(pts);colors(T);
 app.innerHTML=`<section class="scr">
 <div class="art"><svg aria-hidden="true">${lines(42)}</svg><div class="n" style="filter:blur(10px)">${pts*10}</div><div class="ar">Your result is ready</div></div>
@@ -121,12 +154,12 @@ app.innerHTML=`<section class="scr">
 </div></section>`;
 const f=$("gf");$("em").focus();
 f.onsubmit=async e=>{e.preventDefault();f.querySelector(".go").disabled=true;company=f.elements.COMPANY.value.trim();
-try{await brevoSend("results",{...Object.fromEntries(new FormData(f)),READINESS_SCORE:pts*10,READINESS_TIER:T.name,SOURCE:"Readiness check"})}catch{}
+try{await brevoSend("results",{...Object.fromEntries(new FormData(f)),READINESS_SCORE:pts*10,READINESS_TIER:T.name,SOURCE:"Readiness check",ONCHAIN_BUILDING_STATUS:ONCHAIN.o[onchain]})}catch{}
 results()};
 }
 function results(){
-i=Q.length;setProg();
-const pts=score(ans),pct=pts*10,T=tier(pts);colors(T);
+i=Q.length+1;setProg();
+const pts=score(ans),pct=pts*10,T=tier(pts),O=offer(onchain);colors(T);
 const steps=Q.map((q,k)=>({q,v:ans[k]})).filter(x=>x.v<2).sort((x,y)=>x.v-y.v).slice(0,3).map(x=>({s:x.q.fix,m:x.q.fm}));
 const shown=steps.length?steps:[{s:"Keep your inventory current, review vendor dates every quarter, and be ready for NIST's faster schedule.",m:"nistdec"}];
 app.innerHTML=`<section class="res">
@@ -143,7 +176,7 @@ app.innerHTML=`<section class="res">
 <div class="steps">${shown.map(x=>`<div class="step"><p>${x.s}</p>${ext(x.m)}${L[x.m].t} ↗</a></div>`).join("")}</div>
 </div>
 <aside class="side">
-<div class="offer2"><h3>${T.offer.h}</h3><p>${T.offer.p}</p><a class="go" href="mailto:${CONTACT_EMAIL}" data-contact>${T.offer.b} ›</a></div>
+<div class="offer2"><h3>${O.h}</h3><p>${O.p}</p>${O.u?`<a class="go" href="${O.u}" target="_blank" rel="noopener">${O.b} ›</a>`:`<a class="go" href="mailto:${CONTACT_EMAIL}" data-contact>${O.b} ›</a>`}</div>
 <div class="reads"><h3>Read next</h3>${T.reads.map(k=>`${ext(k)}${L[k].t} ↗<span>${L[k].s}</span></a>`).join("")}</div>
 <div class="ea"><button id="pdf" type="button">Download my report (PDF)</button><button id="again" type="button">Start over</button><span id="pdfmsg" role="status"></span></div>
 </aside>
@@ -158,14 +191,14 @@ try{const r=await fetch("fonts/BlotSans-Medium.ttf");if(!r.ok)throw 0;
 const pdf=reportPdf({date:new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}),company,tier:T.name,color:T.a,line:T.line,pct,
 areas:Q.map((q,k)=>({area:q.area,color:q.a,q:q.t,a:q.o[ans[k]],v:ans[k],tip:plain(q.l),more:L[q.m]})),
 steps:Q.map((q,k)=>({q,v:ans[k]})).filter(x=>x.v<2).sort((x,y)=>x.v-y.v).map(x=>({s:x.q.fix,link:L[x.q.fm]})),
-dates:DATES.map(([when,title,text,u])=>({when,title,text,u})),reads:T.reads.map(k=>L[k]),offer:T.offer,email:CONTACT_EMAIL},new Uint8Array(await r.arrayBuffer()));
+dates:DATES.map(([when,title,text,u])=>({when,title,text,u})),reads:T.reads.map(k=>L[k]),offer:O,email:CONTACT_EMAIL},new Uint8Array(await r.arrayBuffer()));
 const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([pdf],{type:"application/pdf"}));a.download="quantum-readiness-report-by-miden.pdf";a.click();m.textContent=""}
 catch{m.textContent="That didn't work. Please try again."}};
 }
 document.addEventListener("keydown",e=>{
 if(e.metaKey||e.ctrlKey||e.altKey||dlg.open)return;
 if(i===-1&&e.key==="Enter"&&document.activeElement===document.body){e.preventDefault();$("start").click();return}
-if(i>=0&&i<Q.length){const m={a:0,b:1,c:2}[e.key.toLowerCase()];if(m!==undefined){e.preventDefault();pick(m)}else if(e.key==="Backspace"){e.preventDefault();back()}}
+if(i>=0&&i<=Q.length){const m={a:0,b:1,c:2}[e.key.toLowerCase()];if(m!==undefined){e.preventDefault();i<Q.length?pick(m):pickExtra(m)}else if(e.key==="Backspace"){e.preventDefault();back()}}
 });
 intro();
 }
