@@ -279,3 +279,50 @@ assert.deepEqual([b.readUInt16BE(i+7),b.readUInt16BE(i+5)],[1200,630]);
 }
 assert.ok(!existsSync(new URL("img/og.jpg",pub)),"the old preview image is still there");
 });
+
+// The sixth step: asked after the five scored questions, never scored.
+const tables=()=>{const ctx=vm.createContext({document:el(),window:el(),console:{assert(){}}});
+vm.runInContext(read("forms.js").replace(/\{\s*let dlg;[\s\S]*$/,"")+read("readiness.js").replace(/^\{/,"").replace(/\}\s*$/,"")+";this.t={Q,ONCHAIN,OFFERS,TIERS,offer}",ctx);return ctx.t};
+
+test("the check asks whether the institution is working onchain, and the answer never touches the score",()=>{
+const {Q,ONCHAIN,TIERS}=tables();
+assert.equal(Q.length,5,"the score still rests on five questions");
+assert.equal(ONCHAIN.t,"Is your institution working on anything onchain?");
+assert.deepEqual([...ONCHAIN.o],["Not on our agenda","We're exploring it","Yes, building or live"]);
+const js=read("readiness.js");
+assert.match(js,/doesn't change your score/);
+assert.match(js,/const score=ans=>ans\.reduce\(\(s,v\)=>s\+v,0\);/);
+assert.ok(!js.includes("ans.push(onchain")&&!/ans\[Q\.length\]/.test(js),"the onchain answer is stored with the scored ones");
+for(const t of TIERS)assert.equal(t.offer,undefined,"tiers no longer carry their own offer");
+});
+
+test("the results offer follows the onchain answer: one-pager, roadmap, or a call only for teams building onchain",()=>{
+const {OFFERS,offer}=tables();
+assert.equal(OFFERS.length,3);
+const js=read("readiness.js");
+for(const old of ["Book an intro","Book a working session","Book a technical session","Talk to our cryptographers","30-minute intro"])assert.ok(!js.includes(old),old+" is still offered");
+assert.match(OFFERS[0].h,/one page/i);
+assert.match(OFFERS[1].b,/roadmap/i);
+assert.equal(OFFERS[2].b,"Book a call");
+assert.equal(OFFERS[2].u,undefined,"the call opens the contact form, it is not a link");
+assert.match(offer(1).u,/^https:\/\//);
+assert.match(offer(2).h,/Miden team/);
+// Until the one-pager has an address, people who are not onchain get the roadmap, never a dead link.
+const o=offer(0);assert.ok(o.u&&/^https:\/\//.test(o.u));
+assert.ok(!/ONCHAIN:/.test(js),"the onchain answer stays on the page: nothing new is sent to Brevo");
+});
+
+test("the Miden section leads with the use case and keeps post-quantum as the reason it stays safe",()=>{
+const sec=read("index.html").match(/<section class="miden" id="miden">.*?<\/section>/s)[0];
+assert.match(sec,/<h2>Issue, trade and settle regulated assets privately\.<\/h2>/);
+assert.ok(!sec.includes("built for the post-quantum era"));
+assert.match(sec,/hash-based proofs/);assert.match(sec,/Falcon/);
+assert.match(sec,/still in progress/);
+assert.match(sec,/href="https:\/\/www\.miden\.xyz\/blog\/miden-pqai-roadmap"/);
+});
+
+test("the report prints the offer the visitor saw, with its link when it has one",()=>{
+const {pdf}=sampleReport({offer:{h:"See what's live and what's next",p:"Roadmap text.",b:"Read the roadmap",u:"https://example.test/roadmap-one-page"}});
+assert.ok(pdf.includes("/URI (https://example.test/roadmap-one-page)"));
+assert.ok(pdf.includes(hex("Read the roadmap")));
+});

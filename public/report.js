@@ -9,6 +9,8 @@ const HELV=[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,
 // Characters Windows-1252 keeps at codes 128 to 159 (curly quotes, dashes and so on).
 const HIGH="€\u0081‚ƒ„…†‡ˆ‰Š‹Œ\u008dŽ\u008f\u0090‘’“”•–—˜™š›œ\u009džŸ";
 
+const ROADMAP="https://www.miden.xyz/blog/miden-pqai-roadmap";
+
 function reportPdf(d,font){
 const W=595,H=842,M=48,CW=W-2*M,INK="#2e2b27",MUTE="#5c5c5c",OR="#c4521c";
 const enc=s=>[...String(s)].map(c=>{const u=c.codePointAt(0);if(u>=32&&u<127||u>=160&&u<256)return u;const i=HIGH.indexOf(c);return i<0?63:128+i});
@@ -79,8 +81,9 @@ text(r.s,{size:9.5,c:MUTE,gap:8})}
 
 h2(d.offer.h);
 text(d.offer.p,{gap:4});
+if(d.offer.u)text(d.offer.b,{f:"B",size:11.5,c:OR,url:d.offer.u,gap:2});
 text("Write to "+d.email,{f:"B",size:11.5,c:OR,url:"mailto:"+d.email,gap:2});
-text("Miden's post-quantum and post-AI roadmap",{c:OR,url:"https://www.miden.xyz/blog/miden-pqai-roadmap"});
+if(d.offer.u!==ROADMAP)text("Miden's post-quantum and post-AI roadmap",{c:OR,url:ROADMAP});
 
 pages.forEach((p,k)=>{ops=p.ops;
 put("Based on your own answers to five questions. Use it as a starting point.",M,34,"H",8,MUTE);

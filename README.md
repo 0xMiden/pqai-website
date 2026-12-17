@@ -47,6 +47,8 @@ The share image tag points at `https://pqai.miden.xyz/img/preview.jpg`. Update i
 - After a change to `public/styles.css` that goes with changed HTML, raise the `?v=` number on the stylesheet link in the three HTML files. Browsers keep the stylesheet for hours, and the new number makes them fetch it again.
 - Guide text is in `public/index.html`. The timeline entries are at the top of `public/guide.js`.
 - Questions, answers, tips, result tiers and reading links are the data tables at the top of `public/readiness.js`.
+- After the five scored questions the check asks one more, `ONCHAIN` ("Is your institution working on anything onchain?"). It never changes the score. It picks the offer on the results page from `OFFERS`: the Miden one-pager, the roadmap, or a call for teams building onchain.
+- `ONE_PAGER_URL` and `ROADMAP_PAGE_URL` in `public/readiness.js` hold the addresses of the two one-page documents. While `ONE_PAGER_URL` is empty, people who are not onchain get the roadmap offer; while `ROADMAP_PAGE_URL` is empty, the roadmap offer opens the roadmap blog post.
 - The contact address is `CONTACT_EMAIL` in `public/forms.js`, plus the two `mailto:` links in `index.html` (the fallback when JavaScript is off).
 
 ## The readiness report (PDF)
