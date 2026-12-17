@@ -69,7 +69,7 @@ app.innerHTML=`<section class="scr">
 <div class="art"><svg aria-hidden="true">${lines(3)}</svg><div class="n">Q</div><div class="ar">Quantum readiness review</div></div>
 <div class="body">
 <h1>Is your institution <span class="hl nb">quantum-ready?</span></h1>
-<p class="help">Five quick questions, about a minute. After each one, a short tip explains what it means. Updated December 2026.</p>
+<p class="help">Six quick questions, about a minute. After each one, a short tip explains what it means. Updated December 2026.</p>
 <p class="primer"><b>In short:</b> quantum computers are expected to break the public-key cryptography that protects banking today. Post-quantum standards exist, and migrating takes years, so institutions are starting now.</p>
 <div><button class="go" id="start" type="button">Let's go <small class="kb">press Enter ↵</small></button></div>
 </div></section>`;
@@ -83,7 +83,7 @@ app.innerHTML=`<section class="scr">
 <h2 id="qt">${q.t}</h2>
 <p class="help">${q.h}</p>
 <div class="opts" role="group" aria-labelledby="qt">${q.o.map((o,v)=>`<button class="opt${ans[i]===v?" sel":""}" type="button"><kbd>${"ABC"[v]}</kbd><span>${o}</span></button>`).join("")}</div>
-<p class="hint">Question ${i+1} of ${Q.length}<span class="kb"> · press A, B or C</span>${i>0?` · <a href="#" id="prev">Go back</a>`:""}</p>
+<p class="hint">Question ${i+1} of ${Q.length+1}<span class="kb"> · press A, B or C</span>${i>0?` · <a href="#" id="prev">Go back</a>`:""}</p>
 </div></section>`;
 const opts=[...app.querySelectorAll(".opt")];
 opts.forEach((b,v)=>b.onclick=()=>pick(v));
@@ -122,7 +122,7 @@ app.innerHTML=`<section class="scr">
 <h2 id="qt">${ONCHAIN.t}</h2>
 <p class="help">${ONCHAIN.h} This one doesn't change your score.</p>
 <div class="opts" role="group" aria-labelledby="qt">${ONCHAIN.o.map((o,v)=>`<button class="opt${onchain===v?" sel":""}" type="button"><kbd>${"ABC"[v]}</kbd><span>${o}</span></button>`).join("")}</div>
-<p class="hint">One last thing<span class="kb"> · press A, B or C</span> · <a href="#" id="prev">Go back</a></p>
+<p class="hint">Question ${Q.length+1} of ${Q.length+1}<span class="kb"> · press A, B or C</span> · <a href="#" id="prev">Go back</a></p>
 </div></section>`;
 const opts=[...app.querySelectorAll(".opt")];
 opts.forEach((b,v)=>b.onclick=()=>pickExtra(v));

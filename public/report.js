@@ -86,7 +86,7 @@ text("Write to "+d.email,{f:"B",size:11.5,c:OR,url:"mailto:"+d.email,gap:2});
 if(d.offer.u!==ROADMAP)text("Miden's post-quantum and post-AI roadmap",{c:OR,url:ROADMAP});
 
 pages.forEach((p,k)=>{ops=p.ops;
-put("Based on your own answers to five questions. Use it as a starting point.",M,34,"H",8,MUTE);
+put("Based on your own answers to six questions. Use it as a starting point.",M,34,"H",8,MUTE);
 const n=`pqai.miden.xyz/readiness  ·  Page ${k+1} of ${pages.length}`;put(n,W-M-width(n,"H",8),34,"H",8,MUTE)});
 
 // The file: numbered objects, then an index of where each one starts.

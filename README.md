@@ -1,6 +1,6 @@
 # pqai-website
 
-Source for `pqai.miden.xyz`: a plain-language guide to post-quantum and post-AI security, plus a five-question readiness check.
+Source for `pqai.miden.xyz`: a plain-language guide to post-quantum and post-AI security, plus a six-question readiness check.
 
 ## What is here
 

@@ -135,11 +135,11 @@ test("the readiness check opens the guide as the hero's button, above the conten
 const html=read("index.html");
 const hero=html.match(/<div class="hero">.*?<nav class="toc"/s)[0];
 assert.match(hero,/<a class="big" href="readiness\.html">Take the readiness check ›<\/a>/);
-assert.match(hero,/How exposed is your institution\?.*Five questions, one minute, and a clear list of where to start\./s);
+assert.match(hero,/How exposed is your institution\?.*Six questions, one minute, and a clear list of where to start\./s);
 const bans=html.match(/<section class="ban">.*?<\/section>/gs);
 assert.equal(bans.length,1);
 assert.ok(html.indexOf(bans[0])>html.indexOf('<nav class="toc"'));
-assert.match(bans[0],/Five questions, one minute, and a clear list of where to start\..*href="readiness\.html"/s);
+assert.match(bans[0],/Six questions, one minute, and a clear list of where to start\..*href="readiness\.html"/s);
 });
 
 test("both forms link to Miden's privacy policy",()=>{
@@ -329,4 +329,15 @@ assert.ok(pdf.includes(hex("Read the roadmap")));
 
 test("the last tip leads to the onchain question, so its button does not promise results",()=>{
 assert.ok(!read("readiness.js").includes("See my results"));
+});
+
+test("every place that counts the questions says six",()=>{
+for(const f of ["index.html","readiness.html","readiness.js","report.js","../README.md"]){
+assert.ok(!/five[- ](quick )?questions?/i.test(read(f)),f+" still says five");
+}
+assert.match(read("index.html"),/Question 1 of 6/);
+const js=read("readiness.js");
+assert.match(js,/Six quick questions/);
+assert.match(js,/Question \$\{i\+1\} of \$\{Q\.length\+1\}/);
+assert.match(js,/Question \$\{Q\.length\+1\} of \$\{Q\.length\+1\}/);
 });
