@@ -146,13 +146,14 @@ app.innerHTML=`<section class="scr">
 <h2>Enter your work email to see your results</h2>
 <p class="help">Your score, how you did in each area, the three steps to start with, and reading picked for your level.</p>
 <form class="gate" id="gf">
+<div class="two"><div><label for="fn">First name</label><input id="fn" name="FIRSTNAME" type="text" maxlength="200" autocomplete="given-name" required></div><div><label for="ln">Last name</label><input id="ln" name="LASTNAME" type="text" maxlength="200" autocomplete="family-name" required></div></div>
 <label for="em">Work email</label><input id="em" name="EMAIL" type="email" maxlength="200" autocomplete="email" placeholder="name@yourbank.com" required>
-<div class="two"><div><label for="co">Company <span>optional</span></label><input id="co" name="COMPANY" type="text" maxlength="200" autocomplete="organization"></div><div><label for="ro">Role <span>optional</span></label><input id="ro" name="ROLE" type="text" maxlength="200" autocomplete="organization-title"></div></div>
+<div class="two"><div><label for="co">Company</label><input id="co" name="COMPANY" type="text" maxlength="200" autocomplete="organization" required></div><div><label for="ro">Role <span>optional</span></label><input id="ro" name="ROLE" type="text" maxlength="200" autocomplete="organization-title"></div></div>
 <label class="chk"><input name="OPT_IN" value="1" type="checkbox" required> I agree that Miden can contact me about post-quantum readiness. I can unsubscribe anytime. <a href="https://www.miden.xyz/privacy" target="_blank" rel="noopener">Privacy policy</a></label>
 <button class="go">Show my results ›</button>
 </form>
 </div></section>`;
-const f=$("gf");$("em").focus();
+const f=$("gf");$("fn").focus();
 f.onsubmit=async e=>{e.preventDefault();f.querySelector(".go").disabled=true;company=f.elements.COMPANY.value.trim();
 try{await brevoSend("results",{...Object.fromEntries(new FormData(f)),READINESS_SCORE:pts*10,READINESS_TIER:T.name,SOURCE:"Readiness check",ONCHAIN_BUILDING_STATUS:ONCHAIN.o[onchain]})}catch{}
 results()};
