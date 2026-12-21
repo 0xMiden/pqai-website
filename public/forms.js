@@ -24,8 +24,9 @@ if(!dlg){dlg=document.createElement("dialog");dlg.className="pop contact";dlg.se
 dlg.addEventListener("click",e=>{if(e.target===dlg||e.target.closest(".x"))dlg.close()})}
 dlg.innerHTML=`<form class="gate">
 <h2 id="ct">${title}</h2>
+<div class="two"><div><label for="cf">First name</label><input id="cf" name="FIRSTNAME" type="text" maxlength="200" autocomplete="given-name" required></div><div><label for="cl">Last name</label><input id="cl" name="LASTNAME" type="text" maxlength="200" autocomplete="family-name" required></div></div>
 <label for="ce">Work email</label><input id="ce" name="EMAIL" type="email" maxlength="200" autocomplete="email" required>
-<div class="two"><div><label for="cc">Company <span>optional</span></label><input id="cc" name="COMPANY" type="text" maxlength="200" autocomplete="organization"></div><div><label for="cr">Role <span>optional</span></label><input id="cr" name="ROLE" type="text" maxlength="200" autocomplete="organization-title"></div></div>
+<div class="two"><div><label for="cc">Company</label><input id="cc" name="COMPANY" type="text" maxlength="200" autocomplete="organization" required></div><div><label for="cr">Role <span>optional</span></label><input id="cr" name="ROLE" type="text" maxlength="200" autocomplete="organization-title"></div></div>
 <label for="cm">How can we help?</label><textarea id="cm" name="MESSAGE" rows="4" maxlength="500" required></textarea>
 <p class="note">We use your details to reply to you. <a href="https://www.miden.xyz/privacy" target="_blank" rel="noopener">Privacy policy</a></p>
 <p class="err" role="alert"></p>
