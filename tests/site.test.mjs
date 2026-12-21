@@ -67,7 +67,23 @@ assert.ok(max<=(kind==="textarea"?500:200),"missing or too large maxlength: "+ta
 
 test("the contact form asks for the fields the Brevo contact form has",()=>{
 const names=[...read("forms.js").matchAll(/<(?:input|textarea)\b[^>]*\bname="([A-Z_]+)"/g)].map(m=>m[1]);
-assert.deepEqual(names,["EMAIL","COMPANY","ROLE","MESSAGE"]);
+assert.deepEqual(names,["FIRSTNAME","LASTNAME","EMAIL","COMPANY","ROLE","MESSAGE"]);
+});
+
+test("the contact form requires name and company, and keeps role optional",()=>{
+const js=read("forms.js");
+for(const n of ["FIRSTNAME","LASTNAME","COMPANY"])assert.match(js,new RegExp(`<input\\b[^>]*name="${n}"[^>]*\\brequired>`),n+" should be required");
+assert.doesNotMatch(js,/<input\b[^>]*name="ROLE"[^>]*\brequired/);
+assert.doesNotMatch(js,/Company <span>optional<\/span>/);
+});
+
+test("the readiness email step requires name and company, and keeps role optional",()=>{
+const js=read("readiness.js");
+const names=[...js.matchAll(/<input\b[^>]*\bname="([A-Z_]+)"/g)].map(m=>m[1]);
+assert.deepEqual(names,["FIRSTNAME","LASTNAME","EMAIL","COMPANY","ROLE","OPT_IN"]);
+for(const n of ["FIRSTNAME","LASTNAME","COMPANY"])assert.match(js,new RegExp(`<input\\b[^>]*name="${n}"[^>]*\\brequired>`),n+" should be required");
+assert.doesNotMatch(js,/<input\b[^>]*name="ROLE"[^>]*\brequired/);
+assert.doesNotMatch(js,/Company <span>optional<\/span>/);
 });
 
 test("the readiness email step sends the consent tick the way Brevo's opt-in field expects",()=>{
